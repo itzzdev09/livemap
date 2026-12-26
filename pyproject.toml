@@ -1,0 +1,55 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "livemap"
+version = "0.1.0"
+description = "Run a Python repo's tests and get a map of what really calls what, one test at a time."
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.12"
+authors = [{ name = "Devraj Pal" }]
+keywords = ["call-graph", "code-map", "tracing", "pytest", "onboarding", "graphify"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Typing :: Typed",
+]
+dependencies = []
+
+[project.optional-dependencies]
+docs = ["pytest>=8", "markdown-it-py", "attrs"] # to run rich's tests for the demo page
+dev = ["pytest>=8", "pytest-xdist>=3", "ruff>=0.6", "mypy>=1.11"]
+
+[project.scripts]
+livemap = "livemap.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/itzzdev09/livemap"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/livemap"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q --tb=short"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+extend-exclude = ["docs/work", "eval/work"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF"]
+ignore = ["SIM105"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+packages = ["livemap"]
+mypy_path = "src"
+exclude = ["_inject/"]

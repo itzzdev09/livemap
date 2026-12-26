@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+livemap-out/
+graphify-out/
+# Clones made by eval/run.py and docs/build.py
+eval/work/
+docs/work/
+# Demo pages, built from a real run by docs/build.py (in CI)
+docs/site/

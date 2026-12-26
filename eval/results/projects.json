@@ -1,0 +1,260 @@
+{
+  "boltons": {
+    "functions": 944,
+    "ran": 662,
+    "tests": 620,
+    "failed": 0,
+    "same_results": true,
+    "functions_per_test": 7,
+    "calls_known": 465,
+    "calls_missing": 180,
+    "calls_unmatched": 6,
+    "missing_kinds": {
+      "method": 86,
+      "special": 53,
+      "property": 26,
+      "function": 15
+    }
+  },
+  "click": {
+    "functions": 522,
+    "ran": 443,
+    "tests": 2624,
+    "failed": 0,
+    "same_results": true,
+    "functions_per_test": 78,
+    "calls_known": 453,
+    "calls_missing": 204,
+    "calls_unmatched": 7,
+    "missing_kinds": {
+      "method": 135,
+      "function": 38,
+      "special": 24,
+      "property": 7
+    }
+  },
+  "humanize": {
+    "functions": 37,
+    "ran": 37,
+    "tests": 896,
+    "failed": 0,
+    "same_results": true,
+    "functions_per_test": 3,
+    "calls_known": 42,
+    "calls_missing": 1,
+    "calls_unmatched": 0,
+    "missing_kinds": {
+      "function": 1
+    }
+  },
+  "inflect": {
+    "functions": 82,
+    "ran": 59,
+    "tests": 289,
+    "failed": 0,
+    "same_results": true,
+    "functions_per_test": 8,
+    "calls_known": 44,
+    "calls_missing": 19,
+    "calls_unmatched": 0,
+    "missing_kinds": {
+      "method": 11,
+      "property": 6,
+      "special": 1,
+      "function": 1
+    }
+  },
+  "jmespath.py": {
+    "functions": 181,
+    "ran": 178,
+    "tests": 992,
+    "failed": 0,
+    "same_results": true,
+    "functions_per_test": 28,
+    "calls_known": 236,
+    "calls_missing": 65,
+    "calls_unmatched": 0,
+    "missing_kinds": {
+      "method": 60,
+      "function": 4,
+      "special": 1
+    }
+  },
+  "jsonpickle": {
+    "functions": 242,
+    "ran": 159,
+    "tests": 375,
+    "failed": 2,
+    "same_results": true,
+    "functions_per_test": 42,
+    "calls_known": 188,
+    "calls_missing": 62,
+    "calls_unmatched": 0,
+    "missing_kinds": {
+      "method": 54,
+      "function": 6,
+      "special": 2
+    }
+  },
+  "more-itertools": {
+    "functions": 280,
+    "ran": 275,
+    "tests": 780,
+    "failed": 0,
+    "same_results": true,
+    "functions_per_test": 1,
+    "calls_known": 86,
+    "calls_missing": 31,
+    "calls_unmatched": 0,
+    "missing_kinds": {
+      "function": 16,
+      "special": 11,
+      "method": 4
+    }
+  },
+  "natsort": {
+    "functions": 71,
+    "ran": 60,
+    "tests": 363,
+    "failed": 0,
+    "same_results": true,
+    "functions_per_test": 6,
+    "calls_known": 47,
+    "calls_missing": 17,
+    "calls_unmatched": 7,
+    "missing_kinds": {
+      "function": 17
+    }
+  },
+  "num2words": {
+    "functions": 473,
+    "ran": 460,
+    "tests": 1494,
+    "failed": 6,
+    "same_results": true,
+    "functions_per_test": 12,
+    "calls_known": 437,
+    "calls_missing": 398,
+    "calls_unmatched": 0,
+    "missing_kinds": {
+      "method": 396,
+      "special": 2
+    }
+  },
+  "packaging": {
+    "error": "left out: tests take over 170 seconds with livemap"
+  },
+  "pydash": {
+    "functions": 520,
+    "ran": 501,
+    "tests": 3967,
+    "failed": 0,
+    "same_results": true,
+    "functions_per_test": 5,
+    "calls_known": 508,
+    "calls_missing": 118,
+    "calls_unmatched": 0,
+    "missing_kinds": {
+      "function": 90,
+      "special": 17,
+      "method": 10,
+      "property": 1
+    }
+  },
+  "python-tabulate": {
+    "functions": 76,
+    "ran": 76,
+    "tests": 348,
+    "failed": 0,
+    "same_results": true,
+    "functions_per_test": 36,
+    "calls_known": 77,
+    "calls_missing": 22,
+    "calls_unmatched": 0,
+    "missing_kinds": {
+      "function": 21,
+      "method": 1
+    }
+  },
+  "rich": {
+    "functions": 898,
+    "ran": 820,
+    "tests": 984,
+    "failed": 1,
+    "same_results": true,
+    "functions_per_test": 8,
+    "calls_known": 980,
+    "calls_missing": 515,
+    "calls_unmatched": 23,
+    "missing_kinds": {
+      "method": 264,
+      "special": 149,
+      "property": 81,
+      "function": 21
+    }
+  },
+  "sqlparse": {
+    "functions": 217,
+    "ran": 212,
+    "tests": 540,
+    "failed": 0,
+    "same_results": true,
+    "functions_per_test": 70,
+    "calls_known": 177,
+    "calls_missing": 230,
+    "calls_unmatched": 0,
+    "missing_kinds": {
+      "method": 151,
+      "function": 49,
+      "special": 28,
+      "property": 2
+    }
+  },
+  "tenacity": {
+    "functions": 174,
+    "ran": 153,
+    "tests": 184,
+    "failed": 0,
+    "same_results": true,
+    "functions_per_test": 16,
+    "calls_known": 118,
+    "calls_missing": 101,
+    "calls_unmatched": 0,
+    "missing_kinds": {
+      "special": 43,
+      "method": 24,
+      "function": 20,
+      "property": 14
+    }
+  },
+  "validators": {
+    "functions": 97,
+    "ran": 97,
+    "tests": 1516,
+    "failed": 0,
+    "same_results": true,
+    "functions_per_test": 4,
+    "calls_known": 39,
+    "calls_missing": 78,
+    "calls_unmatched": 0,
+    "missing_kinds": {
+      "function": 70,
+      "special": 7,
+      "method": 1
+    }
+  },
+  "w3lib": {
+    "functions": 95,
+    "ran": 93,
+    "tests": 2006,
+    "failed": 0,
+    "same_results": true,
+    "functions_per_test": 10,
+    "calls_known": 111,
+    "calls_missing": 2,
+    "calls_unmatched": 0,
+    "missing_kinds": {
+      "special": 2
+    }
+  }
+}

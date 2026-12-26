@@ -1,0 +1,95 @@
+{
+  "graphify": "0.9.133",
+  "repos": {
+    "boltons": {
+      "repo": "mahmoud/boltons",
+      "commit": "d31d821d56c8f7756af9c30a864077f2e5855321",
+      "install": []
+    },
+    "click": {
+      "repo": "pallets/click",
+      "commit": "fb0a8e1a6283e5267478120a6cc0a01909fff3b0",
+      "install": [],
+      "pytest": ["-m", "not stress"]
+    },
+    "humanize": {
+      "repo": "python-humanize/humanize",
+      "commit": "5455ef847853c62582bcb03092e85b042ab45ad8",
+      "install": ["freezegun", "pytest-codspeed"]
+    },
+    "inflect": {
+      "repo": "jaraco/inflect",
+      "commit": "2084a52769175d8159474779f7cfa71f08f2f911",
+      "install": []
+    },
+    "jmespath.py": {
+      "repo": "jmespath/jmespath.py",
+      "commit": "2812594e69d43098ef60f81f4efc404c071b0418",
+      "install": []
+    },
+    "jsonpickle": {
+      "repo": "jsonpickle/jsonpickle",
+      "commit": "2694510501f838c4b43d4958d53bf6b1ff0a74c0",
+      "install": ["tzdata"]
+    },
+    "more-itertools": {
+      "repo": "more-itertools/more-itertools",
+      "commit": "dee080e17b6f9130c3e381f49578caa258e08a36",
+      "install": []
+    },
+    "natsort": {
+      "repo": "SethMMorton/natsort",
+      "commit": "e9a3a2a307580a1f2be8c57bba50fba45789ada0",
+      "install": ["hypothesis", "pytest-mock"]
+    },
+    "num2words": {
+      "repo": "savoirfairelinux/num2words",
+      "commit": "07814cb114157f582c40a00119c2e9faba8dcee2",
+      "install": ["delegator.py"]
+    },
+    "packaging": {
+      "repo": "pypa/packaging",
+      "commit": "219904a1428b96bf7031d11738dc45b42c241b2b",
+      "install": ["pretend", "hypothesis", "tomli_w"],
+      "pytest": ["-m", "not property"]
+    },
+    "pydash": {
+      "repo": "dgilland/pydash",
+      "commit": "5d14cf50851a00b8892ed58107dad2cf59f8bcf1",
+      "install": [],
+      "pytest": ["--ignore=tests/pytest_mypy_testing"]
+    },
+    "python-tabulate": {
+      "repo": "astanin/python-tabulate",
+      "commit": "268615a5c27dc40e5c22454c07b44d5c50410da0",
+      "install": []
+    },
+    "rich": {
+      "repo": "Textualize/rich",
+      "commit": "7d1483398facc2a90e7dd247cf5a355980fb2d97",
+      "install": ["attrs"]
+    },
+    "sqlparse": {
+      "repo": "andialbrecht/sqlparse",
+      "commit": "7d5bbe37a381913c2e86c135833ce4329c642cd0",
+      "install": []
+    },
+    "tenacity": {
+      "repo": "jd/tenacity",
+      "commit": "72a0d432ffbd14ef7f5d8d41798a3c296db53cfd",
+      "install": ["tornado", "typeguard"]
+    },
+    "validators": {
+      "repo": "python-validators/validators",
+      "commit": "22786cc6e7283a0fa452c179797e447f798db9f0",
+      "install": [
+        "eth-hash[pycryptodome]"
+      ]
+    },
+    "w3lib": {
+      "repo": "scrapy/w3lib",
+      "commit": "9082174750e5100f9ef73e1f47374edba0e35574",
+      "install": ["hypothesis"]
+    }
+  }
+}
