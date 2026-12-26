@@ -1,0 +1,140 @@
+{
+ "humanize": [
+  {
+   "function": "src/humanize/i18n.py:thousands_separator",
+   "was": "return _THOUSANDS_SEPARATOR.get(getattr(_CURRENT, \"locale\", None), \",\")",
+   "now": "return None",
+   "failing": 72,
+   "ran": 17,
+   "suspect": 2,
+   "error": null,
+   "picked": 77,
+   "tests": 896,
+   "missed": []
+  },
+  {
+   "function": "src/humanize/i18n.py:decimal_separator",
+   "was": "return _DECIMAL_SEPARATOR.get(getattr(_CURRENT, \"locale\", None), \".\")",
+   "now": "return None",
+   "failing": 110,
+   "ran": 19,
+   "suspect": 1,
+   "error": null,
+   "picked": 115,
+   "tests": 896,
+   "missed": []
+  },
+  {
+   "function": "src/humanize/time.py:_date_and_delta",
+   "was": "date = now - delta",
+   "now": "date = now + delta",
+   "failing": 1,
+   "ran": 3,
+   "suspect": 2,
+   "error": null,
+   "picked": 260,
+   "tests": 896,
+   "missed": []
+  },
+  {
+   "function": "src/humanize/i18n.py:_ngettext",
+   "was": "return get_translation().ngettext(message, plural, num)",
+   "now": "return None",
+   "failing": 269,
+   "ran": 18,
+   "suspect": 1,
+   "error": null,
+   "picked": 270,
+   "tests": 896,
+   "missed": []
+  }
+ ],
+ "natsort": [
+  {
+   "function": "natsort/compat/locale.py:dumb_sort",
+   "was": "return strxfrm(\"A\") < strxfrm(\"a\")",
+   "now": "return None",
+   "result": "no test failed"
+  },
+  {
+   "function": "natsort/compat/locale.py:get_decimal_point",
+   "was": "return locale.localeconv()[\"decimal_point\"]",
+   "now": "return None",
+   "failing": 4,
+   "ran": 13,
+   "suspect": 2,
+   "error": null,
+   "picked": 34,
+   "tests": 363,
+   "missed": []
+  },
+  {
+   "function": "natsort/utils.py:path_splitter",
+   "was": "return filter(None, ichain(path_parts, base_component, suffixes))",
+   "now": "return None",
+   "failing": 37,
+   "ran": 39,
+   "suspect": 1,
+   "error": null,
+   "picked": 37,
+   "tests": 363,
+   "missed": []
+  },
+  {
+   "function": "natsort/utils.py:NumericalRegularExpressions.int_nosign",
+   "was": "return cls._construct_regex(r\"(\\d+|[{digits}])\")",
+   "now": "return None",
+   "result": "no test failed"
+  }
+ ],
+ "inflect": [
+  {
+   "function": "inflect/__init__.py:engine.num",
+   "was": "return str(count)",
+   "now": "return None",
+   "failing": 4,
+   "ran": 15,
+   "suspect": 1,
+   "error": null,
+   "picked": 31,
+   "tests": 289,
+   "missed": []
+  },
+  {
+   "function": "inflect/__init__.py:engine._sub_ord",
+   "was": "return new + \"th\" * (new == val)",
+   "now": "return None",
+   "failing": 13,
+   "ran": 33,
+   "suspect": 1,
+   "error": null,
+   "picked": 13,
+   "tests": 289,
+   "missed": []
+  },
+  {
+   "function": "inflect/__init__.py:engine.group1bsub",
+   "was": "return f\"{unit[units]}, \"",
+   "now": "return None",
+   "failing": 6,
+   "ran": 18,
+   "suspect": 1,
+   "error": null,
+   "picked": 7,
+   "tests": 289,
+   "missed": []
+  },
+  {
+   "function": "inflect/__init__.py:engine._indef_article",
+   "was": "return f\"{count} {word}\"",
+   "now": "return None",
+   "failing": 3,
+   "ran": 30,
+   "suspect": 1,
+   "error": null,
+   "picked": 48,
+   "tests": 289,
+   "missed": []
+  }
+ ]
+}

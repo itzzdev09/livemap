@@ -1,0 +1,7183 @@
+{
+ "rich": {
+  "repo": "Textualize/rich",
+  "source": [
+   "rich"
+  ],
+  "commit": "fd981823644ccf50d685ac9c0cfe8e1e56c9dd35",
+  "issues": [
+   {
+    "issue": 1591,
+    "title": "[BUG] Writing JSON to STDOUT",
+    "changed": [
+     [
+      "rich/console.py",
+      "Console._check_buffer"
+     ]
+    ]
+   },
+   {
+    "issue": 2745,
+    "title": "[BUG] Panel title/subtitle styles are overriden by border style",
+    "changed": [
+     [
+      "rich/panel.py",
+      "Panel.__rich_console__"
+     ]
+    ]
+   },
+   {
+    "issue": 2942,
+    "title": "[BUG] Style.clear_meta_and_links should reset hash",
+    "changed": [
+     [
+      "rich/style.py",
+      "Style.clear_meta_and_links"
+     ]
+    ]
+   },
+   {
+    "issue": 3014,
+    "title": "[BUG] `Text.append_tokens` does not strip control codes",
+    "changed": [
+     [
+      "rich/text.py",
+      "Text.append_tokens"
+     ]
+    ]
+   },
+   {
+    "issue": 3027,
+    "title": "[BUG] Extra Space above Certain Markdown Tables",
+    "changed": [
+     [
+      "rich/markdown.py",
+      "Markdown.__rich_console__"
+     ]
+    ]
+   },
+   {
+    "issue": 3295,
+    "title": "[BUG] Overriding `background_color` of `Syntax` doesn't include padding",
+    "changed": [
+     [
+      "rich/syntax.py",
+      "Syntax.__rich_console__"
+     ]
+    ]
+   },
+   {
+    "issue": 3368,
+    "title": "[BUG] Test failures with Python 3.13.0b1: test_pretty.py and dataclass repr",
+    "changed": [
+     [
+      "rich/pretty.py",
+      "_is_dataclass_repr"
+     ]
+    ]
+   },
+   {
+    "issue": 3417,
+    "title": "[BUG] Dataclass attributes specified with `init=False` cause error in pretty printing",
+    "changed": [
+     [
+      "rich/pretty.py",
+      "traverse.<locals>._traverse"
+     ]
+    ]
+   },
+   {
+    "issue": 3419,
+    "title": "[BUG] highlighting for console.print cannot be enabled per line later on if disabled during creation of Console",
+    "changed": [
+     [
+      "rich/console.py",
+      "Console._collect_renderables"
+     ]
+    ]
+   },
+   {
+    "issue": 3479,
+    "title": "[BUG] Infinite loop in Text.append",
+    "changed": [
+     [
+      "rich/text.py",
+      "Text.append"
+     ],
+     [
+      "rich/text.py",
+      "Text.append_text"
+     ]
+    ]
+   },
+   {
+    "issue": 3517,
+    "title": "[BUG] Post 13.8.1 table automatic highlighting no longer works",
+    "changed": [
+     [
+      "rich/table.py",
+      "Table.add_row"
+     ]
+    ]
+   },
+   {
+    "issue": 3569,
+    "title": "[BUG]In the latest versions rich \"Title\" without color",
+    "changed": [
+     [
+      "rich/panel.py",
+      "Panel.__rich_console__"
+     ]
+    ]
+   },
+   {
+    "issue": 3577,
+    "title": "[BUG] Trailing line break removed by Text.from_ansi().",
+    "changed": [
+     [
+      "rich/ansi.py",
+      "AnsiDecoder.decode"
+     ]
+    ]
+   },
+   {
+    "issue": 3644,
+    "title": "[BUG] [TYPING] Live class __enter__ method return type improperly annotated as \"Live\" instead of typing.Self",
+    "changed": [
+     [
+      "rich/live.py",
+      "Live.__enter__"
+     ]
+    ]
+   },
+   {
+    "issue": 3682,
+    "title": "[BUG] RecursionError when attempting to capture a traceback from an error (Rich v14.0.0)",
+    "changed": [
+     [
+      "rich/traceback.py",
+      "Traceback.extract"
+     ]
+    ]
+   },
+   {
+    "issue": 3706,
+    "title": "[DOC BUG] `rich.progress.track()` documentation uses \"sequence\" instead of \"iterable\"",
+    "changed": [
+     [
+      "rich/progress.py",
+      "track"
+     ],
+     [
+      "rich/progress.py",
+      "Progress.track"
+     ]
+    ]
+   },
+   {
+    "issue": 3708,
+    "title": "[BUG] Rich enters infinite loop in certain cases when printing exceptions",
+    "changed": [
+     [
+      "rich/traceback.py",
+      "Traceback.extract"
+     ]
+    ]
+   },
+   {
+    "issue": 3727,
+    "title": "[BUG] `Syntax` wrapping doesn't account for padding",
+    "changed": [
+     [
+      "rich/syntax.py",
+      "Syntax.__init__"
+     ],
+     [
+      "rich/syntax.py",
+      "Syntax.__rich_measure__"
+     ],
+     [
+      "rich/syntax.py",
+      "Syntax.__rich_console__"
+     ],
+     [
+      "rich/syntax.py",
+      "Syntax._get_syntax"
+     ]
+    ]
+   },
+   {
+    "issue": 3729,
+    "title": "[BUG] Incorrect type hint for `RichHandler.tracebacks_code_width`",
+    "changed": [
+     [
+      "rich/logging.py",
+      "RichHandler.__init__"
+     ]
+    ]
+   },
+   {
+    "issue": 3740,
+    "title": "[BUG] test_assemble_meta fails with Python 3.14.0b1",
+    "changed": [
+     [
+      "rich/console.py",
+      "Console.print"
+     ]
+    ]
+   },
+   {
+    "issue": 3784,
+    "title": "[BUG]Typing of console.save_html is overly strict.",
+    "changed": [
+     [
+      "rich/console.py",
+      "Console.save_text"
+     ],
+     [
+      "rich/console.py",
+      "Console.save_html"
+     ],
+     [
+      "rich/console.py",
+      "Console.save_svg"
+     ]
+    ]
+   },
+   {
+    "issue": 3796,
+    "title": "[BUG] Live with empty render leaves behind a spurious newline",
+    "changed": [
+     [
+      "rich/live.py",
+      "Live.stop"
+     ]
+    ]
+   },
+   {
+    "issue": 3838,
+    "title": "[BUG] Background color carries over onto the following line when soft wrapping is enabled.",
+    "changed": [
+     [
+      "rich/console.py",
+      "Console.print"
+     ]
+    ]
+   },
+   {
+    "issue": 3841,
+    "title": "[BUG] Trailing background color is trimmed when soft wrapping is enabled",
+    "changed": [
+     [
+      "rich/text.py",
+      "Text.wrap"
+     ]
+    ]
+   },
+   {
+    "issue": 3871,
+    "title": "[BUG] Table padding is miscalculated in first column",
+    "changed": [
+     [
+      "rich/table.py",
+      "Table._get_padding_width"
+     ]
+    ]
+   },
+   {
+    "issue": 3881,
+    "title": "[BUG] PromptBase.on_validate_error should explicitly enable markup",
+    "changed": [
+     [
+      "rich/prompt.py",
+      "PromptBase.on_validate_error"
+     ]
+    ]
+   },
+   {
+    "issue": 3943,
+    "title": "[BUG] Certain Nerd Fonts are considered as double characters (they are not)",
+    "changed": [
+     [
+      "rich/cells.py",
+      "get_character_cell_size"
+     ]
+    ]
+   },
+   {
+    "issue": 3947,
+    "title": "[BUG] If the text contains '\\u200d', console.print may throw a RuntimeError",
+    "changed": [
+     [
+      "rich/cells.py",
+      "get_character_cell_size"
+     ]
+    ]
+   },
+   {
+    "issue": 3950,
+    "title": "[BUG] `cell_len` doesn't account for control characters",
+    "changed": [
+     [
+      "rich/cells.py",
+      "get_character_cell_size"
+     ]
+    ]
+   },
+   {
+    "issue": 4038,
+    "title": "[BUG] `TableDataElement.on_text` clobbers syntax-highlight spans for inline code",
+    "changed": [
+     [
+      "rich/markdown.py",
+      "TableDataElement.on_text"
+     ]
+    ]
+   }
+  ]
+ },
+ "click": {
+  "repo": "pallets/click",
+  "source": [
+   "src/click"
+  ],
+  "commit": "cab9483a30379f9b8e3ddb72d5a4e88f88d517b6",
+  "issues": [
+   {
+    "issue": 375,
+    "title": "Help section for arguments",
+    "changed": [
+     [
+      "src/click/core.py",
+      "Command.format_help"
+     ],
+     [
+      "src/click/core.py",
+      "Command.format_options"
+     ],
+     [
+      "src/click/core.py",
+      "Argument.__init__"
+     ]
+    ]
+   },
+   {
+    "issue": 587,
+    "title": "add help to click argument",
+    "changed": [
+     [
+      "src/click/core.py",
+      "Command.format_help"
+     ],
+     [
+      "src/click/core.py",
+      "Command.format_options"
+     ],
+     [
+      "src/click/core.py",
+      "Argument.__init__"
+     ]
+    ]
+   },
+   {
+    "issue": 737,
+    "title": "Enable CliRunner to echo output to stdout/stderr",
+    "changed": [
+     [
+      "src/click/testing.py",
+      "_NamedTextIOWrapper.__init__"
+     ],
+     [
+      "src/click/testing.py",
+      "CliRunner.__init__"
+     ],
+     [
+      "src/click/testing.py",
+      "CliRunner.isolation"
+     ],
+     [
+      "src/click/testing.py",
+      "CliRunner.invoke"
+     ]
+    ]
+   },
+   {
+    "issue": 843,
+    "title": "`click.testing.CliRunner.invoke` prevents use of `pdb`",
+    "changed": [
+     [
+      "src/click/testing.py",
+      "CliRunner.isolation"
+     ]
+    ]
+   },
+   {
+    "issue": 854,
+    "title": "`CliRunner` does not capture `logging` output on `stdout`",
+    "changed": [
+     [
+      "src/click/testing.py",
+      "_NamedTextIOWrapper.__init__"
+     ],
+     [
+      "src/click/testing.py",
+      "CliRunner.__init__"
+     ],
+     [
+      "src/click/testing.py",
+      "CliRunner.isolation"
+     ],
+     [
+      "src/click/testing.py",
+      "CliRunner.invoke"
+     ]
+    ]
+   },
+   {
+    "issue": 1026,
+    "title": "click.edit() Support Editor Paths Containing Spaces",
+    "changed": [
+     [
+      "src/click/_termui_impl.py",
+      "pager"
+     ],
+     [
+      "src/click/_termui_impl.py",
+      "_pipepager"
+     ],
+     [
+      "src/click/_termui_impl.py",
+      "_tempfilepager"
+     ],
+     [
+      "src/click/_termui_impl.py",
+      "Editor.get_editor"
+     ],
+     [
+      "src/click/_termui_impl.py",
+      "open_url"
+     ]
+    ]
+   },
+   {
+    "issue": 1049,
+    "title": "@click.argument don't support help parameter",
+    "changed": [
+     [
+      "src/click/core.py",
+      "Command.format_help"
+     ],
+     [
+      "src/click/core.py",
+      "Command.format_options"
+     ],
+     [
+      "src/click/core.py",
+      "Argument.__init__"
+     ]
+    ]
+   },
+   {
+    "issue": 1272,
+    "title": "Choices.get_metavar makes all choices look optional",
+    "changed": [
+     [
+      "src/click/core.py",
+      "Argument.make_metavar"
+     ]
+    ]
+   },
+   {
+    "issue": 1394,
+    "title": "Command w/o args displaying usage should return non-zero",
+    "changed": [
+     [
+      "src/click/core.py",
+      "Command.parse_args"
+     ],
+     [
+      "src/click/core.py",
+      "Group.parse_args"
+     ],
+     [
+      "src/click/core.py",
+      "Group.resolve_command"
+     ]
+    ]
+   },
+   {
+    "issue": 1476,
+    "title": "Use subprocess instead of os.system",
+    "changed": [
+     [
+      "src/click/_termui_impl.py",
+      "pager"
+     ],
+     [
+      "src/click/_termui_impl.py",
+      "_pipepager"
+     ],
+     [
+      "src/click/_termui_impl.py",
+      "_tempfilepager"
+     ],
+     [
+      "src/click/_termui_impl.py",
+      "Editor.get_editor"
+     ],
+     [
+      "src/click/_termui_impl.py",
+      "open_url"
+     ]
+    ]
+   },
+   {
+    "issue": 1486,
+    "title": "Not specifying a group's command exits with code 0",
+    "changed": [
+     [
+      "src/click/core.py",
+      "Command.parse_args"
+     ],
+     [
+      "src/click/core.py",
+      "Group.parse_args"
+     ],
+     [
+      "src/click/core.py",
+      "Group.resolve_command"
+     ]
+    ]
+   },
+   {
+    "issue": 1884,
+    "title": "`version_option` doesn't automatically detect version anymore with click 8.0.0",
+    "changed": [
+     [
+      "src/click/decorators.py",
+      "version_option.<locals>.callback"
+     ]
+    ]
+   },
+   {
+    "issue": 2012,
+    "title": "`flag_value` is passed through `ParamType.convert`",
+    "changed": [
+     [
+      "src/click/core.py",
+      "Option.__init__"
+     ]
+    ]
+   },
+   {
+    "issue": 2193,
+    "title": "`ctx.color` is ignored in `ClickException.show()`",
+    "changed": [
+     [
+      "src/click/exceptions.py",
+      "ClickException.__init__"
+     ],
+     [
+      "src/click/exceptions.py",
+      "ClickException.show"
+     ]
+    ]
+   },
+   {
+    "issue": 2331,
+    "title": "`version_option` module name and package name are not equivalent",
+    "changed": [
+     [
+      "src/click/decorators.py",
+      "version_option.<locals>.callback"
+     ]
+    ]
+   },
+   {
+    "issue": 2356,
+    "title": "`show_choices=False` seems to have no effect",
+    "changed": [
+     [
+      "src/click/types.py",
+      "Choice.get_metavar"
+     ]
+    ]
+   },
+   {
+    "issue": 2396,
+    "title": "Issue UserWarning when overriding Parameter name",
+    "changed": [
+     [
+      "src/click/core.py",
+      "Command.get_params"
+     ],
+     [
+      "src/click/core.py",
+      "Argument._parse_decls"
+     ]
+    ]
+   },
+   {
+    "issue": 2412,
+    "title": "`CliRunner` causes `subprocess.run(..., stdout=sys.stderr)` to raise `UnsupportedOperation`",
+    "changed": [
+     [
+      "src/click/testing.py",
+      "_NamedTextIOWrapper.__init__"
+     ],
+     [
+      "src/click/testing.py",
+      "CliRunner.isolation"
+     ]
+    ]
+   },
+   {
+    "issue": 2447,
+    "title": "Exception information isn't passed through to context.with_resource managed resources",
+    "changed": [
+     [
+      "src/click/core.py",
+      "Context.__exit__"
+     ],
+     [
+      "src/click/core.py",
+      "Context.close"
+     ]
+    ]
+   },
+   {
+    "issue": 2468,
+    "title": "Cannot test output to `stderr`",
+    "changed": [
+     [
+      "src/click/testing.py",
+      "_NamedTextIOWrapper.__init__"
+     ],
+     [
+      "src/click/testing.py",
+      "CliRunner.__init__"
+     ],
+     [
+      "src/click/testing.py",
+      "CliRunner.isolation"
+     ],
+     [
+      "src/click/testing.py",
+      "CliRunner.invoke"
+     ]
+    ]
+   },
+   {
+    "issue": 2500,
+    "title": "Empty string default values are not displayed",
+    "changed": [
+     [
+      "src/click/core.py",
+      "Option.get_help_record"
+     ]
+    ]
+   },
+   {
+    "issue": 2516,
+    "title": "Split extra help item computing with help record rendering",
+    "changed": [
+     [
+      "src/click/core.py",
+      "Option.get_help_record"
+     ]
+    ]
+   },
+   {
+    "issue": 2542,
+    "title": "`echo_via_pager` not working as expected with generators",
+    "changed": [
+     [
+      "src/click/termui.py",
+      "echo_via_pager"
+     ]
+    ]
+   },
+   {
+    "issue": 2609,
+    "title": "`progressbar(hide=True)` option for hiding the progress bar",
+    "changed": [
+     [
+      "src/click/_termui_impl.py",
+      "ProgressBar.__init__"
+     ],
+     [
+      "src/click/_termui_impl.py",
+      "ProgressBar.render_finish"
+     ],
+     [
+      "src/click/_termui_impl.py",
+      "ProgressBar.render_progress"
+     ],
+     [
+      "src/click/_termui_impl.py",
+      "ProgressBar.generator"
+     ],
+     [
+      "src/click/termui.py",
+      "progressbar"
+     ]
+    ]
+   },
+   {
+    "issue": 2621,
+    "title": "Allow customizing fail message for invalid choice in `click.types.Choice`",
+    "changed": [
+     [
+      "src/click/types.py",
+      "Choice.convert"
+     ]
+    ]
+   },
+   {
+    "issue": 2632,
+    "title": "Flag option with secondary opts: show_default=True does not show value from default_map in \"help\" output",
+    "changed": [
+     [
+      "src/click/core.py",
+      "Option.get_help_record"
+     ]
+    ]
+   },
+   {
+    "issue": 2638,
+    "title": "Shell completion bash version check fail in git-bash on windows",
+    "changed": [
+     [
+      "src/click/shell_completion.py",
+      "BashComplete._check_version"
+     ]
+    ]
+   },
+   {
+    "issue": 2644,
+    "title": "Click doesn't close file options during shell completion",
+    "changed": [
+     [
+      "src/click/shell_completion.py",
+      "_resolve_context"
+     ]
+    ]
+   },
+   {
+    "issue": 2674,
+    "title": "echo_via_pager with generators leaves terminal in broken state",
+    "changed": [
+     [
+      "src/click/_termui_impl.py",
+      "_pipepager"
+     ]
+    ]
+   },
+   {
+    "issue": 2682,
+    "title": "Revisiting stderr flush in CLIRunner",
+    "changed": [
+     [
+      "src/click/testing.py",
+      "CliRunner.invoke"
+     ]
+    ]
+   },
+   {
+    "issue": 2703,
+    "title": "zsh completion still misbehaving in the presence of `:`",
+    "changed": [
+     [
+      "src/click/shell_completion.py",
+      "ZshComplete.format_completion"
+     ]
+    ]
+   },
+   {
+    "issue": 2705,
+    "title": "Setting color=True in runner.invoke on windows strips ansi codes",
+    "changed": [
+     [
+      "src/click/testing.py",
+      "CliRunner.isolation"
+     ]
+    ]
+   },
+   {
+    "issue": 2745,
+    "title": "Modifying `default_map` in callback behaves differently between click 7.1.2 and 8.0.0",
+    "changed": [
+     [
+      "src/click/core.py",
+      "Parameter.consume_value"
+     ]
+    ]
+   },
+   {
+    "issue": 2746,
+    "title": "`flag_value` is not taken into account with `envvar`",
+    "changed": [
+     [
+      "src/click/core.py",
+      "Option.resolve_envvar_value"
+     ]
+    ]
+   },
+   {
+    "issue": 2764,
+    "title": "Provide suggestions for misspelled subcommands",
+    "changed": [
+     [
+      "src/click/core.py",
+      "Group.resolve_command"
+     ],
+     [
+      "src/click/exceptions.py",
+      "NoSuchOption.__init__"
+     ],
+     [
+      "src/click/exceptions.py",
+      "NoSuchOption.format_message"
+     ],
+     [
+      "src/click/parser.py",
+      "_OptionParser._match_long_opt"
+     ]
+    ]
+   },
+   {
+    "issue": 2777,
+    "title": "Incorrect type hint for `param_hint` in `BadParameter` exception",
+    "changed": [
+     [
+      "src/click/exceptions.py",
+      "BadParameter.__init__"
+     ],
+     [
+      "src/click/exceptions.py",
+      "MissingParameter.__init__"
+     ],
+     [
+      "src/click/exceptions.py",
+      "MissingParameter.format_message"
+     ]
+    ]
+   },
+   {
+    "issue": 2790,
+    "title": "Nested command option shadowing `-h` prints wrong suggestion",
+    "changed": [
+     [
+      "src/click/exceptions.py",
+      "UsageError.show"
+     ]
+    ]
+   },
+   {
+    "issue": 2809,
+    "title": "`@click.Option` with `'hide_input' = True` (used for password) and custom `type` parameter doesn't show custom error message",
+    "changed": [
+     [
+      "src/click/termui.py",
+      "prompt"
+     ]
+    ]
+   },
+   {
+    "issue": 2813,
+    "title": "_is_incomplete_option incorrectly processes last_option in loop",
+    "changed": [
+     [
+      "src/click/shell_completion.py",
+      "_is_incomplete_option"
+     ]
+    ]
+   },
+   {
+    "issue": 2817,
+    "title": "Set the `catch_exceptions` value for the whole runner",
+    "changed": [
+     [
+      "src/click/testing.py",
+      "CliRunner.__init__"
+     ],
+     [
+      "src/click/testing.py",
+      "CliRunner.invoke"
+     ]
+    ]
+   },
+   {
+    "issue": 2832,
+    "title": "Regression: Help option subclassing no longer works with verion 8.1.8 ",
+    "changed": [
+     [
+      "src/click/core.py",
+      "Command.get_help_option"
+     ],
+     [
+      "src/click/core.py",
+      "Command.get_help_option.<locals>.show_help"
+     ],
+     [
+      "src/click/decorators.py",
+      "help_option"
+     ]
+    ]
+   },
+   {
+    "issue": 2836,
+    "title": "`show_default` as a string isn't used in prompts as the default shown",
+    "changed": [
+     [
+      "src/click/core.py",
+      "Option.prompt_for_value"
+     ],
+     [
+      "src/click/termui.py",
+      "_build_prompt"
+     ],
+     [
+      "src/click/termui.py",
+      "prompt"
+     ]
+    ]
+   },
+   {
+    "issue": 2856,
+    "title": "Incompatibility with pyright 1.1.394",
+    "changed": [
+     [
+      "src/click/_winconsole.py",
+      "get_buffer"
+     ]
+    ]
+   },
+   {
+    "issue": 2865,
+    "title": "`CliRunner` terminates with `io.UnsupportedOperation` when using `faulthandler`",
+    "changed": [
+     [
+      "src/click/testing.py",
+      "_NamedTextIOWrapper.__init__"
+     ],
+     [
+      "src/click/testing.py",
+      "CliRunner.isolation"
+     ]
+    ]
+   },
+   {
+    "issue": 2879,
+    "title": "Reorder ParameterSource",
+    "changed": [
+     [
+      "src/click/core.py",
+      "Parameter.handle_parse_result"
+     ],
+     [
+      "src/click/core.py",
+      "Option.consume_value"
+     ]
+    ]
+   },
+   {
+    "issue": 2939,
+    "title": "Click 8.2.1 CliRunner raises SystemExit(1) when using click.File's stdin support",
+    "changed": [
+     [
+      "src/click/testing.py",
+      "CliRunner.isolation.<locals>.visible_input"
+     ],
+     [
+      "src/click/testing.py",
+      "CliRunner.isolation.<locals>.hidden_input"
+     ]
+    ]
+   },
+   {
+    "issue": 2943,
+    "title": "_pipepager() fails with mutli-call binaries",
+    "changed": [
+     [
+      "src/click/_termui_impl.py",
+      "_pipepager"
+     ],
+     [
+      "src/click/_termui_impl.py",
+      "_tempfilepager"
+     ]
+    ]
+   },
+   {
+    "issue": 2968,
+    "title": "backspace and line-wrapping acting strange on Linux",
+    "changed": [
+     [
+      "src/click/termui.py",
+      "prompt.<locals>.prompt_func"
+     ],
+     [
+      "src/click/termui.py",
+      "confirm"
+     ]
+    ]
+   },
+   {
+    "issue": 2986,
+    "title": "Drop `colorama`",
+    "changed": [
+     [
+      "src/click/_compat.py",
+      "auto_wrap_for_ansi"
+     ],
+     [
+      "src/click/_compat.py",
+      "auto_wrap_for_ansi.<locals>._safe_write"
+     ],
+     [
+      "src/click/utils.py",
+      "echo"
+     ]
+    ]
+   },
+   {
+    "issue": 2994,
+    "title": "`launch()` cannot locate files with spaces in the name on Windows",
+    "changed": [
+     [
+      "src/click/_termui_impl.py",
+      "open_url"
+     ]
+    ]
+   },
+   {
+    "issue": 2995,
+    "title": "Incorrect handling of quoted & escaped parameters for Fish completions",
+    "changed": [
+     [
+      "src/click/shell_completion.py",
+      "FishComplete.get_completion_args"
+     ]
+    ]
+   },
+   {
+    "issue": 3019,
+    "title": "click.prompt and click.confirm argument prompt_suffix no longer works when suffix is empty",
+    "changed": [
+     [
+      "src/click/termui.py",
+      "prompt.<locals>.prompt_func"
+     ],
+     [
+      "src/click/termui.py",
+      "confirm"
+     ]
+    ]
+   },
+   {
+    "issue": 3039,
+    "title": "Pager Popen() should not use `shell=True` now that the command is a list",
+    "changed": [
+     [
+      "src/click/_termui_impl.py",
+      "_pipepager"
+     ]
+    ]
+   },
+   {
+    "issue": 3043,
+    "title": "Multi-line help text is not handled correctly in fish",
+    "changed": [
+     [
+      "src/click/shell_completion.py",
+      "FishComplete.format_completion"
+     ]
+    ]
+   },
+   {
+    "issue": 3059,
+    "title": "With `invoke_without_command` set, commands are not marked as optional",
+    "changed": [
+     [
+      "src/click/core.py",
+      "Group.__init__"
+     ]
+    ]
+   },
+   {
+    "issue": 3066,
+    "title": "`ctx.invoke` passes `Sentinel` to command",
+    "changed": [
+     [
+      "src/click/core.py",
+      "Context.invoke"
+     ]
+    ]
+   },
+   {
+    "issue": 3067,
+    "title": "`pyright --verifytypes` reports incomplete coverage",
+    "changed": [
+     [
+      "src/click/core.py",
+      "Parameter.__init__"
+     ],
+     [
+      "src/click/core.py",
+      "Option.__init__"
+     ]
+    ]
+   },
+   {
+    "issue": 3071,
+    "title": "`default=True` on feature flags is order-sensitive",
+    "changed": [
+     [
+      "src/click/core.py",
+      "Command.parse_args"
+     ],
+     [
+      "src/click/core.py",
+      "Parameter.handle_parse_result"
+     ]
+    ]
+   },
+   {
+    "issue": 3084,
+    "title": "Bug: Optional value not optional anymore",
+    "changed": [
+     [
+      "src/click/core.py",
+      "Option.__init__"
+     ]
+    ]
+   },
+   {
+    "issue": 3105,
+    "title": "`FuncParamType` should use `ValueError` for `self.fail(message)`",
+    "changed": [
+     [
+      "src/click/types.py",
+      "FuncParamType.convert"
+     ]
+    ]
+   },
+   {
+    "issue": 3107,
+    "title": "Suggest `Did you mean` for misspelled commands",
+    "changed": [
+     [
+      "src/click/core.py",
+      "Group.resolve_command"
+     ],
+     [
+      "src/click/exceptions.py",
+      "NoSuchOption.__init__"
+     ],
+     [
+      "src/click/exceptions.py",
+      "NoSuchOption.format_message"
+     ],
+     [
+      "src/click/parser.py",
+      "_OptionParser._match_long_opt"
+     ]
+    ]
+   },
+   {
+    "issue": 3111,
+    "title": "New \"default\" behaviour in Click 8.3.x is broken for negative boolean flags",
+    "changed": [
+     [
+      "src/click/core.py",
+      "Option.get_default"
+     ]
+    ]
+   },
+   {
+    "issue": 3121,
+    "title": "Using a class as a `flag_value` causes the default to be instantiated in click 8.3.0",
+    "changed": [
+     [
+      "src/click/core.py",
+      "Option.__init__"
+     ]
+    ]
+   },
+   {
+    "issue": 3125,
+    "title": "`version_option` ignores `package_name`",
+    "changed": [
+     [
+      "src/click/decorators.py",
+      "version_option.<locals>.callback"
+     ]
+    ]
+   },
+   {
+    "issue": 3136,
+    "title": "Sentinel available in context during option callbacks",
+    "changed": [
+     [
+      "src/click/core.py",
+      "Parameter.process_value"
+     ]
+    ]
+   },
+   {
+    "issue": 3145,
+    "title": "`lookup_default` returns `Sentinel.UNSET` instead of `None`",
+    "changed": [
+     [
+      "src/click/core.py",
+      "Context.lookup_default"
+     ],
+     [
+      "src/click/core.py",
+      "Parameter.get_default"
+     ],
+     [
+      "src/click/core.py",
+      "Parameter.consume_value"
+     ]
+    ]
+   },
+   {
+    "issue": 3164,
+    "title": "`click.launch()` does not work for (non local) urls on Windows",
+    "changed": [
+     [
+      "src/click/_termui_impl.py",
+      "open_url"
+     ]
+    ]
+   },
+   {
+    "issue": 3242,
+    "title": "Flush `stdin` after writing to a pager",
+    "changed": [
+     [
+      "src/click/termui.py",
+      "echo_via_pager"
+     ]
+    ]
+   },
+   {
+    "issue": 3277,
+    "title": "zsh completion setup fails with 'parse error near elif'",
+    "changed": [
+     [
+      "src/click/shell_completion.py",
+      "shell_complete"
+     ]
+    ]
+   },
+   {
+    "issue": 3360,
+    "title": "Empty output from `HelpFormatter.write_usage` for a program without arguments",
+    "changed": [
+     [
+      "src/click/formatting.py",
+      "HelpFormatter.write_usage"
+     ]
+    ]
+   },
+   {
+    "issue": 3403,
+    "title": "\"default\" behaviour in Click 8.3.x changes with enable/disable boolean flag pair",
+    "changed": [
+     [
+      "src/click/core.py",
+      "Context.__init__"
+     ],
+     [
+      "src/click/core.py",
+      "Parameter.__init__"
+     ],
+     [
+      "src/click/core.py",
+      "Parameter.handle_parse_result"
+     ]
+    ]
+   },
+   {
+    "issue": 3449,
+    "title": "\"I/O operation on closed file\" error with CliRunner and echo_via_pager under 8.4",
+    "changed": [
+     [
+      "src/click/_termui_impl.py",
+      "_nullpager"
+     ]
+    ]
+   },
+   {
+    "issue": 3458,
+    "title": "`get_parameter_source()` returns `None` in 8.4.0",
+    "changed": [
+     [
+      "src/click/core.py",
+      "Parameter.handle_parse_result"
+     ]
+    ]
+   },
+   {
+    "issue": 3487,
+    "title": "Echoing empty bytes or bytearray raises TypeError",
+    "changed": [
+     [
+      "src/click/utils.py",
+      "echo"
+     ]
+    ]
+   },
+   {
+    "issue": 3502,
+    "title": "fish completion is broken in 8.4.1",
+    "changed": [
+     [
+      "src/click/shell_completion.py",
+      "FishComplete.format_completion"
+     ]
+    ]
+   }
+  ]
+ },
+ "pydash": {
+  "repo": "dgilland/pydash",
+  "source": [
+   "src/pydash"
+  ],
+  "commit": "fcf3dd440f117b2922fe1862fde857e26f8f3b8d",
+  "issues": [
+   {
+    "issue": 115,
+    "title": "throttle behavior different from lodash: no trailing edge call",
+    "changed": [
+     [
+      "src/pydash/functions.py",
+      "Throttle.__init__"
+     ],
+     [
+      "src/pydash/functions.py",
+      "Throttle.__call__"
+     ]
+    ]
+   },
+   {
+    "issue": 129,
+    "title": "pick_by has different behavior with iteratee=None compared to lodash",
+    "changed": [
+     [
+      "src/pydash/objects.py",
+      "pick_by"
+     ]
+    ]
+   },
+   {
+    "issue": 167,
+    "title": "Pydash.debounce is instead throttling the function",
+    "changed": [
+     [
+      "src/pydash/functions.py",
+      "Debounce.__init__"
+     ],
+     [
+      "src/pydash/functions.py",
+      "Debounce.__call__"
+     ]
+    ]
+   },
+   {
+    "issue": 171,
+    "title": "Flatten should support generators / querysets",
+    "changed": [
+     [
+      "src/pydash/arrays.py",
+      "iterflatten"
+     ]
+    ]
+   },
+   {
+    "issue": 204,
+    "title": "Take while does not support generators",
+    "changed": [
+     [
+      "src/pydash/arrays.py",
+      "drop_while"
+     ],
+     [
+      "src/pydash/arrays.py",
+      "take_while"
+     ]
+    ]
+   },
+   {
+    "issue": 210,
+    "title": "Wrong assumption of function argcount when using a negated lambda assigned as a class attribute",
+    "changed": [
+     [
+      "src/pydash/functions.py",
+      "Flow.__init__"
+     ],
+     [
+      "src/pydash/functions.py",
+      "Flow.__call__"
+     ],
+     [
+      "src/pydash/helpers.py",
+      "getargcount"
+     ]
+    ]
+   },
+   {
+    "issue": 213,
+    "title": "Unexpected difference in path behavior for set_() when accessing attribute of object",
+    "changed": [
+     [
+      "src/pydash/objects.py",
+      "update_with"
+     ],
+     [
+      "src/pydash/objects.py",
+      "unset"
+     ],
+     [
+      "src/pydash/utilities.py",
+      "to_path"
+     ],
+     [
+      "src/pydash/utilities.py",
+      "to_path_tokens"
+     ]
+    ]
+   },
+   {
+    "issue": 217,
+    "title": "multiply does not math",
+    "changed": [
+     [
+      "src/pydash/numerical.py",
+      "call_math_operator"
+     ]
+    ]
+   },
+   {
+    "issue": 220,
+    "title": "Embrace the tuple",
+    "changed": [
+     [
+      "src/pydash/arrays.py",
+      "unzip"
+     ],
+     [
+      "src/pydash/arrays.py",
+      "zip_"
+     ],
+     [
+      "src/pydash/objects.py",
+      "to_pairs"
+     ]
+    ]
+   },
+   {
+    "issue": 231,
+    "title": "mypy overload-overlap errors starting with mypy==1.11.0",
+    "changed": [
+     [
+      "src/pydash/objects.py",
+      "invert"
+     ]
+    ]
+   },
+   {
+    "issue": 240,
+    "title": "Security: pydash RESTRICTED_KEYS Regression via `__class__` Traversal",
+    "changed": [
+     [
+      "src/pydash/helpers.py",
+      "_raise_if_restricted_key"
+     ]
+    ]
+   },
+   {
+    "issue": 249,
+    "title": "to_list() on a dict returns dict_values, not a list",
+    "changed": [
+     [
+      "src/pydash/objects.py",
+      "to_list"
+     ]
+    ]
+   },
+   {
+    "issue": 281,
+    "title": "truncate drops a complete word at a separator boundary",
+    "changed": [
+     [
+      "src/pydash/strings.py",
+      "truncate"
+     ]
+    ]
+   },
+   {
+    "issue": 289,
+    "title": "number_format inserts a separator after the minus sign for negative numbers",
+    "changed": [
+     [
+      "src/pydash/strings.py",
+      "number_format"
+     ]
+    ]
+   },
+   {
+    "issue": 290,
+    "title": "retry: jitter accumulates and is scaled across attempts",
+    "changed": [
+     [
+      "src/pydash/utilities.py",
+      "retry"
+     ],
+     [
+      "src/pydash/utilities.py",
+      "retry.<locals>.decorator.<locals>.decorated"
+     ]
+    ]
+   },
+   {
+    "issue": 291,
+    "title": "floor and ceil give wrong results with precision due to float error",
+    "changed": [
+     [
+      "src/pydash/numerical.py",
+      "ceil"
+     ],
+     [
+      "src/pydash/numerical.py",
+      "floor"
+     ],
+     [
+      "src/pydash/numerical.py",
+      "rounder"
+     ],
+     [
+      "src/pydash/numerical.py",
+      "rounder.<locals>.rounder_func"
+     ]
+    ]
+   },
+   {
+    "issue": 308,
+    "title": "Anchored replacements allow regex alternatives outside the requested boundary",
+    "changed": [
+     [
+      "src/pydash/strings.py",
+      "replace"
+     ]
+    ]
+   },
+   {
+    "issue": 309,
+    "title": "reduce_right visits dictionary values forward and generic mapping keys instead of values",
+    "changed": [
+     [
+      "src/pydash/collections.py",
+      "reduce_right"
+     ]
+    ]
+   },
+   {
+    "issue": 312,
+    "title": "pick_by interprets literal property keys as nested paths",
+    "changed": [
+     [
+      "src/pydash/objects.py",
+      "pick_by"
+     ]
+    ]
+   },
+   {
+    "issue": 313,
+    "title": "conforms mixes path existence checks with literal property lookup",
+    "changed": [
+     [
+      "src/pydash/utilities.py",
+      "conforms.<locals>._conforms"
+     ]
+    ]
+   },
+   {
+    "issue": 316,
+    "title": "sort ignores false-valued comparator callables",
+    "changed": [
+     [
+      "src/pydash/arrays.py",
+      "sort"
+     ]
+    ]
+   },
+   {
+    "issue": 322,
+    "title": "Substring helpers replace empty boundary matches with the entire input",
+    "changed": [
+     [
+      "src/pydash/strings.py",
+      "substr_left_end"
+     ],
+     [
+      "src/pydash/strings.py",
+      "substr_right"
+     ]
+    ]
+   },
+   {
+    "issue": 323,
+    "title": "order_by returns keys instead of values for generic mappings",
+    "changed": [
+     [
+      "src/pydash/collections.py",
+      "order_by"
+     ]
+    ]
+   },
+   {
+    "issue": 335,
+    "title": "Remaining ordering helpers process generic mapping keys instead of values",
+    "changed": [
+     [
+      "src/pydash/collections.py",
+      "sort_by"
+     ],
+     [
+      "src/pydash/numerical.py",
+      "max_by"
+     ],
+     [
+      "src/pydash/numerical.py",
+      "min_by"
+     ]
+    ]
+   },
+   {
+    "issue": 336,
+    "title": "includes ignores from_index when searching dictionary values",
+    "changed": [
+     [
+      "src/pydash/collections.py",
+      "includes"
+     ]
+    ]
+   },
+   {
+    "issue": 340,
+    "title": "is_equal_with returns None for equal empty containers with a fallback customizer",
+    "changed": [
+     [
+      "src/pydash/predicates.py",
+      "is_equal_with"
+     ]
+    ]
+   },
+   {
+    "issue": 341,
+    "title": "is_match_with silently hides exceptions from nested custom comparisons",
+    "changed": [
+     [
+      "src/pydash/predicates.py",
+      "is_match_with"
+     ]
+    ]
+   },
+   {
+    "issue": 344,
+    "title": "chunk loses precision or overflows for large integer sizes",
+    "changed": [
+     [
+      "src/pydash/arrays.py",
+      "chunk"
+     ]
+    ]
+   },
+   {
+    "issue": 345,
+    "title": "zip_with drops the final array when the optional iteratee is omitted",
+    "changed": [
+     [
+      "src/pydash/arrays.py",
+      "zip_with"
+     ]
+    ]
+   },
+   {
+    "issue": 349,
+    "title": "prune cuts complete words containing digits or uncased letters",
+    "changed": [
+     [
+      "src/pydash/strings.py",
+      "prune.<locals>.repl"
+     ]
+    ]
+   },
+   {
+    "issue": 352,
+    "title": "retry silently ignores false-valued on_exception callables",
+    "changed": [
+     [
+      "src/pydash/utilities.py",
+      "retry"
+     ],
+     [
+      "src/pydash/utilities.py",
+      "retry.<locals>.decorator.<locals>.decorated"
+     ]
+    ]
+   },
+   {
+    "issue": 353,
+    "title": "Single-bound random samples do not start at zero as documented",
+    "changed": [
+     [
+      "src/pydash/utilities.py",
+      "random"
+     ]
+    ]
+   },
+   {
+    "issue": 357,
+    "title": "Global JavaScript-style regex matching returns captures instead of full matches",
+    "changed": [
+     [
+      "src/pydash/strings.py",
+      "JSRegExp.find"
+     ]
+    ]
+   },
+   {
+    "issue": 358,
+    "title": "pull_all_by and pull_all_with lose custom criteria during final removal",
+    "changed": [
+     [
+      "src/pydash/arrays.py",
+      "pull_all_by"
+     ],
+     [
+      "src/pydash/arrays.py",
+      "pull_all_with"
+     ]
+    ]
+   },
+   {
+    "issue": 362,
+    "title": "JavaScript-style regex wrappers ignore multiline and dot-all flags",
+    "changed": [
+     [
+      "src/pydash/strings.py",
+      "JSRegExp.__init__"
+     ]
+    ]
+   },
+   {
+    "issue": 366,
+    "title": "invoke_map loses callable return types in direct and chained calls",
+    "changed": [
+     [
+      "src/pydash/collections.py",
+      "invoke_map"
+     ]
+    ]
+   },
+   {
+    "issue": 388,
+    "title": "sorted_uniq_by rejects iteratees returning a different criterion type",
+    "changed": [
+     [
+      "src/pydash/arrays.py",
+      "sorted_uniq_by"
+     ]
+    ]
+   },
+   {
+    "issue": 391,
+    "title": "Mean type annotations lose Decimal and other arithmetic result types",
+    "changed": [
+     [
+      "src/pydash/numerical.py",
+      "moving_mean"
+     ]
+    ]
+   },
+   {
+    "issue": 394,
+    "title": "number_format reverses multi-character grouping separators",
+    "changed": [
+     [
+      "src/pydash/strings.py",
+      "number_format"
+     ]
+    ]
+   },
+   {
+    "issue": 401,
+    "title": "variance returns zero for high-baseline integers with a small spread",
+    "changed": [
+     [
+      "src/pydash/numerical.py",
+      "variance"
+     ]
+    ]
+   },
+   {
+    "issue": 402,
+    "title": "once can execute its callback twice when calls overlap across threads",
+    "changed": [
+     [
+      "src/pydash/functions.py",
+      "Once.__init__"
+     ],
+     [
+      "src/pydash/functions.py",
+      "Once.__call__"
+     ]
+    ]
+   },
+   {
+    "issue": 403,
+    "title": "unzip tuple return annotations describe rows rather than columns",
+    "changed": [
+     [
+      "src/pydash/arrays.py",
+      "zip_object_deep"
+     ]
+    ]
+   },
+   {
+    "issue": 408,
+    "title": "to_list swallows TypeError raised while consuming iterable values",
+    "changed": [
+     [
+      "src/pydash/objects.py",
+      "to_list"
+     ]
+    ]
+   },
+   {
+    "issue": 411,
+    "title": "Iterator-based matches predicates lose their criteria after use",
+    "changed": [
+     [
+      "src/pydash/utilities.py",
+      "matches"
+     ]
+    ]
+   },
+   {
+    "issue": 418,
+    "title": "find_last_key evaluates predicates in forward order",
+    "changed": [
+     [
+      "src/pydash/objects.py",
+      "find_last_key"
+     ]
+    ]
+   },
+   {
+    "issue": 421,
+    "title": "Empty paths can overwrite or remove the None key",
+    "changed": [
+     [
+      "src/pydash/objects.py",
+      "update_with"
+     ],
+     [
+      "src/pydash/objects.py",
+      "unset"
+     ]
+    ]
+   },
+   {
+    "issue": 427,
+    "title": "Deep merges alias distinct string and integer mapping keys",
+    "changed": [
+     [
+      "src/pydash/objects.py",
+      "_merge_with"
+     ]
+    ]
+   },
+   {
+    "issue": 430,
+    "title": "drop_while keeps calling its predicate after the first false result",
+    "changed": [
+     [
+      "src/pydash/arrays.py",
+      "drop_while"
+     ],
+     [
+      "src/pydash/helpers.py",
+      "iteriteratee"
+     ]
+    ]
+   },
+   {
+    "issue": 443,
+    "title": "ary with a negative limit truncates arguments under python -O",
+    "changed": [
+     [
+      "src/pydash/functions.py",
+      "Ary.__init__"
+     ]
+    ]
+   },
+   {
+    "issue": 446,
+    "title": "nest raises IndexError for an empty list of grouping properties",
+    "changed": [
+     [
+      "src/pydash/collections.py",
+      "nest"
+     ]
+    ]
+   },
+   {
+    "issue": 449,
+    "title": "over_args rejects keyword arguments required by the wrapped function",
+    "changed": [
+     [
+      "src/pydash/functions.py",
+      "OverArgs.__call__"
+     ]
+    ]
+   },
+   {
+    "issue": 451,
+    "title": "order_by truth-tests iterable sort directions before reading them",
+    "changed": [
+     [
+      "src/pydash/collections.py",
+      "order_by"
+     ]
+    ]
+   },
+   {
+    "issue": 454,
+    "title": "index_of raises TypeError for range sequences",
+    "changed": [
+     [
+      "src/pydash/arrays.py",
+      "index_of"
+     ]
+    ]
+   },
+   {
+    "issue": 457,
+    "title": "includes raises KeyError for generic mappings",
+    "changed": [
+     [
+      "src/pydash/collections.py",
+      "includes"
+     ]
+    ]
+   },
+   {
+    "issue": 461,
+    "title": "nth exhausts non-sequence iterables after the requested item",
+    "changed": [
+     [
+      "src/pydash/arrays.py",
+      "nth"
+     ]
+    ]
+   },
+   {
+    "issue": 464,
+    "title": "slope returns NaN for finite coordinates whose exact slope is 1",
+    "changed": [
+     [
+      "src/pydash/numerical.py",
+      "slope"
+     ]
+    ]
+   },
+   {
+    "issue": 465,
+    "title": "std_deviation annotations reject working iterable and mapping inputs",
+    "changed": [
+     [
+      "src/pydash/numerical.py",
+      "std_deviation"
+     ]
+    ]
+   },
+   {
+    "issue": 468,
+    "title": "pad_start and pad_end build the full pattern for each output character",
+    "changed": [
+     [
+      "src/pydash/strings.py",
+      "pad_end"
+     ],
+     [
+      "src/pydash/strings.py",
+      "pad_start"
+     ]
+    ]
+   },
+   {
+    "issue": 473,
+    "title": "to_boolean combines valid regex rules into invalid or incorrect patterns",
+    "changed": [
+     [
+      "src/pydash/objects.py",
+      "to_boolean.<locals>.boolean_match"
+     ]
+    ]
+   },
+   {
+    "issue": 475,
+    "title": "to_number returns None for finite floats when rounding overflows",
+    "changed": [
+     [
+      "src/pydash/objects.py",
+      "to_number"
+     ]
+    ]
+   },
+   {
+    "issue": 479,
+    "title": "last_index_of overflows on ranges longer than sys.maxsize",
+    "changed": [
+     [
+      "src/pydash/arrays.py",
+      "last_index_of"
+     ]
+    ]
+   },
+   {
+    "issue": 483,
+    "title": "assign and assign_with reject Mapping sources without copy methods",
+    "changed": [
+     [
+      "src/pydash/objects.py",
+      "assign_with"
+     ]
+    ]
+   },
+   {
+    "issue": 486,
+    "title": "std_deviation overflows on finite samples with representable deviations",
+    "changed": [
+     [
+      "src/pydash/numerical.py",
+      "std_deviation"
+     ]
+    ]
+   },
+   {
+    "issue": 489,
+    "title": "Default mean calculations overflow before dividing finite float totals",
+    "changed": [
+     [
+      "src/pydash/numerical.py",
+      "mean_by"
+     ]
+    ]
+   },
+   {
+    "issue": 492,
+    "title": "variance and std_deviation reject NumPy arrays with ambiguous truth values",
+    "changed": [
+     [
+      "src/pydash/numerical.py",
+      "variance"
+     ]
+    ]
+   },
+   {
+    "issue": 499,
+    "title": "zip_object type declarations reject supported iterable values",
+    "changed": [
+     [
+      "src/pydash/arrays.py",
+      "zip_object_deep"
+     ]
+    ]
+   },
+   {
+    "issue": 526,
+    "title": "mean_by can return infinity for finite values produced by an iteratee",
+    "changed": [
+     [
+      "src/pydash/numerical.py",
+      "mean_by"
+     ]
+    ]
+   },
+   {
+    "issue": 528,
+    "title": "zscore raises TypeError for Decimal inputs accepted by its type hints",
+    "changed": [
+     [
+      "src/pydash/numerical.py",
+      "zscore"
+     ]
+    ]
+   },
+   {
+    "issue": 548,
+    "title": "unique_id can return duplicate IDs when prefix formatting re-enters it",
+    "changed": [
+     [
+      "src/pydash/utilities.py",
+      "unique_id"
+     ]
+    ]
+   },
+   {
+    "issue": 561,
+    "title": "ceil, floor and round_ return wrong values for whole numbers at negative precision",
+    "changed": [
+     [
+      "src/pydash/numerical.py",
+      "rounder.<locals>.rounder_func"
+     ]
+    ]
+   },
+   {
+    "issue": 592,
+    "title": "is_equal raises RecursionError for independently constructed cyclic containers",
+    "changed": [
+     [
+      "src/pydash/predicates.py",
+      "is_equal_with"
+     ]
+    ]
+   }
+  ]
+ },
+ "packaging": {
+  "repo": "pypa/packaging",
+  "source": [
+   "src/packaging"
+  ],
+  "commit": "769823740a8f5e6b0e37fd05f57f091b56b0ceeb",
+  "issues": [
+   {
+    "issue": 306,
+    "title": "Check for SpecifierSet syntactic consistency",
+    "changed": [
+     [
+      "src/packaging/specifiers.py",
+      "Specifier.__init__"
+     ],
+     [
+      "src/packaging/specifiers.py",
+      "SpecifierSet.__init__"
+     ],
+     [
+      "src/packaging/specifiers.py",
+      "SpecifierSet.prereleases"
+     ]
+    ]
+   },
+   {
+    "issue": 441,
+    "title": "provide mechanism to construct a version from the normalized metadata",
+    "changed": [
+     [
+      "src/packaging/version.py",
+      "Version.pre"
+     ]
+    ]
+   },
+   {
+    "issue": 503,
+    "title": "Document `markers.default_environment()`",
+    "changed": [
+     [
+      "src/packaging/markers.py",
+      "default_environment"
+     ],
+     [
+      "src/packaging/markers.py",
+      "Marker.evaluate"
+     ]
+    ]
+   },
+   {
+    "issue": 504,
+    "title": "Document or rename `markers.format_full_version()`",
+    "changed": [
+     [
+      "src/packaging/markers.py",
+      "format_full_version"
+     ],
+     [
+      "src/packaging/markers.py",
+      "default_environment"
+     ]
+    ]
+   },
+   {
+    "issue": 577,
+    "title": "migrating from distlib.wheel: `packaging.utils.parse_wheel_filename` allows illegal platform tags",
+    "changed": [
+     [
+      "src/packaging/tags.py",
+      "parse_tag"
+     ],
+     [
+      "src/packaging/utils.py",
+      "parse_wheel_filename"
+     ]
+    ]
+   },
+   {
+    "issue": 678,
+    "title": "Non-tagged Python builds use non-PEP 440 versions",
+    "changed": [
+     [
+      "src/packaging/markers.py",
+      "Marker.evaluate"
+     ]
+    ]
+   },
+   {
+    "issue": 740,
+    "title": "Document `markers.default_environment()` and specify its return type via a `TypedDict`",
+    "changed": [
+     [
+      "src/packaging/markers.py",
+      "default_environment"
+     ],
+     [
+      "src/packaging/markers.py",
+      "Marker.evaluate"
+     ]
+    ]
+   },
+   {
+    "issue": 766,
+    "title": "Arbitrary equality not matching when a prerelease? Even with `prereleases=True`",
+    "changed": [
+     [
+      "src/packaging/specifiers.py",
+      "Specifier.filter"
+     ],
+     [
+      "src/packaging/specifiers.py",
+      "SpecifierSet.__init__"
+     ],
+     [
+      "src/packaging/specifiers.py",
+      "SpecifierSet.__and__"
+     ],
+     [
+      "src/packaging/specifiers.py",
+      "SpecifierSet.contains"
+     ]
+    ]
+   },
+   {
+    "issue": 767,
+    "title": "Permit `contains` calls to Specifier[Set] to use arbitrary strings",
+    "changed": [
+     [
+      "src/packaging/specifiers.py",
+      "_coerce_version"
+     ],
+     [
+      "src/packaging/specifiers.py",
+      "Specifier.filter"
+     ],
+     [
+      "src/packaging/specifiers.py",
+      "SpecifierSet.contains"
+     ],
+     [
+      "src/packaging/specifiers.py",
+      "SpecifierSet.filter"
+     ]
+    ]
+   },
+   {
+    "issue": 781,
+    "title": "Provide a way to get just pure Python tags",
+    "changed": [
+     [
+      "src/packaging/tags.py",
+      "compatible_tags"
+     ]
+    ]
+   },
+   {
+    "issue": 810,
+    "title": "`Specifier` Greater than comparison returns incorrect result for a version with dev+local parts",
+    "changed": [
+     [
+      "src/packaging/specifiers.py",
+      "Specifier._compare_greater_than"
+     ]
+    ]
+   },
+   {
+    "issue": 831,
+    "title": "Unclear documentation and error messages around combining post releases and prefix matches",
+    "changed": [
+     [
+      "src/packaging/_parser.py",
+      "_parse_version_many"
+     ]
+    ]
+   },
+   {
+    "issue": 854,
+    "title": "SpecifierSet.contains's installed kwarg not following PEP 440",
+    "changed": [
+     [
+      "src/packaging/specifiers.py",
+      "Specifier.contains"
+     ],
+     [
+      "src/packaging/specifiers.py",
+      "Specifier.filter"
+     ],
+     [
+      "src/packaging/specifiers.py",
+      "SpecifierSet.contains"
+     ],
+     [
+      "src/packaging/specifiers.py",
+      "SpecifierSet.filter"
+     ]
+    ]
+   },
+   {
+    "issue": 856,
+    "title": "Why does the `filter` method of `SpecifierSet` with a single specifier behave differently to `Specifier`? ",
+    "changed": [
+     [
+      "src/packaging/specifiers.py",
+      "Specifier.contains"
+     ],
+     [
+      "src/packaging/specifiers.py",
+      "Specifier.filter"
+     ],
+     [
+      "src/packaging/specifiers.py",
+      "SpecifierSet.contains"
+     ],
+     [
+      "src/packaging/specifiers.py",
+      "SpecifierSet.filter"
+     ]
+    ]
+   },
+   {
+    "issue": 885,
+    "title": "Support PEP 751 in `markers`",
+    "changed": [
+     [
+      "src/packaging/markers.py",
+      "_eval_op"
+     ],
+     [
+      "src/packaging/markers.py",
+      "_normalize"
+     ],
+     [
+      "src/packaging/markers.py",
+      "_evaluate_markers"
+     ],
+     [
+      "src/packaging/markers.py",
+      "Marker.evaluate"
+     ]
+    ]
+   },
+   {
+    "issue": 895,
+    "title": "If no prerelease value is explicitly set, `Specifier[Set].contains` should default to `prerelease=True`.",
+    "changed": [
+     [
+      "src/packaging/specifiers.py",
+      "Specifier.contains"
+     ],
+     [
+      "src/packaging/specifiers.py",
+      "Specifier.filter"
+     ],
+     [
+      "src/packaging/specifiers.py",
+      "SpecifierSet.contains"
+     ],
+     [
+      "src/packaging/specifiers.py",
+      "SpecifierSet.filter"
+     ]
+    ]
+   },
+   {
+    "issue": 909,
+    "title": "Bug: `parse_wheel_filenames` accepts wheel filenames with unsorted compressed tag sets",
+    "changed": [
+     [
+      "src/packaging/tags.py",
+      "parse_tag"
+     ],
+     [
+      "src/packaging/utils.py",
+      "parse_wheel_filename"
+     ]
+    ]
+   },
+   {
+    "issue": 938,
+    "title": "Invalid version error with evaluating markers",
+    "changed": [
+     [
+      "src/packaging/markers.py",
+      "_eval_op"
+     ],
+     [
+      "src/packaging/markers.py",
+      "_evaluate_markers"
+     ]
+    ]
+   },
+   {
+    "issue": 940,
+    "title": "Add an unsatisfiability check method to `SpecifierSet`",
+    "changed": [
+     [
+      "src/packaging/specifiers.py",
+      "Specifier.__init__"
+     ],
+     [
+      "src/packaging/specifiers.py",
+      "SpecifierSet.__init__"
+     ],
+     [
+      "src/packaging/specifiers.py",
+      "SpecifierSet.prereleases"
+     ]
+    ]
+   },
+   {
+    "issue": 941,
+    "title": "Bug in `SpecifierSet.filter` when there are multiple specifiers, both final and pre-releases versions, but only pre-release versions should match",
+    "changed": [
+     [
+      "src/packaging/specifiers.py",
+      "SpecifierSet.filter"
+     ]
+    ]
+   },
+   {
+    "issue": 945,
+    "title": "Support package Metadata version 2.5 (Import-Name)",
+    "changed": [
+     [
+      "src/packaging/metadata.py",
+      "parse_email"
+     ]
+    ]
+   },
+   {
+    "issue": 978,
+    "title": "arbitrary equality and version normalization",
+    "changed": [
+     [
+      "src/packaging/specifiers.py",
+      "Specifier.filter"
+     ],
+     [
+      "src/packaging/specifiers.py",
+      "SpecifierSet.__init__"
+     ],
+     [
+      "src/packaging/specifiers.py",
+      "SpecifierSet.__and__"
+     ],
+     [
+      "src/packaging/specifiers.py",
+      "SpecifierSet.contains"
+     ]
+    ]
+   },
+   {
+    "issue": 1018,
+    "title": "`__hash__` in `Requirement` is breaking inheritance",
+    "changed": [
+     [
+      "src/packaging/markers.py",
+      "Marker.__repr__"
+     ],
+     [
+      "src/packaging/markers.py",
+      "Marker.__hash__"
+     ],
+     [
+      "src/packaging/requirements.py",
+      "Requirement.__repr__"
+     ],
+     [
+      "src/packaging/requirements.py",
+      "Requirement.__hash__"
+     ]
+    ]
+   },
+   {
+    "issue": 1066,
+    "title": "[Feature Request] Consider adding a `key` argument to `SpecifierSet.filter()`",
+    "changed": [
+     [
+      "src/packaging/specifiers.py",
+      "BaseSpecifier.filter"
+     ],
+     [
+      "src/packaging/specifiers.py",
+      "Specifier.filter"
+     ],
+     [
+      "src/packaging/specifiers.py",
+      "SpecifierSet.filter"
+     ]
+    ]
+   },
+   {
+    "issue": 1067,
+    "title": "Provide Public API to normalize version parts",
+    "changed": [
+     [
+      "src/packaging/version.py",
+      "Version.pre"
+     ]
+    ]
+   },
+   {
+    "issue": 1154,
+    "title": "Oversized numeric components raise ValueError instead of InvalidVersion / InvalidSpecifier in packaging 26.0",
+    "changed": [
+     [
+      "src/packaging/version.py",
+      "Version.__init__"
+     ]
+    ]
+   },
+   {
+    "issue": 1220,
+    "title": "Limiting the maximum number of tags on `Tag.parse_tag()`",
+    "changed": [
+     [
+      "src/packaging/tags.py",
+      "parse_tag"
+     ]
+    ]
+   },
+   {
+    "issue": 1312,
+    "title": "Clarify set-valued marker handling for extras and selected-extra evaluation",
+    "changed": [
+     [
+      "src/packaging/markers.py",
+      "_evaluate_markers"
+     ],
+     [
+      "src/packaging/markers.py",
+      "Marker.evaluate"
+     ]
+    ]
+   },
+   {
+    "issue": 1315,
+    "title": "`str(Marker(...))` drops parentheses of a nested group and changes evaluation",
+    "changed": [
+     [
+      "src/packaging/markers.py",
+      "_format_marker"
+     ]
+    ]
+   },
+   {
+    "issue": 1318,
+    "title": "TypeError: 'NoneType' object is not iterable on `if _SIMPLE_VERSION_INDICATORS.issuperset(version):`",
+    "changed": [
+     [
+      "src/packaging/version.py",
+      "Version.__init__"
+     ]
+    ]
+   },
+   {
+    "issue": 1399,
+    "title": "`Value.serialize()` does not escape backslashes, so `str(Marker(x))` can re-parse to a marker that evaluates differently",
+    "changed": [
+     [
+      "src/packaging/_parser.py",
+      "process_python_str"
+     ]
+    ]
+   },
+   {
+    "issue": 1449,
+    "title": "Deeply nested markers raise `RecursionError` instead of `InvalidMarker` / `InvalidRequirement`",
+    "changed": [
+     [
+      "src/packaging/_parser.py",
+      "_parse_marker"
+     ],
+     [
+      "src/packaging/_parser.py",
+      "_parse_marker_atom"
+     ]
+    ]
+   },
+   {
+    "issue": 1468,
+    "title": "Feature request: Create prepared environments and allow markers to evaluate them",
+    "changed": [
+     [
+      "src/packaging/markers.py",
+      "_normalize"
+     ],
+     [
+      "src/packaging/markers.py",
+      "_evaluate_markers"
+     ]
+    ]
+   }
+  ]
+ },
+ "werkzeug": {
+  "repo": "pallets/werkzeug",
+  "source": [
+   "src/werkzeug"
+  ],
+  "commit": "91c2c882fc2f73951ebcf0b1ede039c0cf7657e3",
+  "issues": [
+   {
+    "issue": 2831,
+    "title": "test.Client is incorrectly using isinstance check instead of issubclass",
+    "changed": [
+     [
+      "src/werkzeug/test.py",
+      "Client.__init__"
+     ]
+    ]
+   },
+   {
+    "issue": 2840,
+    "title": "`pyright` in strict mode errors when using `formparser.MultiPartParser.parse`",
+    "changed": [
+     [
+      "src/werkzeug/formparser.py",
+      "MultiPartParser.parse"
+     ]
+    ]
+   },
+   {
+    "issue": 2842,
+    "title": "MultiDict does not handle None values",
+    "changed": [
+     [
+      "src/werkzeug/datastructures/structures.py",
+      "TypeConversionDict.get"
+     ]
+    ]
+   },
+   {
+    "issue": 2891,
+    "title": "TLS validation in local dev does not work",
+    "changed": [
+     [
+      "src/werkzeug/serving.py",
+      "generate_adhoc_ssl_pair"
+     ],
+     [
+      "src/werkzeug/serving.py",
+      "make_ssl_devcert"
+     ]
+    ]
+   },
+   {
+    "issue": 2945,
+    "title": "watchdog: Prevent reload if a file gets closed without any changes",
+    "changed": [
+     [
+      "src/werkzeug/_reloader.py",
+      "WatchdogReloaderLoop.__init__"
+     ],
+     [
+      "src/werkzeug/_reloader.py",
+      "WatchdogReloaderLoop.__init__.<locals>.EventHandler.on_any_event"
+     ]
+    ]
+   },
+   {
+    "issue": 2952,
+    "title": "Logging breaks with clients having IPv6 addresses with a scope component",
+    "changed": [
+     [
+      "src/werkzeug/serving.py",
+      "WSGIRequestHandler.log"
+     ]
+    ]
+   },
+   {
+    "issue": 2955,
+    "title": "Authorization parameter parsing fails on invalid value",
+    "changed": [
+     [
+      "src/werkzeug/http.py",
+      "parse_dict_header"
+     ]
+    ]
+   },
+   {
+    "issue": 2976,
+    "title": "`get(type=)` should catch TypeError consistently",
+    "changed": [
+     [
+      "src/werkzeug/datastructures/structures.py",
+      "MultiDict.getlist"
+     ],
+     [
+      "src/werkzeug/datastructures/structures.py",
+      "CombinedMultiDict.get"
+     ]
+    ]
+   },
+   {
+    "issue": 2980,
+    "title": "clean up cache control attributes",
+    "changed": [
+     [
+      "src/werkzeug/datastructures/cache_control.py",
+      "cache_control_property"
+     ],
+     [
+      "src/werkzeug/datastructures/cache_control.py",
+      "_CacheControl._get_cache_value"
+     ],
+     [
+      "src/werkzeug/datastructures/cache_control.py",
+      "_CacheControl._set_cache_value"
+     ]
+    ]
+   },
+   {
+    "issue": 3007,
+    "title": "check `request.trusted_hosts` in `Map.bind_to_environ`",
+    "changed": [
+     [
+      "src/werkzeug/routing/map.py",
+      "Map.bind_to_environ"
+     ]
+    ]
+   },
+   {
+    "issue": 3037,
+    "title": "Adding the same route twice will silently fail, should raise an exception instead",
+    "changed": [
+     [
+      "src/werkzeug/routing/matcher.py",
+      "StateMachineMatcher.add"
+     ],
+     [
+      "src/werkzeug/routing/rules.py",
+      "Rule.__eq__"
+     ],
+     [
+      "src/werkzeug/routing/rules.py",
+      "Rule.__str__"
+     ]
+    ]
+   },
+   {
+    "issue": 3054,
+    "title": "watchdog reloader uses excessive CPU",
+    "changed": [
+     [
+      "src/werkzeug/_reloader.py",
+      "WatchdogReloaderLoop.__init__"
+     ],
+     [
+      "src/werkzeug/_reloader.py",
+      "WatchdogReloaderLoop.__init__.<locals>.EventHandler.on_any_event"
+     ],
+     [
+      "src/werkzeug/_reloader.py",
+      "WatchdogReloaderLoop.trigger_reload"
+     ],
+     [
+      "src/werkzeug/_reloader.py",
+      "WatchdogReloaderLoop.run"
+     ]
+    ]
+   },
+   {
+    "issue": 3065,
+    "title": "werkzeug misdecodes multipart line breaks if 64kb chunk ends in the middle of final CR+LF",
+    "changed": [
+     [
+      "src/werkzeug/sansio/multipart.py",
+      "MultipartDecoder._parse_data"
+     ]
+    ]
+   },
+   {
+    "issue": 3075,
+    "title": "DebugApplication(..., pin_security=False) no longer works",
+    "changed": [
+     [
+      "src/werkzeug/debug/__init__.py",
+      "DebuggedApplication.pin"
+     ]
+    ]
+   },
+   {
+    "issue": 3077,
+    "title": "multipart/form-data parsing appears to truncate a file part by 1 byte",
+    "changed": [
+     [
+      "src/werkzeug/sansio/multipart.py",
+      "MultipartDecoder.last_newline"
+     ],
+     [
+      "src/werkzeug/sansio/multipart.py",
+      "MultipartDecoder._parse_data"
+     ]
+    ]
+   },
+   {
+    "issue": 3090,
+    "title": "Slow reloading in watchdog mode",
+    "changed": [
+     [
+      "src/werkzeug/_reloader.py",
+      "WatchdogReloaderLoop.__init__"
+     ],
+     [
+      "src/werkzeug/_reloader.py",
+      "WatchdogReloaderLoop.__init__.<locals>.EventHandler.on_any_event"
+     ]
+    ]
+   },
+   {
+    "issue": 3105,
+    "title": "duplicate rule check needs to consider more",
+    "changed": [
+     [
+      "src/werkzeug/routing/matcher.py",
+      "StateMachineMatcher.add"
+     ],
+     [
+      "src/werkzeug/routing/rules.py",
+      "Rule.__eq__"
+     ],
+     [
+      "src/werkzeug/routing/rules.py",
+      "Rule.__str__"
+     ]
+    ]
+   },
+   {
+    "issue": 3108,
+    "title": "Response.make_conditional(..., accept_ranges=True) does not send Accept-Ranges header early enough",
+    "changed": [
+     [
+      "src/werkzeug/wrappers/response.py",
+      "Response._process_range_request"
+     ]
+    ]
+   },
+   {
+    "issue": 3138,
+    "title": "WSGIRequestHandler sends 100 Continue twice when client sends Expect: 100-continue",
+    "changed": [
+     [
+      "src/werkzeug/serving.py",
+      "WSGIRequestHandler.run_wsgi"
+     ]
+    ]
+   },
+   {
+    "issue": 3142,
+    "title": "`get_host` should allow empty host",
+    "changed": [
+     [
+      "src/werkzeug/sansio/utils.py",
+      "get_host"
+     ]
+    ]
+   },
+   {
+    "issue": 3242,
+    "title": "`int` and `float` converter issues",
+    "changed": [
+     [
+      "src/werkzeug/routing/converters.py",
+      "NumberConverter.__init__"
+     ],
+     [
+      "src/werkzeug/routing/converters.py",
+      "NumberConverter.to_python"
+     ],
+     [
+      "src/werkzeug/routing/converters.py",
+      "NumberConverter.to_url"
+     ],
+     [
+      "src/werkzeug/routing/converters.py",
+      "NumberConverter.signed_regex"
+     ],
+     [
+      "src/werkzeug/routing/converters.py",
+      "FloatConverter.__init__"
+     ]
+    ]
+   },
+   {
+    "issue": 3247,
+    "title": "remove `Response.autocorrect_location_header`",
+    "changed": [
+     [
+      "src/werkzeug/wrappers/response.py",
+      "Response.get_wsgi_headers"
+     ]
+    ]
+   },
+   {
+    "issue": 3275,
+    "title": "deprecate environ properties",
+    "changed": [
+     [
+      "src/werkzeug/test.py",
+      "Client.open"
+     ],
+     [
+      "src/werkzeug/utils.py",
+      "environ_property.lookup"
+     ]
+    ]
+   },
+   {
+    "issue": 3289,
+    "title": "Deprecate unneeded `ETagSet` methods",
+    "changed": [
+     [
+      "src/werkzeug/sansio/http.py",
+      "is_resource_modified"
+     ]
+    ]
+   },
+   {
+    "issue": 3290,
+    "title": "`MIMEAccept.accept_html` is incorrect",
+    "changed": [
+     [
+      "src/werkzeug/datastructures/accept.py",
+      "MIMEAccept.accept_html"
+     ],
+     [
+      "src/werkzeug/datastructures/accept.py",
+      "MIMEAccept.accept_xhtml"
+     ]
+    ]
+   },
+   {
+    "issue": 3294,
+    "title": "`ProxyFix` shouldn't set `SERVER_NAME` or `SERVER_PORT`",
+    "changed": [
+     [
+      "src/werkzeug/middleware/proxy_fix.py",
+      "ProxyFix.__call__"
+     ]
+    ]
+   },
+   {
+    "issue": 3295,
+    "title": "`Request.application` doesn't type check when decorating a method",
+    "changed": [
+     [
+      "src/werkzeug/wrappers/request.py",
+      "Request.application"
+     ],
+     [
+      "src/werkzeug/wrappers/request.py",
+      "Request.application.<locals>.application"
+     ]
+    ]
+   },
+   {
+    "issue": 3297,
+    "title": "Deprecate `Request` `populate_request` behavior",
+    "changed": [
+     [
+      "src/werkzeug/debug/__init__.py",
+      "DebuggedApplication.__init__"
+     ],
+     [
+      "src/werkzeug/wrappers/request.py",
+      "Request.__init__"
+     ]
+    ]
+   },
+   {
+    "issue": 3301,
+    "title": "Deprecate `FileWrapper`",
+    "changed": [
+     [
+      "src/werkzeug/wsgi.py",
+      "wrap_file"
+     ]
+    ]
+   },
+   {
+    "issue": 3302,
+    "title": "Deprecate `responder`",
+    "changed": [
+     [
+      "src/werkzeug/wsgi.py",
+      "responder"
+     ]
+    ]
+   },
+   {
+    "issue": 3318,
+    "title": "`Response.location` and `content_location` should use `iri_to_uri`",
+    "changed": [
+     [
+      "src/werkzeug/utils.py",
+      "redirect"
+     ],
+     [
+      "src/werkzeug/wrappers/response.py",
+      "Response.get_wsgi_headers"
+     ]
+    ]
+   },
+   {
+    "issue": 3328,
+    "title": "dev server doesn't close response iterable when client resets connection",
+    "changed": [
+     [
+      "src/werkzeug/serving.py",
+      "WSGIRequestHandler.run_wsgi.<locals>.execute"
+     ]
+    ]
+   },
+   {
+    "issue": 3342,
+    "title": "Watchdog 7.x breaks reloader",
+    "changed": [
+     [
+      "src/werkzeug/_reloader.py",
+      "_find_watchdog_paths"
+     ],
+     [
+      "src/werkzeug/_reloader.py",
+      "WatchdogReloaderLoop.__init__"
+     ],
+     [
+      "src/werkzeug/_reloader.py",
+      "WatchdogReloaderLoop.run_step"
+     ]
+    ]
+   },
+   {
+    "issue": 3356,
+    "title": "UnicodeDecodeError when null in request.args",
+    "changed": [
+     [
+      "src/werkzeug/sansio/request.py",
+      "Request.args"
+     ]
+    ]
+   }
+  ]
+ },
+ "flask": {
+  "repo": "pallets/flask",
+  "source": [
+   "src/flask"
+  ],
+  "commit": "708d62d7172a30c5b0ace1d212c5a3bc2b53b98c",
+  "issues": [
+   {
+    "issue": 1574,
+    "title": "support for rotating secret keys? ",
+    "changed": [
+     [
+      "src/flask/sessions.py",
+      "SecureCookieSessionInterface.get_signing_serializer"
+     ]
+    ]
+   },
+   {
+    "issue": 5381,
+    "title": "Session data is not untagged properly when using other JSON providers",
+    "changed": [
+     [
+      "src/flask/json/tag.py",
+      "TaggedJSONSerializer.loads"
+     ]
+    ]
+   },
+   {
+    "issue": 5388,
+    "title": "jinja_loader type bug",
+    "changed": [
+     [
+      "src/flask/sansio/scaffold.py",
+      "Scaffold.jinja_loader"
+     ]
+    ]
+   },
+   {
+    "issue": 5428,
+    "title": "Secret Key Rotation",
+    "changed": [
+     [
+      "src/flask/sessions.py",
+      "SecureCookieSessionInterface.get_signing_serializer"
+     ]
+    ]
+   },
+   {
+    "issue": 5472,
+    "title": "Add support for partitioned session cookies",
+    "changed": [
+     [
+      "src/flask/sessions.py",
+      "SecureCookieSessionInterface.save_session"
+     ]
+    ]
+   },
+   {
+    "issue": 5504,
+    "title": "allow setting encoding in open_resource()",
+    "changed": [
+     [
+      "src/flask/app.py",
+      "Flask.open_resource"
+     ],
+     [
+      "src/flask/app.py",
+      "Flask.open_instance_resource"
+     ],
+     [
+      "src/flask/blueprints.py",
+      "Blueprint.open_resource"
+     ]
+    ]
+   },
+   {
+    "issue": 5553,
+    "title": "Revisit SERVER_NAME's impact on routing and external URL generation",
+    "changed": [
+     [
+      "src/flask/app.py",
+      "Flask.create_url_adapter"
+     ]
+    ]
+   },
+   {
+    "issue": 5621,
+    "title": "Rotating secret keys",
+    "changed": [
+     [
+      "src/flask/sessions.py",
+      "SecureCookieSessionInterface.get_signing_serializer"
+     ]
+    ]
+   },
+   {
+    "issue": 5625,
+    "title": "extend config for Request form memory settings",
+    "changed": [
+     [
+      "src/flask/wrappers.py",
+      "Request.max_content_length"
+     ]
+    ]
+   },
+   {
+    "issue": 5628,
+    "title": "dotenv file arg should take precedence over default dotenv files",
+    "changed": [
+     [
+      "src/flask/cli.py",
+      "ScriptInfo.__init__"
+     ],
+     [
+      "src/flask/cli.py",
+      "_env_file_callback"
+     ],
+     [
+      "src/flask/cli.py",
+      "FlaskGroup.make_context"
+     ],
+     [
+      "src/flask/cli.py",
+      "load_dotenv"
+     ]
+    ]
+   },
+   {
+    "issue": 5636,
+    "title": "configure and check `request.trusted_hosts`",
+    "changed": [
+     [
+      "src/flask/app.py",
+      "Flask.create_url_adapter"
+     ]
+    ]
+   },
+   {
+    "issue": 5776,
+    "title": "Looser type annotations for send_file() path_or_file argument",
+    "changed": [
+     [
+      "src/flask/helpers.py",
+      "send_file"
+     ]
+    ]
+   },
+   {
+    "issue": 5816,
+    "title": "deprecate `should_ignore_error`",
+    "changed": [
+     [
+      "src/flask/app.py",
+      "Flask.full_dispatch_request"
+     ],
+     [
+      "src/flask/app.py",
+      "Flask.wsgi_app"
+     ],
+     [
+      "src/flask/sansio/app.py",
+      "App.should_ignore_error"
+     ]
+    ]
+   },
+   {
+    "issue": 5895,
+    "title": "change default redirect code to 303",
+    "changed": [
+     [
+      "src/flask/helpers.py",
+      "redirect"
+     ],
+     [
+      "src/flask/sansio/app.py",
+      "App.redirect"
+     ]
+    ]
+   },
+   {
+    "issue": 5916,
+    "title": "`provide_automatic_options` is weird",
+    "changed": [
+     [
+      "src/flask/sansio/app.py",
+      "App.add_url_rule"
+     ]
+    ]
+   },
+   {
+    "issue": 6093,
+    "title": "IPv6 addresses parsed incorrectly because of `.partition(\":\")`?",
+    "changed": [
+     [
+      "src/flask/app.py",
+      "Flask.run"
+     ],
+     [
+      "src/flask/testing.py",
+      "FlaskClient.session_transaction"
+     ]
+    ]
+   }
+  ]
+ },
+ "jinja": {
+  "repo": "pallets/jinja",
+  "source": [
+   "src/jinja2"
+  ],
+  "commit": "d594969d722ceb4e8f3da8861befc9c0ac87ae1b",
+  "issues": [
+   {
+    "issue": 1253,
+    "title": "What's wrong with this Jinja template when using {% elif %}",
+    "changed": [
+     [
+      "src/jinja2/idtracking.py",
+      "Symbols.branch_update"
+     ]
+    ]
+   },
+   {
+    "issue": 1701,
+    "title": "TypeError: sequence item 0: expected str instance, int found",
+    "changed": [
+     [
+      "src/jinja2/runtime.py",
+      "BlockReference._async_call"
+     ],
+     [
+      "src/jinja2/runtime.py",
+      "BlockReference.__call__"
+     ]
+    ]
+   },
+   {
+    "issue": 1705,
+    "title": "The error message from PackageLoader could be more helpful",
+    "changed": [
+     [
+      "src/jinja2/loaders.py",
+      "PackageLoader.__init__"
+     ]
+    ]
+   },
+   {
+    "issue": 1781,
+    "title": "unique filter does not work when chain with a filter that returns async generator",
+    "changed": [
+     [
+      "src/jinja2/filters.py",
+      "do_unique"
+     ]
+    ]
+   },
+   {
+    "issue": 1951,
+    "title": "Template.render changelog is documented as using asyncio.run but does not",
+    "changed": [
+     [
+      "src/jinja2/environment.py",
+      "Template.render"
+     ]
+    ]
+   },
+   {
+    "issue": 1955,
+    "title": "generate_async type annotation does not support `.aclose()`",
+    "changed": [
+     [
+      "src/jinja2/async_utils.py",
+      "auto_aiter"
+     ],
+     [
+      "src/jinja2/compiler.py",
+      "CodeGenerator.visit_Template"
+     ],
+     [
+      "src/jinja2/compiler.py",
+      "CodeGenerator.visit_Block"
+     ],
+     [
+      "src/jinja2/compiler.py",
+      "CodeGenerator.visit_Include"
+     ],
+     [
+      "src/jinja2/environment.py",
+      "Template.generate_async"
+     ]
+    ]
+   },
+   {
+    "issue": 1956,
+    "title": "root_render_func not properly aclosed in Template.generate_async",
+    "changed": [
+     [
+      "src/jinja2/async_utils.py",
+      "auto_aiter"
+     ],
+     [
+      "src/jinja2/compiler.py",
+      "CodeGenerator.visit_Template"
+     ],
+     [
+      "src/jinja2/compiler.py",
+      "CodeGenerator.visit_Block"
+     ],
+     [
+      "src/jinja2/compiler.py",
+      "CodeGenerator.visit_Include"
+     ],
+     [
+      "src/jinja2/environment.py",
+      "Template.generate_async"
+     ]
+    ]
+   },
+   {
+    "issue": 2021,
+    "title": "non-deterministic output from compile templates when using tuple unpacking",
+    "changed": [
+     [
+      "src/jinja2/compiler.py",
+      "CodeGenerator.pop_assign_tracking"
+     ]
+    ]
+   },
+   {
+    "issue": 2025,
+    "title": "Undefined objects can't be copied or pickled by Python > 3.5",
+    "changed": [
+     [
+      "src/jinja2/runtime.py",
+      "Undefined.__getattr__"
+     ],
+     [
+      "src/jinja2/runtime.py",
+      "ChainableUndefined.__getattr__"
+     ]
+    ]
+   }
+  ]
+ },
+ "marshmallow": {
+  "repo": "marshmallow-code/marshmallow",
+  "source": [
+   "src/marshmallow"
+  ],
+  "commit": "86b879091a8e11c09ae22678d5df658bb674358f",
+  "issues": [
+   {
+    "issue": 1636,
+    "title": "Field.error_messages should allow dict and list values",
+    "changed": [
+     [
+      "src/marshmallow/fields.py",
+      "Field.__init__"
+     ],
+     [
+      "src/marshmallow/fields.py",
+      "Url.__init__"
+     ],
+     [
+      "src/marshmallow/fields.py",
+      "Email.__init__"
+     ]
+    ]
+   },
+   {
+    "issue": 1653,
+    "title": "Misleading type annotations for Schema.from_dict ",
+    "changed": [
+     [
+      "src/marshmallow/schema.py",
+      "Schema.from_dict"
+     ]
+    ]
+   },
+   {
+    "issue": 2133,
+    "title": "timestamp 0 is not valid for DateTime('timestamp')",
+    "changed": [
+     [
+      "src/marshmallow/fields.py",
+      "DateTime._deserialize"
+     ],
+     [
+      "src/marshmallow/utils.py",
+      "from_timestamp"
+     ]
+    ]
+   },
+   {
+    "issue": 2245,
+    "title": "missing `f` for f-Strings",
+    "changed": [
+     [
+      "src/marshmallow/schema.py",
+      "Schema._bind_field"
+     ]
+    ]
+   },
+   {
+    "issue": 2249,
+    "title": "`fields.Url` does not accept `file` URLs without host",
+    "changed": [
+     [
+      "src/marshmallow/validate.py",
+      "URL.__call__"
+     ]
+    ]
+   },
+   {
+    "issue": 2268,
+    "title": "fields.Nested Type Warning Since Version 3.15.0 ",
+    "changed": [
+     [
+      "src/marshmallow/fields.py",
+      "Field.__init__"
+     ],
+     [
+      "src/marshmallow/fields.py",
+      "Function.__init__"
+     ]
+    ]
+   },
+   {
+    "issue": 2270,
+    "title": "Setting many=True through Meta - SchemaOpts",
+    "changed": [
+     [
+      "src/marshmallow/schema.py",
+      "SchemaOpts.__init__"
+     ],
+     [
+      "src/marshmallow/schema.py",
+      "Schema.__init__"
+     ]
+    ]
+   },
+   {
+    "issue": 2821,
+    "title": "There is not way to make `marshmallow.validate.URL` accept IDNs (Internationalized Domain Names)",
+    "changed": [
+     [
+      "src/marshmallow/validate.py",
+      "URL.RegexMemoizer._regex_generator"
+     ]
+    ]
+   },
+   {
+    "issue": 2868,
+    "title": "`fields.Constant` rejects `None` constant values during load",
+    "changed": [
+     [
+      "src/marshmallow/fields.py",
+      "Constant.__init__"
+     ]
+    ]
+   },
+   {
+    "issue": 2869,
+    "title": "`OneOf.options()` emits extra pairs when labels outnumber choices",
+    "changed": [
+     [
+      "src/marshmallow/validate.py",
+      "OneOf.options"
+     ]
+    ]
+   },
+   {
+    "issue": 2870,
+    "title": "`URL` validator treats custom schemes case-sensitively",
+    "changed": [
+     [
+      "src/marshmallow/validate.py",
+      "URL.__init__"
+     ]
+    ]
+   },
+   {
+    "issue": 2879,
+    "title": "3.x: Mypy Unreachable",
+    "changed": [
+     [
+      "src/marshmallow/fields.py",
+      "Nested.__init__"
+     ],
+     [
+      "src/marshmallow/fields.py",
+      "Nested.schema"
+     ]
+    ]
+   },
+   {
+    "issue": 2891,
+    "title": "ValidationError with uppercase `file` URLs",
+    "changed": [
+     [
+      "src/marshmallow/validate.py",
+      "URL.__call__"
+     ]
+    ]
+   },
+   {
+    "issue": 2893,
+    "title": "`utils.get_value` raise TypeError with out-of-range `int` index",
+    "changed": [
+     [
+      "src/marshmallow/utils.py",
+      "get_value"
+     ],
+     [
+      "src/marshmallow/utils.py",
+      "_get_value_for_keys"
+     ]
+    ]
+   },
+   {
+    "issue": 2900,
+    "title": "`fields.Constant` with `required=True` flag raised `load_default` warning",
+    "changed": [
+     [
+      "src/marshmallow/fields.py",
+      "Constant.__init__"
+     ]
+    ]
+   },
+   {
+    "issue": 2924,
+    "title": "Make fields.Number abstract",
+    "changed": [
+     [
+      "src/marshmallow/fields.py",
+      "Tuple.__init__"
+     ]
+    ]
+   },
+   {
+    "issue": 2936,
+    "title": "Update Email validator to support IDNs",
+    "changed": [
+     [
+      "src/marshmallow/validate.py",
+      "URL.RegexMemoizer._regex_generator"
+     ],
+     [
+      "src/marshmallow/validate.py",
+      "Email.__call__"
+     ]
+    ]
+   },
+   {
+    "issue": 2985,
+    "title": "Question: Should `fields.Enum()` accept `None` when an enum member has value `None`?",
+    "changed": [
+     [
+      "src/marshmallow/fields.py",
+      "Enum.__init__"
+     ]
+    ]
+   }
+  ]
+ },
+ "attrs": {
+  "repo": "python-attrs/attrs",
+  "source": [
+   "src/attr"
+  ],
+  "commit": "cee6192bd10564c747521204071eb72202595b6a",
+  "issues": [
+   {
+    "issue": 240,
+    "title": "Add decorator for convert",
+    "changed": [
+     [
+      "src/attr/_make.py",
+      "Attribute.from_counting_attr"
+     ],
+     [
+      "src/attr/_make.py",
+      "_CountingAttr.__init__"
+     ]
+    ]
+   },
+   {
+    "issue": 595,
+    "title": "Attr-compatible __init_subclass__ variant: __attr_init_subclass__",
+    "changed": [
+     [
+      "src/attr/_make.py",
+      "_ClassBuilder.build_class"
+     ]
+    ]
+   },
+   {
+    "issue": 1147,
+    "title": "field checks done too early causing error",
+    "changed": [
+     [
+      "src/attr/_make.py",
+      "_transform_attrs"
+     ]
+    ]
+   },
+   {
+    "issue": 1220,
+    "title": "Using `cached_property` results in undesired references",
+    "changed": [
+     [
+      "src/attr/_make.py",
+      "_make_method"
+     ],
+     [
+      "src/attr/_make.py",
+      "_make_cached_property_getattr"
+     ],
+     [
+      "src/attr/_make.py",
+      "_ClassBuilder._create_slots_class"
+     ]
+    ]
+   },
+   {
+    "issue": 1230,
+    "title": "AttributeError propagation is broken in cached_property with slots=True ",
+    "changed": [
+     [
+      "src/attr/_make.py",
+      "_make_cached_property_getattr"
+     ]
+    ]
+   },
+   {
+    "issue": 1243,
+    "title": "Collections of inner validators for `deep_iterable`/`deep_mapping`",
+    "changed": [
+     [
+      "src/attr/validators.py",
+      "deep_iterable"
+     ],
+     [
+      "src/attr/validators.py",
+      "deep_mapping"
+     ]
+    ]
+   },
+   {
+    "issue": 1246,
+    "title": "Optional inner validators for `deep_mapping`",
+    "changed": [
+     [
+      "src/attr/validators.py",
+      "_DeepMapping.__call__"
+     ],
+     [
+      "src/attr/validators.py",
+      "deep_mapping"
+     ]
+    ]
+   },
+   {
+    "issue": 1271,
+    "title": "make_class(): Populate the __annotations__ dict",
+    "changed": [
+     [
+      "src/attr/_make.py",
+      "make_class"
+     ]
+    ]
+   },
+   {
+    "issue": 1284,
+    "title": "`kw_only` with `default` breaks `__attrs_pre_init__` call",
+    "changed": [
+     [
+      "src/attr/_make.py",
+      "_attrs_to_init_script"
+     ]
+    ]
+   },
+   {
+    "issue": 1295,
+    "title": "`attr.filters.exclude` or `include` not simultaneously usable with `validators.in_` set.",
+    "changed": [
+     [
+      "src/attr/validators.py",
+      "_InValidator.__call__"
+     ],
+     [
+      "src/attr/validators.py",
+      "_InValidator.__repr__"
+     ],
+     [
+      "src/attr/validators.py",
+      "in_"
+     ]
+    ]
+   },
+   {
+    "issue": 1313,
+    "title": "`copy.replace` support",
+    "changed": [
+     [
+      "src/attr/_funcs.py",
+      "evolve"
+     ],
+     [
+      "src/attr/_make.py",
+      "attrs.<locals>.wrap"
+     ]
+    ]
+   },
+   {
+    "issue": 1326,
+    "title": "Latest release breaks hypothesis tests in CPython main branch",
+    "changed": [
+     [
+      "src/attr/_make.py",
+      "_get_annotations"
+     ]
+    ]
+   },
+   {
+    "issue": 1327,
+    "title": "Upgrade to 24.1.0 seems to break assignment to fields with chained converters",
+    "changed": [
+     [
+      "src/attr/_make.py",
+      "pipe.<locals>.pipe_converter"
+     ],
+     [
+      "src/attr/setters.py",
+      "convert"
+     ]
+    ]
+   },
+   {
+    "issue": 1348,
+    "title": "Error occurs when using converters.optional and converters.pipe together",
+    "changed": [
+     [
+      "src/attr/converters.py",
+      "optional"
+     ]
+    ]
+   },
+   {
+    "issue": 1354,
+    "title": "unhelpful message \"ValueError: Type annotation and type argument cannot both be present\"",
+    "changed": [
+     [
+      "src/attr/_make.py",
+      "Attribute.from_counting_attr"
+     ]
+    ]
+   },
+   {
+    "issue": 1400,
+    "title": "Allow attrs class object as input of attrs.fields",
+    "changed": [
+     [
+      "src/attr/_make.py",
+      "fields"
+     ]
+    ]
+   },
+   {
+    "issue": 1416,
+    "title": "Creating a Subclassed instance now errors with `got an unexpected keyword argument`",
+    "changed": [
+     [
+      "src/attr/_make.py",
+      "_transform_attrs"
+     ]
+    ]
+   },
+   {
+    "issue": 1427,
+    "title": "Defaults are passed to `__attrs_pre_init__` instead of the init values themselves",
+    "changed": [
+     [
+      "src/attr/_make.py",
+      "_attrs_to_init_script"
+     ]
+    ]
+   },
+   {
+    "issue": 1479,
+    "title": "Alias not available during field transformation",
+    "changed": [
+     [
+      "src/attr/_make.py",
+      "_transform_attrs"
+     ],
+     [
+      "src/attr/_make.py",
+      "Attribute.__init__"
+     ],
+     [
+      "src/attr/_make.py",
+      "Attribute.from_counting_attr"
+     ],
+     [
+      "src/attr/_make.py",
+      "Attribute.evolve"
+     ],
+     [
+      "src/attr/_make.py",
+      "Attribute.__setstate__"
+     ]
+    ]
+   },
+   {
+    "issue": 1575,
+    "title": "attrs doesn't recognize ClassVar if not imported in Python 3.14",
+    "changed": [
+     [
+      "src/attr/_make.py",
+      "_is_class_var"
+     ]
+    ]
+   }
+  ]
+ },
+ "mkdocs": {
+  "repo": "mkdocs/mkdocs",
+  "source": [
+   "mkdocs"
+  ],
+  "commit": "7186f4ce9c88e7c445ef90fee85c065ca297a7c8",
+  "issues": [
+   {
+    "issue": 3281,
+    "title": "Hooks scripts can't really use imports",
+    "changed": [
+     [
+      "mkdocs/config/config_options.py",
+      "Hooks._load_hook"
+     ]
+    ]
+   },
+   {
+    "issue": 3357,
+    "title": "Header and navigation sidebars display incorrectly arbitrary markup",
+    "changed": [
+     [
+      "mkdocs/structure/pages.py",
+      "_ExtractTitleTreeprocessor.run"
+     ],
+     [
+      "mkdocs/structure/pages.py",
+      "_ExtractTitleTreeprocessor._register"
+     ]
+    ]
+   },
+   {
+    "issue": 3699,
+    "title": "Empty mkdocs_theme.yml breaks build",
+    "changed": [
+     [
+      "mkdocs/theme.py",
+      "Theme._load_theme_config"
+     ]
+    ]
+   },
+   {
+    "issue": 3724,
+    "title": "Please allow running MkDocs with Docker and strict mode",
+    "changed": [
+     [
+      "mkdocs/config/config_options.py",
+      "IpAddress.post_validation"
+     ],
+     [
+      "mkdocs/tests/config/config_options_legacy_tests.py",
+      "IpAddressTest.test_unsupported_address"
+     ],
+     [
+      "mkdocs/tests/config/config_options_legacy_tests.py",
+      "IpAddressTest.test_unsupported_IPv6_address"
+     ],
+     [
+      "mkdocs/tests/config/config_options_tests.py",
+      "IpAddressTest.test_unsupported_address"
+     ],
+     [
+      "mkdocs/tests/config/config_options_tests.py",
+      "IpAddressTest.test_unsupported_IPv6_address"
+     ]
+    ]
+   },
+   {
+    "issue": 3794,
+    "title": "Build with SOURCE_DATE_EPOCH=0 fails",
+    "changed": [
+     [
+      "mkdocs/utils/__init__.py",
+      "get_build_timestamp"
+     ]
+    ]
+   },
+   {
+    "issue": 3796,
+    "title": "MkDocs prevents controlling warnings with `python -W` and PYTHONWARNINGS",
+    "changed": [
+     [
+      "mkdocs/__main__.py",
+      "_enable_warnings"
+     ]
+    ]
+   }
+  ]
+ },
+ "black": {
+  "repo": "psf/black",
+  "source": [
+   "src"
+  ],
+  "commit": "db9c592967b976a16eccd500f3e2676cfff7f29d",
+  "issues": [
+   {
+    "issue": 619,
+    "title": "One space between class definition and the first inner method",
+    "changed": [
+     [
+      "src/black/lines.py",
+      "EmptyLineTracker._maybe_empty_lines_for_class_or_def"
+     ]
+    ]
+   },
+   {
+    "issue": 1245,
+    "title": "Comments between fmt:on/off are reformatted",
+    "changed": [
+     [
+      "src/black/comments.py",
+      "make_comment"
+     ],
+     [
+      "src/black/comments.py",
+      "convert_one_fmt_off_pair"
+     ],
+     [
+      "src/black/comments.py",
+      "generate_ignored_nodes"
+     ],
+     [
+      "src/black/comments.py",
+      "_contains_fmt_skip_comment"
+     ],
+     [
+      "src/black/linegen.py",
+      "LineGenerator.visit_STANDALONE_COMMENT"
+     ]
+    ]
+   },
+   {
+    "issue": 2478,
+    "title": "INTERNAL ERROR: Black produced invalid code on pass 1: unmatched ')'",
+    "changed": [
+     [
+      "src/black/comments.py",
+      "convert_one_fmt_off_pair"
+     ]
+    ]
+   },
+   {
+    "issue": 2863,
+    "title": "Black stops looking for config at first pyproject.toml file even if there's no black section in it",
+    "changed": [
+     [
+      "src/black/files.py",
+      "find_project_root"
+     ],
+     [
+      "src/black/files.py",
+      "parse_pyproject_toml"
+     ]
+    ]
+   },
+   {
+    "issue": 3251,
+    "title": "BlackDTestCase.test_cors_preflight failure on 22.8.0",
+    "changed": [
+     [
+      "src/blackd/__init__.py",
+      "make_app"
+     ]
+    ]
+   },
+   {
+    "issue": 3294,
+    "title": "Clearer errorr message for \"Cannot parse\" when targetting multiple version",
+    "changed": [
+     [
+      "src/black/parsing.py",
+      "lib2to3_parse"
+     ]
+    ]
+   },
+   {
+    "issue": 3452,
+    "title": "Suboptimal line split choices with `wrap_long_dict_values_in_parens`",
+    "changed": [
+     [
+      "src/black/linegen.py",
+      "_maybe_split_omitting_optional_parens"
+     ],
+     [
+      "src/black/linegen.py",
+      "_prefer_split_rhs_oop_over_rhs"
+     ],
+     [
+      "src/black/trans.py",
+      "StringMerger._validate_msg"
+     ],
+     [
+      "src/black/trans.py",
+      "StringParenStripper.do_match"
+     ]
+    ]
+   },
+   {
+    "issue": 3458,
+    "title": "Black crashes with a single `# fmt: off` before a dict's closing bracket",
+    "changed": [
+     [
+      "src/black/comments.py",
+      "convert_one_fmt_off_pair"
+     ]
+    ]
+   },
+   {
+    "issue": 3498,
+    "title": "Black doesn't split too long for-in in list comprehension",
+    "changed": [
+     [
+      "src/black/linegen.py",
+      "normalize_invisible_parens"
+     ]
+    ]
+   },
+   {
+    "issue": 3537,
+    "title": "Black is not honoring fmt: off for comment changes",
+    "changed": [
+     [
+      "src/black/comments.py",
+      "make_comment"
+     ],
+     [
+      "src/black/comments.py",
+      "convert_one_fmt_off_pair"
+     ],
+     [
+      "src/black/comments.py",
+      "generate_ignored_nodes"
+     ],
+     [
+      "src/black/comments.py",
+      "_contains_fmt_skip_comment"
+     ],
+     [
+      "src/black/linegen.py",
+      "LineGenerator.visit_STANDALONE_COMMENT"
+     ]
+    ]
+   },
+   {
+    "issue": 3545,
+    "title": "A single conditional expression inside a list is unnecessarily parenthesized",
+    "changed": [
+     [
+      "src/black/linegen.py",
+      "maybe_make_parens_invisible_in_atom"
+     ]
+    ]
+   },
+   {
+    "issue": 3555,
+    "title": "Black unexpectedly alters comments and one-liner expressions when comments are placed above, when using --preview",
+    "changed": [
+     [
+      "src/black/linegen.py",
+      "LineGenerator.visit_test"
+     ]
+    ]
+   },
+   {
+    "issue": 3678,
+    "title": "problem parsing with statements ",
+    "changed": [
+     [
+      "src/black/linegen.py",
+      "maybe_make_parens_invisible_in_atom"
+     ]
+    ]
+   },
+   {
+    "issue": 3682,
+    "title": "`# fmt: skip` ignored in `if` conditionals",
+    "changed": [
+     [
+      "src/black/comments.py",
+      "generate_ignored_nodes"
+     ],
+     [
+      "src/black/comments.py",
+      "_generate_ignored_nodes_from_fmt_skip"
+     ]
+    ]
+   },
+   {
+    "issue": 3758,
+    "title": "cannot parse assignment expression in preview style since 23.1",
+    "changed": [
+     [
+      "src/black/linegen.py",
+      "LineGenerator.visit_dictsetmaker"
+     ]
+    ]
+   },
+   {
+    "issue": 3793,
+    "title": "`if` clauses in `match`-`case` blocks aren't reformatted to fit the line width limit",
+    "changed": [
+     [
+      "src/black/linegen.py",
+      "normalize_invisible_parens"
+     ]
+    ]
+   },
+   {
+    "issue": 3815,
+    "title": "Comment is removed inside two pairs of parentheses",
+    "changed": [
+     [
+      "src/black/linegen.py",
+      "maybe_make_parens_invisible_in_atom"
+     ]
+    ]
+   },
+   {
+    "issue": 4043,
+    "title": "Newlines after code block open, once and for all?",
+    "changed": [
+     [
+      "src/black/lines.py",
+      "EmptyLineTracker._maybe_empty_lines_for_class_or_def"
+     ]
+    ]
+   },
+   {
+    "issue": 4077,
+    "title": "pathlib exception when symlinks are involved",
+    "changed": [
+     [
+      "src/black/__init__.py",
+      "get_sources"
+     ],
+     [
+      "src/black/files.py",
+      "normalize_path_maybe_ignore"
+     ]
+    ]
+   },
+   {
+    "issue": 4080,
+    "title": "Single-argument function includes trailing comma inconsistently",
+    "changed": [
+     [
+      "src/black/linegen.py",
+      "bracket_split_build_line"
+     ]
+    ]
+   },
+   {
+    "issue": 4113,
+    "title": "`blank_line_after_nested_stub_class`: Doesn't work if previous line is function def",
+    "changed": [
+     [
+      "src/black/lines.py",
+      "EmptyLineTracker._maybe_empty_lines"
+     ]
+    ]
+   },
+   {
+    "issue": 4129,
+    "title": "`wrap_long_dict_value_in_parens` can introduce unnecessary nesting for dicts in dicts",
+    "changed": [
+     [
+      "src/black/linegen.py",
+      "LineGenerator.visit_dictsetmaker"
+     ]
+    ]
+   },
+   {
+    "issue": 4140,
+    "title": "Error on invalid configuration",
+    "changed": [
+     [
+      "src/black/__init__.py",
+      "read_pyproject_toml"
+     ]
+    ]
+   },
+   {
+    "issue": 4143,
+    "title": "Whitespace before `fmt: skip` comment is normalised",
+    "changed": [
+     [
+      "src/black/comments.py",
+      "list_comments"
+     ],
+     [
+      "src/black/comments.py",
+      "convert_one_fmt_off_pair"
+     ]
+    ]
+   },
+   {
+    "issue": 4149,
+    "title": "Inconsistent formatting of `**` in tenary expression.",
+    "changed": [
+     [
+      "src/black/trans.py",
+      "hug_power_op"
+     ],
+     [
+      "src/black/trans.py",
+      "hug_power_op.<locals>.is_simple_lookup"
+     ],
+     [
+      "src/black/trans.py",
+      "hug_power_op.<locals>.is_simple_operand"
+     ]
+    ]
+   },
+   {
+    "issue": 4158,
+    "title": "wrap_long_dict_values_in_parens can remove parentheses",
+    "changed": [
+     [
+      "src/black/linegen.py",
+      "_maybe_split_omitting_optional_parens"
+     ],
+     [
+      "src/black/linegen.py",
+      "_prefer_split_rhs_oop_over_rhs"
+     ],
+     [
+      "src/black/trans.py",
+      "StringMerger._validate_msg"
+     ],
+     [
+      "src/black/trans.py",
+      "StringParenStripper.do_match"
+     ]
+    ]
+   },
+   {
+    "issue": 4159,
+    "title": "`multiline_string_handling` sometimes leads to worse formatting",
+    "changed": [
+     [
+      "src/black/lines.py",
+      "is_line_short_enough"
+     ]
+    ]
+   },
+   {
+    "issue": 4172,
+    "title": "cache uses filenames that might be too long on some systems",
+    "changed": [
+     [
+      "src/black/cache.py",
+      "Cache.read"
+     ],
+     [
+      "src/black/mode.py",
+      "Mode.get_cache_key"
+     ]
+    ]
+   },
+   {
+    "issue": 4188,
+    "title": "SyntaxWarning on regexp on first run of black",
+    "changed": [
+     [
+      "src/black/parsing.py",
+      "parse_single_version"
+     ],
+     [
+      "src/black/parsing.py",
+      "parse_ast"
+     ]
+    ]
+   },
+   {
+    "issue": 4205,
+    "title": "`black` ignores file in current folder if current folder is `git` workspace and (parent of) current folder is a symbolic link",
+    "changed": [
+     [
+      "src/black/__init__.py",
+      "get_sources"
+     ],
+     [
+      "src/black/files.py",
+      "find_project_root"
+     ],
+     [
+      "src/black/files.py",
+      "find_user_pyproject_toml"
+     ],
+     [
+      "src/black/files.py",
+      "gen_python_files"
+     ]
+    ]
+   },
+   {
+    "issue": 4209,
+    "title": "stdin-filename doesn't support UNC path in python 3.8/3.9 on Windows",
+    "changed": [
+     [
+      "src/black/__init__.py",
+      "get_sources"
+     ],
+     [
+      "src/black/files.py",
+      "find_project_root"
+     ],
+     [
+      "src/black/files.py",
+      "find_user_pyproject_toml"
+     ],
+     [
+      "src/black/files.py",
+      "gen_python_files"
+     ]
+    ]
+   },
+   {
+    "issue": 4220,
+    "title": "`black` internal error on line-broken `==`",
+    "changed": [
+     [
+      "src/black/linegen.py",
+      "delimiter_split"
+     ]
+    ]
+   },
+   {
+    "issue": 4232,
+    "title": "when using --stdin-filename , cannot override auto-found project root with --config",
+    "changed": [
+     [
+      "src/black/__init__.py",
+      "get_sources"
+     ]
+    ]
+   },
+   {
+    "issue": 4247,
+    "title": "assertion with multi-line string needlessly spans multiple lines",
+    "changed": [
+     [
+      "src/black/lines.py",
+      "is_line_short_enough"
+     ]
+    ]
+   },
+   {
+    "issue": 4261,
+    "title": "Fails to parse backslash on line by itself",
+    "changed": [
+     [
+      "src/blib2to3/pgen2/tokenize.py",
+      "generate_tokens"
+     ]
+    ]
+   },
+   {
+    "issue": 4264,
+    "title": "`--line-ranges` formats entire file when ranges are at EOF",
+    "changed": [
+     [
+      "src/black/__init__.py",
+      "format_str"
+     ]
+    ]
+   },
+   {
+    "issue": 4268,
+    "title": "AST safety check fails to catch incorrect f-string change",
+    "changed": [
+     [
+      "src/black/__init__.py",
+      "assert_equivalent"
+     ],
+     [
+      "src/black/parsing.py",
+      "stringify_ast"
+     ]
+    ]
+   },
+   {
+    "issue": 4324,
+    "title": "PEP 701 support breaks stability policy",
+    "changed": [
+     [
+      "src/black/linegen.py",
+      "normalize_invisible_parens"
+     ],
+     [
+      "src/black/nodes.py",
+      "is_multiline_string"
+     ]
+    ]
+   },
+   {
+    "issue": 4329,
+    "title": "Black cannot parse previously parseable file in 24.4.1",
+    "changed": [
+     [
+      "src/blib2to3/pgen2/tokenize.py",
+      "generate_tokens"
+     ]
+    ]
+   },
+   {
+    "issue": 4337,
+    "title": "Cannot parse multiline f-string containing multiline string",
+    "changed": [
+     [
+      "src/blib2to3/pgen2/tokenize.py",
+      "generate_tokens"
+     ]
+    ]
+   },
+   {
+    "issue": 4399,
+    "title": "Black fails with `ASTSafetyError` on comment line in return type annotation",
+    "changed": [
+     [
+      "src/black/linegen.py",
+      "bracket_split_build_line"
+     ],
+     [
+      "src/black/nodes.py",
+      "is_part_of_annotation"
+     ],
+     [
+      "src/black/trans.py",
+      "StringMerger.do_match"
+     ]
+    ]
+   },
+   {
+    "issue": 4405,
+    "title": "black could more efficiently skip directories listed in .gitignore",
+    "changed": [
+     [
+      "src/black/files.py",
+      "_path_is_ignored"
+     ]
+    ]
+   },
+   {
+    "issue": 4446,
+    "title": "On Apple M1, Black often drops the \":9]=\" out of f\"{...[:9]=}\", as Internal Error",
+    "changed": [
+     [
+      "src/black/__init__.py",
+      "main"
+     ]
+    ]
+   },
+   {
+    "issue": 4465,
+    "title": "Cache causes confusing behavior when running with and without \"--unstable\"",
+    "changed": [
+     [
+      "src/black/mode.py",
+      "Mode.get_cache_key"
+     ]
+    ]
+   },
+   {
+    "issue": 4493,
+    "title": "string-processing: f-strings with quoted debug expressions",
+    "changed": [
+     [
+      "src/black/trans.py",
+      "StringMerger._validate_msg"
+     ]
+    ]
+   },
+   {
+    "issue": 4504,
+    "title": "`tests/test_blackd.py` runs out of fds on systems with high nproc (is blackd leaking fds?)",
+    "changed": [
+     [
+      "src/blackd/__init__.py",
+      "make_app"
+     ]
+    ]
+   },
+   {
+    "issue": 4535,
+    "title": "`# fmt: skip` is not being respected with one-liner functions",
+    "changed": [
+     [
+      "src/black/comments.py",
+      "generate_ignored_nodes"
+     ],
+     [
+      "src/black/comments.py",
+      "_generate_ignored_nodes_from_fmt_skip"
+     ]
+    ]
+   },
+   {
+    "issue": 4609,
+    "title": "Trying to read from stdin dumps no content when stdin-filename is excluded",
+    "changed": [
+     [
+      "src/black/__init__.py",
+      "main"
+     ],
+     [
+      "src/black/__init__.py",
+      "path_empty"
+     ]
+    ]
+   },
+   {
+    "issue": 4629,
+    "title": "failed to format a file with a with-statement and a named-expression",
+    "changed": [
+     [
+      "src/black/linegen.py",
+      "maybe_make_parens_invisible_in_atom"
+     ]
+    ]
+   },
+   {
+    "issue": 4631,
+    "title": "Internal Error when formatting a file with comments containing fmt: skip",
+    "changed": [
+     [
+      "src/black/comments.py",
+      "_generate_ignored_nodes_from_fmt_skip"
+     ]
+    ]
+   },
+   {
+    "issue": 4632,
+    "title": "Parsing the with statement with tuple argument failed",
+    "changed": [
+     [
+      "src/black/linegen.py",
+      "maybe_make_parens_invisible_in_atom"
+     ]
+    ]
+   },
+   {
+    "issue": 4642,
+    "title": "internal error while formatting with-statement with tuple and none tuple argument",
+    "changed": [
+     [
+      "src/black/linegen.py",
+      "maybe_make_parens_invisible_in_atom"
+     ]
+    ]
+   },
+   {
+    "issue": 4647,
+    "title": "Internal error in the formatting of the if expression within a type annotation",
+    "changed": [
+     [
+      "src/black/linegen.py",
+      "left_hand_split"
+     ]
+    ]
+   },
+   {
+    "issue": 4669,
+    "title": "Parser fails due to empty body `...` on same line as definition. Discrepancy in whole file and `--line-ranges` parsing",
+    "changed": [
+     [
+      "src/black/ranges.py",
+      "_convert_node_to_standalone_comment"
+     ]
+    ]
+   },
+   {
+    "issue": 4672,
+    "title": "Parser error on `await ...`",
+    "changed": [
+     [
+      "src/blib2to3/pgen2/tokenize.py",
+      "tokenize"
+     ]
+    ]
+   },
+   {
+    "issue": 4677,
+    "title": "string_processing: Substitutions are never put at the end of wrapped f-strings",
+    "changed": [
+     [
+      "src/black/trans.py",
+      "StringSplitter._get_illegal_split_indices"
+     ]
+    ]
+   },
+   {
+    "issue": 4740,
+    "title": "Bug: fails to properly format constrained generics with new 3.12 syntax",
+    "changed": [
+     [
+      "src/black/linegen.py",
+      "left_hand_split"
+     ]
+    ]
+   },
+   {
+    "issue": 4762,
+    "title": "module_docstring_newlines inconsistent w/ first line comment",
+    "changed": [
+     [
+      "src/black/lines.py",
+      "EmptyLineTracker.maybe_empty_lines"
+     ]
+    ]
+   },
+   {
+    "issue": 4781,
+    "title": "Crash with preview style `fix_fmt_skip_in_one_liners` for function with annotated parameter and `# fmt: skip` on one line",
+    "changed": [
+     [
+      "src/black/linegen.py",
+      "LineGenerator.visit_tname"
+     ]
+    ]
+   },
+   {
+    "issue": 4782,
+    "title": "Crash with preview style `fix_fmt_skip_in_one_liners` for certain compound statements",
+    "changed": [
+     [
+      "src/black/comments.py",
+      "_generate_ignored_nodes_from_fmt_skip"
+     ]
+    ]
+   },
+   {
+    "issue": 4783,
+    "title": "Preview style `fix_fmt_skip_in_one_liners` does not work for semi-colon separated statements in body of compound statement",
+    "changed": [
+     [
+      "src/black/comments.py",
+      "_generate_ignored_nodes_from_fmt_skip"
+     ]
+    ]
+   },
+   {
+    "issue": 4802,
+    "title": "Add a `--no-cache` argument",
+    "changed": [
+     [
+      "src/black/__init__.py",
+      "main"
+     ],
+     [
+      "src/black/__init__.py",
+      "reformat_one"
+     ],
+     [
+      "src/black/concurrency.py",
+      "reformat_many"
+     ],
+     [
+      "src/black/concurrency.py",
+      "schedule_formatting"
+     ]
+    ]
+   },
+   {
+    "issue": 4843,
+    "title": "`black==25.11.0` removing `%% [markdown]` comments",
+    "changed": [
+     [
+      "src/black/comments.py",
+      "convert_one_fmt_off_pair"
+     ],
+     [
+      "src/black/linegen.py",
+      "LineGenerator.visit_STANDALONE_COMMENT"
+     ]
+    ]
+   }
+  ]
+ },
+ "validators": {
+  "repo": "python-validators/validators",
+  "source": [
+   "src/validators"
+  ],
+  "commit": "fd68c4e8aaf20c50ebaa14e698a10884a67638d4",
+  "issues": [
+   {
+    "issue": 40,
+    "title": "feature request: validators.uri()",
+    "changed": [
+     [
+      "src/validators/url.py",
+      "_validate_scheme"
+     ]
+    ]
+   },
+   {
+    "issue": 50,
+    "title": "Support for mailto: and tel: protocols ?",
+    "changed": [
+     [
+      "src/validators/url.py",
+      "_validate_scheme"
+     ]
+    ]
+   },
+   {
+    "issue": 67,
+    "title": "Why msn.comm validates?",
+    "changed": [
+     [
+      "src/validators/domain.py",
+      "domain"
+     ],
+     [
+      "src/validators/hostname.py",
+      "hostname"
+     ],
+     [
+      "src/validators/url.py",
+      "_validate_netloc"
+     ],
+     [
+      "src/validators/url.py",
+      "url"
+     ]
+    ]
+   },
+   {
+    "issue": 68,
+    "title": "Magnet validator",
+    "changed": [
+     [
+      "src/validators/url.py",
+      "_validate_scheme"
+     ]
+    ]
+   },
+   {
+    "issue": 139,
+    "title": "Question: Why not raise ValidationFailure?",
+    "changed": [
+     [
+      "src/validators/utils.py",
+      "validator.<locals>.wrapper"
+     ]
+    ]
+   },
+   {
+    "issue": 198,
+    "title": "Does/should validators check for a static list of currently valid Top Level Domains (TLD)? ",
+    "changed": [
+     [
+      "src/validators/domain.py",
+      "domain"
+     ],
+     [
+      "src/validators/hostname.py",
+      "hostname"
+     ],
+     [
+      "src/validators/url.py",
+      "_validate_netloc"
+     ],
+     [
+      "src/validators/url.py",
+      "url"
+     ]
+    ]
+   },
+   {
+    "issue": 212,
+    "title": "In some countries, there are allowed to use extra characters in the user part of email. User can define local characters.",
+    "changed": [
+     [
+      "src/validators/email.py",
+      "email"
+     ],
+     [
+      "src/validators/url.py",
+      "_username_regex"
+     ]
+    ]
+   },
+   {
+    "issue": 300,
+    "title": "exception should be raised for badly-formed calls",
+    "changed": [
+     [
+      "src/validators/utils.py",
+      "validator.<locals>.wrapper"
+     ]
+    ]
+   },
+   {
+    "issue": 309,
+    "title": "`url(public = True)` is broken",
+    "changed": [
+     [
+      "src/validators/hostname.py",
+      "hostname"
+     ],
+     [
+      "src/validators/ip_address.py",
+      "ipv4"
+     ],
+     [
+      "src/validators/url.py",
+      "_validate_netloc"
+     ],
+     [
+      "src/validators/url.py",
+      "url"
+     ]
+    ]
+   },
+   {
+    "issue": 315,
+    "title": "url validator, exotic _wildcard_ issue",
+    "changed": [
+     [
+      "src/validators/domain.py",
+      "domain"
+     ],
+     [
+      "src/validators/url.py",
+      "_validate_scheme"
+     ],
+     [
+      "src/validators/url.py",
+      "_validate_optionals"
+     ]
+    ]
+   },
+   {
+    "issue": 323,
+    "title": "validators.length need min_val and max_val",
+    "changed": [
+     [
+      "src/validators/between.py",
+      "between"
+     ],
+     [
+      "src/validators/length.py",
+      "length"
+     ]
+    ]
+   },
+   {
+    "issue": 327,
+    "title": "URL Validation: Add support for other schemes apart from https, http, ftp",
+    "changed": [
+     [
+      "src/validators/domain.py",
+      "domain"
+     ],
+     [
+      "src/validators/url.py",
+      "_validate_scheme"
+     ],
+     [
+      "src/validators/url.py",
+      "_validate_optionals"
+     ]
+    ]
+   },
+   {
+    "issue": 338,
+    "title": "URL is validated as true if contains brackets or apostrophe signs",
+    "changed": [
+     [
+      "src/validators/domain.py",
+      "domain"
+     ],
+     [
+      "src/validators/url.py",
+      "_validate_scheme"
+     ],
+     [
+      "src/validators/url.py",
+      "_validate_optionals"
+     ]
+    ]
+   },
+   {
+    "issue": 340,
+    "title": "domain validators allows underscores",
+    "changed": [
+     [
+      "src/validators/domain.py",
+      "domain"
+     ]
+    ]
+   },
+   {
+    "issue": 345,
+    "title": "Inconsistent behavior with rfc_1034=True for domain validation",
+    "changed": [
+     [
+      "src/validators/domain.py",
+      "domain"
+     ],
+     [
+      "src/validators/utils.py",
+      "validator.<locals>.wrapper"
+     ]
+    ]
+   },
+   {
+    "issue": 366,
+    "title": "Domain validator allows invalid characters in some cases",
+    "changed": [
+     [
+      "src/validators/domain.py",
+      "domain"
+     ]
+    ]
+   },
+   {
+    "issue": 403,
+    "title": "valid URL with hashtag in fragment do not pass validation",
+    "changed": [
+     [
+      "src/validators/url.py",
+      "_validate_optionals"
+     ]
+    ]
+   },
+   {
+    "issue": 410,
+    "title": "Regex for email validation allows invalid emails",
+    "changed": [
+     [
+      "src/validators/email.py",
+      "email"
+     ]
+    ]
+   },
+   {
+    "issue": 481,
+    "title": "Local file URL validation",
+    "changed": [
+     [
+      "src/validators/url.py",
+      "_validate_scheme"
+     ],
+     [
+      "src/validators/url.py",
+      "url"
+     ]
+    ]
+   },
+   {
+    "issue": 484,
+    "title": "An underscore in the last domain label is accepted",
+    "changed": [
+     [
+      "src/validators/domain.py",
+      "domain"
+     ]
+    ]
+   },
+   {
+    "issue": 522,
+    "title": "consider_tld rejects Unicode IDN TLDs (e.g. пример.рф)",
+    "changed": [
+     [
+      "src/validators/domain.py",
+      "domain"
+     ]
+    ]
+   }
+  ]
+ },
+ "humanize": {
+  "repo": "python-humanize/humanize",
+  "source": [
+   "src/humanize"
+  ],
+  "commit": "690bea81c0fe50a96ec49a8603c2051f3da1ccf3",
+  "issues": [
+   {
+    "issue": 14,
+    "title": "Issues with odd months when restricting to \"day\" precision (precisedelta)",
+    "changed": [
+     [
+      "src/humanize/time.py",
+      "_date_and_delta"
+     ],
+     [
+      "src/humanize/time.py",
+      "_quotient_and_remainder"
+     ],
+     [
+      "src/humanize/time.py",
+      "_carry"
+     ],
+     [
+      "src/humanize/time.py",
+      "precisedelta"
+     ]
+    ]
+   },
+   {
+    "issue": 18,
+    "title": "naturaldelta with negative seconds loses precision and doesn't match naturaltime",
+    "changed": [
+     [
+      "src/humanize/time.py",
+      "naturaldelta"
+     ]
+    ]
+   },
+   {
+    "issue": 20,
+    "title": "precisedelta: 1 hour and 1 minutes",
+    "changed": [
+     [
+      "src/humanize/time.py",
+      "_date_and_delta"
+     ],
+     [
+      "src/humanize/time.py",
+      "_quotient_and_remainder"
+     ],
+     [
+      "src/humanize/time.py",
+      "_carry"
+     ],
+     [
+      "src/humanize/time.py",
+      "precisedelta"
+     ]
+    ]
+   },
+   {
+    "issue": 30,
+    "title": "precisedelta unusual results when rounding",
+    "changed": [
+     [
+      "src/humanize/time.py",
+      "_date_and_delta"
+     ],
+     [
+      "src/humanize/time.py",
+      "_quotient_and_remainder"
+     ],
+     [
+      "src/humanize/time.py",
+      "_carry"
+     ],
+     [
+      "src/humanize/time.py",
+      "precisedelta"
+     ]
+    ]
+   },
+   {
+    "issue": 51,
+    "title": "Filesize i18n not working for French",
+    "changed": [
+     [
+      "src/humanize/filesize.py",
+      "naturalsize"
+     ]
+    ]
+   },
+   {
+    "issue": 93,
+    "title": "How to set thousands and decimal separators to `intword`?",
+    "changed": [
+     [
+      "src/humanize/number.py",
+      "intword"
+     ]
+    ]
+   },
+   {
+    "issue": 105,
+    "title": "Some tests fails with pytest-randomly",
+    "changed": [
+     [
+      "src/humanize/i18n.py",
+      "_get_default_locale_path"
+     ],
+     [
+      "src/humanize/i18n.py",
+      "activate"
+     ]
+    ]
+   },
+   {
+    "issue": 152,
+    "title": "naturaldate() gives the wrong answer for tz-aware datetimes",
+    "changed": [
+     [
+      "src/humanize/time.py",
+      "naturalday"
+     ],
+     [
+      "src/humanize/time.py",
+      "naturaldate"
+     ]
+    ]
+   },
+   {
+    "issue": 154,
+    "title": "naturaldelta failing with float input and sub-second precision",
+    "changed": [
+     [
+      "src/humanize/time.py",
+      "naturaldelta"
+     ]
+    ]
+   },
+   {
+    "issue": 171,
+    "title": "Negative amounts of time result in `a day` from naturaldelta",
+    "changed": [
+     [
+      "src/humanize/time.py",
+      "naturaldelta"
+     ]
+    ]
+   },
+   {
+    "issue": 174,
+    "title": "`humanize.naturaldelta()` always rounds down",
+    "changed": [
+     [
+      "src/humanize/time.py",
+      "_date_and_delta"
+     ],
+     [
+      "src/humanize/time.py",
+      "naturaldelta"
+     ]
+    ]
+   },
+   {
+    "issue": 175,
+    "title": "`intword()` decides plural or no plural after rounding the number",
+    "changed": [
+     [
+      "src/humanize/number.py",
+      "intword"
+     ]
+    ]
+   },
+   {
+    "issue": 205,
+    "title": "Decimal filesize YB to ZB rollover doesn't happen where expected",
+    "changed": [
+     [
+      "src/humanize/filesize.py",
+      "naturalsize"
+     ]
+    ]
+   },
+   {
+    "issue": 210,
+    "title": "Add en_GB and en_US",
+    "changed": [
+     [
+      "src/humanize/i18n.py",
+      "activate"
+     ]
+    ]
+   },
+   {
+    "issue": 217,
+    "title": "naturalsize np.int32 multiplication overflow",
+    "changed": [
+     [
+      "src/humanize/filesize.py",
+      "naturalsize"
+     ]
+    ]
+   },
+   {
+    "issue": 239,
+    "title": "naturalsize output changed between 4.11.0 and 4.12.0",
+    "changed": [
+     [
+      "src/humanize/filesize.py",
+      "naturalsize"
+     ]
+    ]
+   },
+   {
+    "issue": 333,
+    "title": "naturaldelta() raises OverflowError on float('inf') instead of returning it unchanged",
+    "changed": [
+     [
+      "src/humanize/time.py",
+      "naturaldelta"
+     ]
+    ]
+   }
+  ]
+ },
+ "more-itertools": {
+  "repo": "more-itertools/more-itertools",
+  "source": [
+   "more_itertools"
+  ],
+  "commit": "976f3bd1fd572ad5b299f8b1b4cac248d5b97cca",
+  "issues": [
+   {
+    "issue": 804,
+    "title": "Padded Improvement",
+    "changed": [
+     [
+      "more_itertools/more.py",
+      "padded"
+     ]
+    ]
+   },
+   {
+    "issue": 813,
+    "title": "Optimize replace itertool",
+    "changed": [
+     [
+      "more_itertools/more.py",
+      "locate"
+     ],
+     [
+      "more_itertools/more.py",
+      "replace"
+     ]
+    ]
+   },
+   {
+    "issue": 821,
+    "title": "Update all_equal() to include a key function",
+    "changed": [
+     [
+      "more_itertools/recipes.py",
+      "all_equal"
+     ]
+    ]
+   },
+   {
+    "issue": 823,
+    "title": "Minor improvement to totient()",
+    "changed": [
+     [
+      "more_itertools/recipes.py",
+      "totient"
+     ]
+    ]
+   },
+   {
+    "issue": 843,
+    "title": "Proposal: Discrete Fourier Transform",
+    "changed": [
+     [
+      "more_itertools/more.py",
+      "one"
+     ],
+     [
+      "more_itertools/more.py",
+      "interleave_evenly"
+     ],
+     [
+      "more_itertools/more.py",
+      "minmax"
+     ]
+    ]
+   },
+   {
+    "issue": 854,
+    "title": "Issues with sample()",
+    "changed": [
+     [
+      "more_itertools/more.py",
+      "_sample_unweighted"
+     ],
+     [
+      "more_itertools/more.py",
+      "_sample_weighted"
+     ],
+     [
+      "more_itertools/more.py",
+      "sample"
+     ]
+    ]
+   },
+   {
+    "issue": 858,
+    "title": "Minor improvement to run_length()",
+    "changed": [
+     [
+      "more_itertools/more.py",
+      "run_length.decode"
+     ]
+    ]
+   },
+   {
+    "issue": 859,
+    "title": "Sync totient() recipe with the standard library docs",
+    "changed": [
+     [
+      "more_itertools/recipes.py",
+      "totient"
+     ]
+    ]
+   },
+   {
+    "issue": 864,
+    "title": "Simplify and speed-up _sample_unweighted()",
+    "changed": [
+     [
+      "more_itertools/more.py",
+      "_sample_unweighted"
+     ]
+    ]
+   },
+   {
+    "issue": 867,
+    "title": "Improve numerical performance of sample()",
+    "changed": [
+     [
+      "more_itertools/more.py",
+      "_sample_unweighted"
+     ]
+    ]
+   },
+   {
+    "issue": 870,
+    "title": "Add counts option to sample()",
+    "changed": [
+     [
+      "more_itertools/more.py",
+      "sample"
+     ]
+    ]
+   },
+   {
+    "issue": 871,
+    "title": "Fast path for sliding_window()",
+    "changed": [
+     [
+      "more_itertools/recipes.py",
+      "sliding_window"
+     ]
+    ]
+   },
+   {
+    "issue": 889,
+    "title": "Cleaner and faster triplewise()",
+    "changed": [
+     [
+      "more_itertools/recipes.py",
+      "triplewise"
+     ]
+    ]
+   },
+   {
+    "issue": 890,
+    "title": "Add a strict option to sort_together()",
+    "changed": [
+     [
+      "more_itertools/more.py",
+      "sort_together"
+     ]
+    ]
+   },
+   {
+    "issue": 894,
+    "title": "Improve ilen() clarity and speed.",
+    "changed": [
+     [
+      "more_itertools/more.py",
+      "ilen"
+     ]
+    ]
+   },
+   {
+    "issue": 896,
+    "title": "all_equal() improvement",
+    "changed": [
+     [
+      "more_itertools/recipes.py",
+      "all_equal"
+     ]
+    ]
+   },
+   {
+    "issue": 902,
+    "title": "One more nit on all_equal()",
+    "changed": [
+     [
+      "more_itertools/recipes.py",
+      "all_equal"
+     ]
+    ]
+   },
+   {
+    "issue": 909,
+    "title": "Reimplement spy() with tee() instead of chain()",
+    "changed": [
+     [
+      "more_itertools/more.py",
+      "spy"
+     ]
+    ]
+   },
+   {
+    "issue": 916,
+    "title": "is_sorted() should only depend on less-than comparisons",
+    "changed": [
+     [
+      "more_itertools/more.py",
+      "is_sorted"
+     ]
+    ]
+   },
+   {
+    "issue": 929,
+    "title": "Consider making factor() more powerful",
+    "changed": [
+     [
+      "more_itertools/recipes.py",
+      "factor"
+     ]
+    ]
+   },
+   {
+    "issue": 939,
+    "title": "Clean-up and speed-up factor()",
+    "changed": [
+     [
+      "more_itertools/recipes.py",
+      "factor"
+     ]
+    ]
+   },
+   {
+    "issue": 1001,
+    "title": "last() fails if __reversed__ is None, which is the case for the Mapping abc",
+    "changed": [
+     [
+      "more_itertools/more.py",
+      "last"
+     ]
+    ]
+   },
+   {
+    "issue": 1003,
+    "title": "Teach reshape() to accept and emit multidimensional arrays",
+    "changed": [
+     [
+      "more_itertools/recipes.py",
+      "reshape"
+     ]
+    ]
+   },
+   {
+    "issue": 1049,
+    "title": "CallbackIterTests.test_exception (assertRaises) can flake out on PyPy3.10",
+    "changed": [
+     [
+      "more_itertools/more.py",
+      "callback_iter.__init__"
+     ],
+     [
+      "more_itertools/more.py",
+      "callback_iter.result"
+     ]
+    ]
+   },
+   {
+    "issue": 1083,
+    "title": "Clarify unique_in_window() docs",
+    "changed": [
+     [
+      "more_itertools/more.py",
+      "unique_in_window"
+     ]
+    ]
+   },
+   {
+    "issue": 1152,
+    "title": "Minor bug in numeric_range()",
+    "changed": [
+     [
+      "more_itertools/more.py",
+      "numeric_range.__reversed__"
+     ]
+    ]
+   },
+   {
+    "issue": 1192,
+    "title": "interleave_evenly([]) raises IndexError",
+    "changed": [
+     [
+      "more_itertools/more.py",
+      "interleave_evenly"
+     ]
+    ]
+   },
+   {
+    "issue": 1214,
+    "title": "numeric_range: single-value ranges with different steps compare unequal (unlike range)",
+    "changed": [
+     [
+      "more_itertools/more.py",
+      "numeric_range.__eq__"
+     ],
+     [
+      "more_itertools/more.py",
+      "numeric_range.__hash__"
+     ]
+    ]
+   },
+   {
+    "issue": 1247,
+    "title": "numeric_range: len(), `in` and index() disagree with the items produced, for float steps",
+    "changed": [
+     [
+      "more_itertools/more.py",
+      "numeric_range.__contains__"
+     ],
+     [
+      "more_itertools/more.py",
+      "numeric_range._len"
+     ],
+     [
+      "more_itertools/more.py",
+      "numeric_range.index"
+     ]
+    ]
+   },
+   {
+    "issue": 1250,
+    "title": "value_chain swallows a TypeError raised while iterating an argument",
+    "changed": [
+     [
+      "more_itertools/more.py",
+      "value_chain"
+     ]
+    ]
+   },
+   {
+    "issue": 1252,
+    "title": "split_before/split_after/split_when disagree with themselves on an empty iterable when maxsplit=0",
+    "changed": [
+     [
+      "more_itertools/more.py",
+      "split_before"
+     ],
+     [
+      "more_itertools/more.py",
+      "split_after"
+     ],
+     [
+      "more_itertools/more.py",
+      "split_when"
+     ]
+    ]
+   },
+   {
+    "issue": 1257,
+    "title": "combination_with_replacement_index mistakes None values for exhaustion",
+    "changed": [
+     [
+      "more_itertools/more.py",
+      "combination_with_replacement_index"
+     ]
+    ]
+   },
+   {
+    "issue": 1275,
+    "title": "numeric_range reverse iteration changes float values and overflows at datetime limits",
+    "changed": [
+     [
+      "more_itertools/more.py",
+      "numeric_range.__reversed__"
+     ]
+    ]
+   },
+   {
+    "issue": 1277,
+    "title": "zip_broadcast opens input iterables twice",
+    "changed": [
+     [
+      "more_itertools/more.py",
+      "zip_broadcast"
+     ],
+     [
+      "more_itertools/more.py",
+      "zip_broadcast.<locals>.is_scalar"
+     ]
+    ]
+   },
+   {
+    "issue": 1284,
+    "title": "bucket: a failed lookup or `in` test adds a phantom key to the keys returned by iteration",
+    "changed": [
+     [
+      "more_itertools/more.py",
+      "bucket.__init__"
+     ],
+     [
+      "more_itertools/more.py",
+      "bucket._get_values"
+     ],
+     [
+      "more_itertools/more.py",
+      "bucket.__iter__"
+     ]
+    ]
+   },
+   {
+    "issue": 1287,
+    "title": "Do you really want setdefault calls in the bucket class?",
+    "changed": [
+     [
+      "more_itertools/more.py",
+      "bucket.__init__"
+     ],
+     [
+      "more_itertools/more.py",
+      "bucket._get_values"
+     ],
+     [
+      "more_itertools/more.py",
+      "bucket.__iter__"
+     ]
+    ]
+   },
+   {
+    "issue": 1293,
+    "title": "Repeated zero-cache seekable.peek() retains nested chain iterators",
+    "changed": [
+     [
+      "more_itertools/more.py",
+      "seekable.__init__"
+     ],
+     [
+      "more_itertools/more.py",
+      "seekable.peek"
+     ]
+    ]
+   },
+   {
+    "issue": 1304,
+    "title": "ichunked(..., 0) raises islice's ValueError on a nonempty iterable",
+    "changed": [
+     [
+      "more_itertools/more.py",
+      "ichunked"
+     ]
+    ]
+   },
+   {
+    "issue": 1308,
+    "title": "bucket ignores a supplied validator when the callable is falsey",
+    "changed": [
+     [
+      "more_itertools/more.py",
+      "bucket.__init__"
+     ]
+    ]
+   },
+   {
+    "issue": 1344,
+    "title": "numeric_range equality and hashing overflow for lengths above sys.maxsize",
+    "changed": [
+     [
+      "more_itertools/more.py",
+      "numeric_range.__eq__"
+     ],
+     [
+      "more_itertools/more.py",
+      "numeric_range.__hash__"
+     ]
+    ]
+   },
+   {
+    "issue": 1357,
+    "title": "`stagger()` behaviour with `longest=True` vs. documentation inconsistency",
+    "changed": [
+     [
+      "more_itertools/more.py",
+      "combination_with_replacement_index"
+     ]
+    ]
+   },
+   {
+    "issue": 1358,
+    "title": "random_product consumes ignored inputs when repeat is zero",
+    "changed": [
+     [
+      "more_itertools/recipes.py",
+      "random_product"
+     ]
+    ]
+   },
+   {
+    "issue": 1374,
+    "title": "Slicing seekable.elements() raises TypeError with a bounded cache",
+    "changed": [
+     [
+      "more_itertools/more.py",
+      "SequenceView.__init__"
+     ],
+     [
+      "more_itertools/more.py",
+      "SequenceView.__getitem__"
+     ]
+    ]
+   },
+   {
+    "issue": 1407,
+    "title": "seekable: relative_seek() lands in the wrong place after seeking past the end",
+    "changed": [
+     [
+      "more_itertools/more.py",
+      "seekable.seek"
+     ]
+    ]
+   }
+  ]
+ },
+ "networkx": {
+  "repo": "networkx/networkx",
+  "source": [
+   "networkx"
+  ],
+  "commit": "6109e10c31f2c9beb7e3370cca26af6878acf222",
+  "issues": [
+   {
+    "issue": 4115,
+    "title": "non_randomness fail with ValueError: math domain error on simple network",
+    "changed": [
+     [
+      "networkx/algorithms/non_randomness.py",
+      "non_randomness"
+     ]
+    ]
+   },
+   {
+    "issue": 4181,
+    "title": "kosaraju_strongly_connected_components is n^2",
+    "changed": [
+     [
+      "networkx/algorithms/components/strongly_connected.py",
+      "kosaraju_strongly_connected_components"
+     ]
+    ]
+   },
+   {
+    "issue": 4915,
+    "title": "ISMAGS trips AssertionError for specific symmetry patterns",
+    "changed": [
+     [
+      "networkx/algorithms/isomorphism/ismags.py",
+      "ISMAGS._process_ordered_pair_partitions"
+     ]
+    ]
+   },
+   {
+    "issue": 5814,
+    "title": "Improve testing for directed_edge_swap",
+    "changed": [
+     [
+      "networkx/algorithms/tests/test_swap.py",
+      "test_directed_edge_swap"
+     ]
+    ]
+   },
+   {
+    "issue": 5913,
+    "title": "Failing traveling salesman test",
+    "changed": [
+     [
+      "networkx/algorithms/approximation/tests/test_traveling_salesman.py",
+      "test_asadpour_tsp"
+     ],
+     [
+      "networkx/algorithms/approximation/traveling_salesman.py",
+      "held_karp_ascent.<locals>.direction_of_ascent"
+     ]
+    ]
+   },
+   {
+    "issue": 6796,
+    "title": "Modifying the edges of a PlannarEmbedding graph invalidates its structure.",
+    "changed": [
+     [
+      "networkx/algorithms/tests/test_planarity.py",
+      "TestPlanarEmbeddingClass.test_missing_edge_orientation"
+     ],
+     [
+      "networkx/algorithms/tests/test_planarity.py",
+      "TestPlanarEmbeddingClass.test_invalid_edge_orientation"
+     ],
+     [
+      "networkx/algorithms/tests/test_planarity.py",
+      "TestPlanarEmbeddingClass.test_unsuccessful_face_traversal"
+     ]
+    ]
+   },
+   {
+    "issue": 6804,
+    "title": "Followup ideas from the `_dispatch` code audit",
+    "changed": [
+     [
+      "networkx/algorithms/approximation/treewidth.py",
+      "min_fill_in_heuristic"
+     ],
+     [
+      "networkx/algorithms/approximation/treewidth.py",
+      "treewidth_decomp"
+     ]
+    ]
+   },
+   {
+    "issue": 6823,
+    "title": "Condition in `test_louvain::test_threshold` not representative of graphs with same parameters but different seed.",
+    "changed": [
+     [
+      "networkx/algorithms/community/tests/test_louvain.py",
+      "test_threshold"
+     ]
+    ]
+   },
+   {
+    "issue": 6881,
+    "title": "Steiner tree approximation does not iteratively remove nonterminal leaves",
+    "changed": [
+     [
+      "networkx/algorithms/approximation/steinertree.py",
+      "_remove_nonterminal_leaves"
+     ]
+    ]
+   },
+   {
+    "issue": 6888,
+    "title": "Unstable and Incorrect \"nx.eigenvector_centrality_numpy\" result when the graph is disconnected",
+    "changed": [
+     [
+      "networkx/algorithms/centrality/eigenvector.py",
+      "eigenvector_centrality_numpy"
+     ],
+     [
+      "networkx/algorithms/centrality/tests/test_eigenvector_centrality.py",
+      "TestEigenvectorCentralityExceptions.test_empty"
+     ],
+     [
+      "networkx/algorithms/centrality/tests/test_eigenvector_centrality.py",
+      "TestEigenvectorCentralityExceptions.test_empty_numpy"
+     ]
+    ]
+   },
+   {
+    "issue": 6899,
+    "title": "\"nx.trophic_levels\" returning strange INF value caused by insufficient checking for singular matrix ",
+    "changed": [
+     [
+      "networkx/algorithms/centrality/tests/test_trophic.py",
+      "test_trophic_levels_singular_matrix"
+     ],
+     [
+      "networkx/algorithms/centrality/trophic.py",
+      "trophic_levels"
+     ]
+    ]
+   },
+   {
+    "issue": 6916,
+    "title": "Strange behavior in `nx.effective_size` for the single node graph",
+    "changed": [
+     [
+      "networkx/algorithms/structuralholes.py",
+      "effective_size"
+     ]
+    ]
+   },
+   {
+    "issue": 6920,
+    "title": "Crashes and strange results in `random_spanning_tree`, `information_centrality`, `intersection_array`, and `rich_club_coefficient`",
+    "changed": [
+     [
+      "networkx/algorithms/centrality/current_flow_closeness.py",
+      "current_flow_closeness_centrality"
+     ]
+    ]
+   },
+   {
+    "issue": 7240,
+    "title": "`test_ring_of_cliques` test fails unexpectedly",
+    "changed": [
+     [
+      "networkx/algorithms/community/tests/test_label_propagation.py",
+      "TestFastLabelPropagationCommunities._check_communities"
+     ],
+     [
+      "networkx/algorithms/community/tests/test_label_propagation.py",
+      "TestFastLabelPropagationCommunities.test_ring_of_cliques"
+     ],
+     [
+      "networkx/algorithms/community/tests/test_label_propagation.py",
+      "TestFastLabelPropagationCommunities.test_seed_argument"
+     ]
+    ]
+   },
+   {
+    "issue": 7256,
+    "title": "`nonisomorphic_trees`  create argument",
+    "changed": [
+     [
+      "networkx/conftest.py",
+      "set_warnings"
+     ],
+     [
+      "networkx/generators/nonisomorphic_trees.py",
+      "nonisomorphic_trees"
+     ],
+     [
+      "networkx/generators/tests/test_nonisomorphic_trees.py",
+      "TestGeneratorNonIsomorphicTrees.test_nonisomorphic_trees_matrix"
+     ]
+    ]
+   },
+   {
+    "issue": 7279,
+    "title": "Regression: minimum_spanning_arborescence breaks on unweighted graphs",
+    "changed": [
+     [
+      "networkx/algorithms/tree/branchings.py",
+      "Edmonds.find_optimum"
+     ],
+     [
+      "networkx/algorithms/tree/branchings.py",
+      "minimum_branching"
+     ],
+     [
+      "networkx/algorithms/tree/branchings.py",
+      "minimal_branching"
+     ],
+     [
+      "networkx/algorithms/tree/branchings.py",
+      "maximum_spanning_arborescence"
+     ]
+    ]
+   },
+   {
+    "issue": 7284,
+    "title": "Visualization: arrowstyle warning is very noisy",
+    "changed": [
+     [
+      "networkx/drawing/nx_pylab.py",
+      "draw_networkx_edges"
+     ]
+    ]
+   },
+   {
+    "issue": 7286,
+    "title": "`generate_random_paths` does not have a `seed` argument",
+    "changed": [
+     [
+      "networkx/algorithms/similarity.py",
+      "generate_random_paths"
+     ],
+     [
+      "networkx/algorithms/tests/test_similarity.py",
+      "TestSimilarity.test_generate_random_paths_unweighted"
+     ]
+    ]
+   },
+   {
+    "issue": 7291,
+    "title": "Empty GraphML attribute is not shown with networkx",
+    "changed": [
+     [
+      "networkx/readwrite/graphml.py",
+      "GraphMLReader.decode_data_elements"
+     ]
+    ]
+   },
+   {
+    "issue": 7315,
+    "title": "`single_target_shortest_path_length` on main returns dict, not iterator",
+    "changed": [
+     [
+      "networkx/algorithms/shortest_paths/tests/test_unweighted.py",
+      "TestUnweightedPath.test_single_target_shortest_path_length"
+     ],
+     [
+      "networkx/algorithms/shortest_paths/unweighted.py",
+      "single_target_shortest_path_length"
+     ]
+    ]
+   },
+   {
+    "issue": 7377,
+    "title": "FilterAdjacency: __len__ is recalculated unnecessarily",
+    "changed": [
+     [
+      "networkx/classes/coreviews.py",
+      "FilterAtlas.__len__"
+     ],
+     [
+      "networkx/classes/coreviews.py",
+      "FilterAdjacency.__len__"
+     ]
+    ]
+   },
+   {
+    "issue": 7383,
+    "title": "3.2.1: pytest fails in networkx/drawing/tests/test_pylab.py with `module 'matplotlib' has no attribute 'use'`",
+    "changed": [
+     [
+      "networkx/algorithms/tests/test_cycles.py",
+      "check_independent"
+     ],
+     [
+      "networkx/algorithms/tests/test_distance_measures.py",
+      "TestResistanceDistance.setup_class"
+     ],
+     [
+      "networkx/algorithms/tests/test_distance_measures.py",
+      "TestEffectiveGraphResistance.setup_class"
+     ],
+     [
+      "networkx/algorithms/tests/test_distance_measures.py",
+      "TestKemenyConstant.setup_class"
+     ],
+     [
+      "networkx/drawing/tests/test_pylab.py",
+      "test_draw"
+     ]
+    ]
+   },
+   {
+    "issue": 7385,
+    "title": "`compute_v_structures` output and docstring do not agree",
+    "changed": [
+     [
+      "networkx/algorithms/dag.py",
+      "compute_v_structures"
+     ],
+     [
+      "networkx/algorithms/tests/test_dag.py",
+      "test_compute_v_structures_raise"
+     ],
+     [
+      "networkx/conftest.py",
+      "set_warnings"
+     ]
+    ]
+   },
+   {
+    "issue": 7396,
+    "title": "Graph name attribute for `complete_bipartite_graph` verbose for non-integer intputs",
+    "changed": [
+     [
+      "networkx/algorithms/bipartite/generators.py",
+      "complete_bipartite_graph"
+     ]
+    ]
+   },
+   {
+    "issue": 7401,
+    "title": "simple_cycles attempts to import multiple libraries on every call",
+    "changed": [
+     [
+      "networkx/convert.py",
+      "to_networkx_graph"
+     ]
+    ]
+   },
+   {
+    "issue": 7407,
+    "title": "networkx.exception.NetworkXUnfeasible when creating a graph from pandas",
+    "changed": [
+     [
+      "networkx/convert_matrix.py",
+      "from_pandas_adjacency"
+     ],
+     [
+      "networkx/convert_matrix.py",
+      "from_numpy_array"
+     ]
+    ]
+   },
+   {
+    "issue": 7428,
+    "title": "Understanding nx-loopback graph conversion",
+    "changed": [
+     [
+      "networkx/classes/digraph.py",
+      "_CachedPropertyResetterAdjAndSucc.__set__"
+     ],
+     [
+      "networkx/classes/digraph.py",
+      "_CachedPropertyResetterPred.__set__"
+     ],
+     [
+      "networkx/classes/graph.py",
+      "_CachedPropertyResetterAdj.__set__"
+     ],
+     [
+      "networkx/classes/tests/dispatch_interface.py",
+      "LoopbackDispatcher.convert_from_nx"
+     ]
+    ]
+   },
+   {
+    "issue": 7444,
+    "title": "keys added as edge attributes when using nx.from_pandas_edgelist",
+    "changed": [
+     [
+      "networkx/convert_matrix.py",
+      "from_pandas_edgelist"
+     ],
+     [
+      "networkx/tests/test_convert_pandas.py",
+      "TestConvertPandas.test_edgekey_with_multigraph"
+     ]
+    ]
+   },
+   {
+    "issue": 7462,
+    "title": "edgelist reader removes deliminators if deliminator is white-space and file has empty fields [BUG]",
+    "changed": [
+     [
+      "networkx/algorithms/bipartite/edgelist.py",
+      "parse_edgelist"
+     ],
+     [
+      "networkx/readwrite/adjlist.py",
+      "parse_adjlist"
+     ],
+     [
+      "networkx/readwrite/edgelist.py",
+      "parse_edgelist"
+     ],
+     [
+      "networkx/readwrite/multiline_adjlist.py",
+      "parse_multiline_adjlist"
+     ]
+    ]
+   },
+   {
+    "issue": 7469,
+    "title": "`algorithms.bridges.bridges()` does a redundant copy of graph",
+    "changed": [
+     [
+      "networkx/algorithms/bridges.py",
+      "bridges"
+     ]
+    ]
+   },
+   {
+    "issue": 7472,
+    "title": "Parameter off by one in dorogovtsev_goltsev_mendes_graph",
+    "changed": [
+     [
+      "networkx/generators/classic.py",
+      "dorogovtsev_goltsev_mendes_graph"
+     ],
+     [
+      "networkx/generators/tests/test_classic.py",
+      "TestGeneratorClassic.test_dorogovtsev_goltsev_mendes_graph"
+     ]
+    ]
+   },
+   {
+    "issue": 7557,
+    "title": "nx.from_graph6_bytes could (or should) ignore trailing \\n bytes (byte code 10)",
+    "changed": [
+     [
+      "networkx/readwrite/graph6.py",
+      "from_graph6_bytes"
+     ]
+    ]
+   },
+   {
+    "issue": 7581,
+    "title": "`nx.drawing.nx_pydot.graphviz_layout` crashes on a node with `\"\\n\"` in the name (on new pydot versions)",
+    "changed": [
+     [
+      "networkx/drawing/nx_pydot.py",
+      "pydot_layout"
+     ]
+    ]
+   },
+   {
+    "issue": 7609,
+    "title": "`to_agraph` function modifies attributes of source graph",
+    "changed": [
+     [
+      "networkx/drawing/nx_agraph.py",
+      "to_agraph"
+     ]
+    ]
+   },
+   {
+    "issue": 7624,
+    "title": "Allow edge weights for `harmonic_diameter` ",
+    "changed": [
+     [
+      "networkx/algorithms/tests/test_distance_measures.py",
+      "TestDistance.setup_method"
+     ]
+    ]
+   },
+   {
+    "issue": 7720,
+    "title": "traveling_salesman_problem seems to ignore the weight parameter",
+    "changed": [
+     [
+      "networkx/algorithms/approximation/traveling_salesman.py",
+      "traveling_salesman_problem"
+     ]
+    ]
+   },
+   {
+    "issue": 7724,
+    "title": "`MultiGraph` views return inconsistent `has_edge` results",
+    "changed": [
+     [
+      "networkx/classes/coreviews.py",
+      "FilterMultiInner.__getitem__"
+     ]
+    ]
+   },
+   {
+    "issue": 7740,
+    "title": "Opaque exception message for degree when node not present",
+    "changed": [
+     [
+      "networkx/classes/graph.py",
+      "Graph.nbunch_iter.<locals>.bunch_iter"
+     ],
+     [
+      "networkx/classes/tests/test_graph.py",
+      "BaseGraphTester.test_nbunch_iter"
+     ]
+    ]
+   },
+   {
+    "issue": 7752,
+    "title": "asadpour_atsp unexpeted behaviour for digraph with just two nodes.",
+    "changed": [
+     [
+      "networkx/algorithms/approximation/traveling_salesman.py",
+      "asadpour_atsp"
+     ]
+    ]
+   },
+   {
+    "issue": 7755,
+    "title": "Test warnings in networkx/linalg/tests/test_algebraic_connectivity.py",
+    "changed": [
+     [
+      "networkx/conftest.py",
+      "set_warnings"
+     ]
+    ]
+   },
+   {
+    "issue": 7800,
+    "title": "wrong bound in is_regular_expander",
+    "changed": [
+     [
+      "networkx/generators/expanders.py",
+      "is_regular_expander"
+     ],
+     [
+      "networkx/generators/tests/test_expanders.py",
+      "test_random_regular_expander"
+     ]
+    ]
+   },
+   {
+    "issue": 7806,
+    "title": "Bugs WL (sub)graph hashing in relation to use degree at initialisation",
+    "changed": [
+     [
+      "networkx/algorithms/graph_hashing.py",
+      "_init_node_labels"
+     ],
+     [
+      "networkx/algorithms/graph_hashing.py",
+      "_neighborhood_aggregate"
+     ],
+     [
+      "networkx/algorithms/graph_hashing.py",
+      "weisfeiler_lehman_graph_hash"
+     ],
+     [
+      "networkx/algorithms/graph_hashing.py",
+      "weisfeiler_lehman_subgraph_hashes"
+     ]
+    ]
+   },
+   {
+    "issue": 7867,
+    "title": "`chordless_cycles` raises an exception for some multi-graphs",
+    "changed": [
+     [
+      "networkx/algorithms/cycles.py",
+      "chordless_cycles"
+     ],
+     [
+      "networkx/algorithms/tests/test_cycles.py",
+      "TestCycleEnumeration.check_cycle_algorithm"
+     ]
+    ]
+   },
+   {
+    "issue": 7909,
+    "title": "minimum_st_node_cut returns empty dict instead of empty set",
+    "changed": [
+     [
+      "networkx/algorithms/connectivity/cuts.py",
+      "minimum_st_node_cut"
+     ],
+     [
+      "networkx/algorithms/connectivity/tests/test_cuts.py",
+      "tests_minimum_st_node_cut"
+     ]
+    ]
+   },
+   {
+    "issue": 7964,
+    "title": "Directed edges in MultiDiGraph not handled correctly by subgraph monomorphism",
+    "changed": [
+     [
+      "networkx/algorithms/isomorphism/isomorphvf2.py",
+      "GraphMatcher.__init__"
+     ]
+    ]
+   },
+   {
+    "issue": 8009,
+    "title": "`bfs_layers` revisits source nodes in `sources` if `sources` an generator",
+    "changed": [
+     [
+      "networkx/algorithms/traversal/breadth_first_search.py",
+      "bfs_layers"
+     ],
+     [
+      "networkx/algorithms/traversal/tests/test_bfs.py",
+      "TestBFS.test_bfs_layers"
+     ]
+    ]
+   },
+   {
+    "issue": 8026,
+    "title": "CI Failures due to pydot 4.0 release",
+    "changed": [
+     [
+      "networkx/drawing/nx_pydot.py",
+      "from_pydot"
+     ]
+    ]
+   },
+   {
+    "issue": 8046,
+    "title": "MAINT: Finicky test for `maybe_regular_expander`",
+    "changed": [
+     [
+      "networkx/generators/tests/test_expanders.py",
+      "test_maybe_regular_expander"
+     ],
+     [
+      "networkx/generators/tests/test_expanders.py",
+      "test_random_regular_expander"
+     ],
+     [
+      "networkx/generators/tests/test_expanders.py",
+      "test_random_regular_expander_explicit_construction"
+     ],
+     [
+      "networkx/generators/tests/test_expanders.py",
+      "test_maybe_regular_expander_badinput"
+     ]
+    ]
+   },
+   {
+    "issue": 8091,
+    "title": "Test failures with Python 3.14.0b2",
+    "changed": [
+     [
+      "networkx/generators/lattice.py",
+      "grid_graph"
+     ]
+    ]
+   },
+   {
+    "issue": 8098,
+    "title": "Move `_tree_center` to a separate module",
+    "changed": [
+     [
+      "networkx/algorithms/distance_measures.py",
+      "center"
+     ]
+    ]
+   },
+   {
+    "issue": 8106,
+    "title": "connectionstyle arc and angle not working in draw_networkx_edge_labels",
+    "changed": [
+     [
+      "networkx/drawing/nx_pylab.py",
+      "draw_networkx_edge_labels"
+     ]
+    ]
+   },
+   {
+    "issue": 8113,
+    "title": "Unusual clipping in spring_layout",
+    "changed": [
+     [
+      "networkx/drawing/layout.py",
+      "_fruchterman_reingold"
+     ],
+     [
+      "networkx/drawing/layout.py",
+      "_sparse_fruchterman_reingold"
+     ]
+    ]
+   }
+  ]
+ },
+ "lark": {
+  "repo": "lark-parser/lark",
+  "source": [
+   "lark"
+  ],
+  "commit": "ab11ead8316978d1d36f35adb6fc88bdae43c2c4",
+  "issues": [
+   {
+    "issue": 1186,
+    "title": "Wrong type hit when transformer is provided",
+    "changed": [
+     [
+      "lark/lark.py",
+      "Lark.open"
+     ],
+     [
+      "lark/lark.py",
+      "Lark.open_from_package"
+     ],
+     [
+      "lark/lark.py",
+      "Lark.parse"
+     ]
+    ]
+   },
+   {
+    "issue": 1283,
+    "title": "Earley parser produces wrong parse Tree",
+    "changed": [
+     [
+      "lark/parsers/earley.py",
+      "Parser.parse"
+     ],
+     [
+      "lark/parsers/earley_forest.py",
+      "ForestToParseTree.transform_packed_node"
+     ]
+    ]
+   },
+   {
+    "issue": 1382,
+    "title": "AssertionError when using templates",
+    "changed": [
+     [
+      "lark/load_grammar.py",
+      "Grammar.compile"
+     ]
+    ]
+   },
+   {
+    "issue": 1431,
+    "title": "Dynamic Earley: Incorrect value for SymbolNode.end",
+    "changed": [
+     [
+      "lark/parsers/earley_forest.py",
+      "SymbolNode.__init__"
+     ],
+     [
+      "lark/parsers/earley_forest.py",
+      "SymbolNode.__eq__"
+     ],
+     [
+      "lark/parsers/earley_forest.py",
+      "SymbolNode.__hash__"
+     ],
+     [
+      "lark/parsers/xearley.py",
+      "Parser._parse.<locals>.scan"
+     ]
+    ]
+   },
+   {
+    "issue": 1434,
+    "title": "Inconsistent parse results from simple ambiguous grammar",
+    "changed": [
+     [
+      "lark/parsers/grammar_analysis.py",
+      "GrammarAnalyzer.expand_rule"
+     ]
+    ]
+   },
+   {
+    "issue": 1472,
+    "title": "`cache` option does not work with `Reconstructor`",
+    "changed": [
+     [
+      "lark/lark.py",
+      "LarkOptions.__init__"
+     ],
+     [
+      "lark/lark.py",
+      "Lark.__init__"
+     ],
+     [
+      "lark/lark.py",
+      "Lark._load"
+     ],
+     [
+      "lark/tree_matcher.py",
+      "TreeMatcher.__init__"
+     ]
+    ]
+   },
+   {
+    "issue": 1476,
+    "title": "`lark.grammar.Symbol.__eq__` raises an `AssertionError` when checking if `None == Symbol(...)`",
+    "changed": [
+     [
+      "lark/grammar.py",
+      "Symbol.__eq__"
+     ]
+    ]
+   },
+   {
+    "issue": 1500,
+    "title": "Python reconstructor list comprehension error",
+    "changed": [
+     [
+      "lark/reconstruct.py",
+      "WriteTokensTransformer.__default__"
+     ],
+     [
+      "lark/reconstruct.py",
+      "Reconstructor._reconstruct"
+     ]
+    ]
+   },
+   {
+    "issue": 1576,
+    "title": "Ambiguity from trailing whitespace causes a RuntimeError in Earley",
+    "changed": [
+     [
+      "lark/parsers/xearley.py",
+      "Parser._parse.<locals>.scan"
+     ]
+    ]
+   },
+   {
+    "issue": 1579,
+    "title": "`v_args` decorator retval type hint isn't correct, might as well be removed",
+    "changed": [
+     [
+      "lark/visitors.py",
+      "v_args"
+     ]
+    ]
+   },
+   {
+    "issue": 1618,
+    "title": "Bug in lexer_callbacks, causing some callbacks to be skipped in some grammars",
+    "changed": [
+     [
+      "lark/lexer.py",
+      "BasicLexer._build_scanner"
+     ]
+    ]
+   },
+   {
+    "issue": 1630,
+    "title": "Fix Template.search() to yield zero-variable matches",
+    "changed": [
+     [
+      "lark/tree_templates.py",
+      "Template.search"
+     ]
+    ]
+   },
+   {
+    "issue": 1726,
+    "title": "visit_tokens=False is ignored by internal LALR transformers",
+    "changed": [
+     [
+      "lark/parser_frontends.py",
+      "_get_lexer_callbacks"
+     ]
+    ]
+   }
+  ]
+ },
+ "tenacity": {
+  "repo": "jd/tenacity",
+  "source": [
+   "tenacity"
+  ],
+  "commit": "99e7482e8b027f0521315e0f7830a0badae5c561",
+  "issues": [
+   {
+    "issue": 249,
+    "title": "Is an async retry_error_callback possible?",
+    "changed": [
+     [
+      "tenacity/_asyncio.py",
+      "AsyncRetrying.__call__"
+     ],
+     [
+      "tenacity/_asyncio.py",
+      "AsyncRetrying.__anext__"
+     ]
+    ]
+   },
+   {
+    "issue": 346,
+    "title": "mypy error: \"Callable[..., Any]\" has no attribute \"retry\" ",
+    "changed": [
+     [
+      "tenacity/__init__.py",
+      "BaseRetrying.wraps"
+     ],
+     [
+      "tenacity/__init__.py",
+      "BaseRetrying.wraps.<locals>.retry_with"
+     ],
+     [
+      "tenacity/__init__.py",
+      "retry.<locals>.wrap"
+     ]
+    ]
+   },
+   {
+    "issue": 420,
+    "title": "Don't allow passing in loguru",
+    "changed": [
+     [
+      "tenacity/before_sleep.py",
+      "before_sleep_log.<locals>.log_it"
+     ]
+    ]
+   },
+   {
+    "issue": 421,
+    "title": "question: when to initialize the `'delay_since_first_attempt'` key ",
+    "changed": [
+     [
+      "tenacity/__init__.py",
+      "BaseRetrying.begin"
+     ]
+    ]
+   },
+   {
+    "issue": 467,
+    "title": "Disable when developing?",
+    "changed": [
+     [
+      "tenacity/__init__.py",
+      "BaseRetrying.__init__"
+     ],
+     [
+      "tenacity/__init__.py",
+      "BaseRetrying.copy"
+     ],
+     [
+      "tenacity/__init__.py",
+      "BaseRetrying.wraps.<locals>.wrapped_f"
+     ]
+    ]
+   },
+   {
+    "issue": 476,
+    "title": "Coalesce multiple ORs into a single object",
+    "changed": [
+     [
+      "tenacity/retry.py",
+      "retry_base.__and__"
+     ],
+     [
+      "tenacity/retry.py",
+      "retry_base.__or__"
+     ]
+    ]
+   },
+   {
+    "issue": 478,
+    "title": "Retry in recursive context is broken since 8.3.0",
+    "changed": [
+     [
+      "tenacity/__init__.py",
+      "BaseRetrying.wraps"
+     ],
+     [
+      "tenacity/__init__.py",
+      "BaseRetrying.wraps.<locals>.wrapped_f"
+     ]
+    ]
+   },
+   {
+    "issue": 481,
+    "title": "8.4.2 breaks ability to compose regular functions with `retry_base`",
+    "changed": [
+     [
+      "tenacity/retry.py",
+      "retry_base.__and__"
+     ],
+     [
+      "tenacity/retry.py",
+      "retry_base.__or__"
+     ],
+     [
+      "tenacity/retry.py",
+      "retry_any.__init__"
+     ],
+     [
+      "tenacity/retry.py",
+      "retry_all.__init__"
+     ]
+    ]
+   },
+   {
+    "issue": 482,
+    "title": "8.4.2 breaks suggested way to overwrite tenacity behaviors on unit tests",
+    "changed": [
+     [
+      "tenacity/__init__.py",
+      "BaseRetrying.wraps"
+     ]
+    ]
+   },
+   {
+    "issue": 519,
+    "title": "Statistics not set properly if retry fn is already wrapped",
+    "changed": [
+     [
+      "tenacity/__init__.py",
+      "BaseRetrying.wraps.<locals>.wrapped_f"
+     ]
+    ]
+   },
+   {
+    "issue": 526,
+    "title": "exponential wait issue",
+    "changed": [
+     [
+      "tenacity/wait.py",
+      "wait_exponential.__call__"
+     ]
+    ]
+   },
+   {
+    "issue": 544,
+    "title": "TryAgain ignores reraise=True",
+    "changed": [
+     [
+      "tenacity/__init__.py",
+      "RetryError.reraise"
+     ]
+    ]
+   },
+   {
+    "issue": 613,
+    "title": "func.retry.statistics is empty during execution",
+    "changed": [
+     [
+      "tenacity/__init__.py",
+      "BaseRetrying.wraps.<locals>.wrapped_f"
+     ]
+    ]
+   },
+   {
+    "issue": 658,
+    "title": "retry_if_exception_cause_type spins forever when the exception cause chain contains a cycle (e.g. `raise e from e`)",
+    "changed": [
+     [
+      "tenacity/retry.py",
+      "retry_if_exception_cause_type.__call__"
+     ]
+    ]
+   }
+  ]
+ },
+ "boltons": {
+  "repo": "mahmoud/boltons",
+  "source": [
+   "boltons"
+  ],
+  "commit": "47c8046492d4db49f163bb977d20d5942e4ddb25",
+  "issues": [
+   {
+    "issue": 261,
+    "title": "Python `funcutils.wraps` breaks when keyword only arguments involved",
+    "changed": [
+     [
+      "boltons/funcutils.py",
+      "update_wrapper"
+     ],
+     [
+      "boltons/funcutils.py",
+      "FunctionBuilder.get_invocation_str"
+     ]
+    ]
+   },
+   {
+    "issue": 369,
+    "title": "Python 3.12 warning: Use of naïve datetimes is deprecated",
+    "changed": [
+     [
+      "boltons/timeutils.py",
+      "dt_to_timestamp"
+     ]
+    ]
+   },
+   {
+    "issue": 383,
+    "title": "Supporting more PathLike in path-related methods",
+    "changed": [
+     [
+      "boltons/fileutils.py",
+      "AtomicSaver.__init__"
+     ],
+     [
+      "boltons/fileutils.py",
+      "iter_find_files"
+     ]
+    ]
+   },
+   {
+    "issue": 393,
+    "title": "Bug: `research` fails to traverse identical small tuples.",
+    "changed": [
+     [
+      "boltons/iterutils.py",
+      "remap"
+     ],
+     [
+      "boltons/iterutils.py",
+      "research"
+     ]
+    ]
+   },
+   {
+    "issue": 479,
+    "title": "fileutils.rotate_file(keep=1) deletes the file it just rotated; keep=N retains N-1 generations",
+    "changed": [
+     [
+      "boltons/dictutils.py",
+      "OrderedMultiDict.update_extend"
+     ],
+     [
+      "boltons/ioutils.py",
+      "SpooledStringIO.readline"
+     ],
+     [
+      "boltons/urlutils.py",
+      "OrderedMultiDict.update_extend"
+     ]
+    ]
+   },
+   {
+    "issue": 480,
+    "title": "FilePerms cannot revoke permission bits: setting a field to a subset of its value is a no-op on int(fp)",
+    "changed": [
+     [
+      "boltons/dictutils.py",
+      "OrderedMultiDict.update_extend"
+     ],
+     [
+      "boltons/ioutils.py",
+      "SpooledStringIO.readline"
+     ],
+     [
+      "boltons/urlutils.py",
+      "OrderedMultiDict.update_extend"
+     ]
+    ]
+   }
+  ]
+ },
+ "jsonpickle": {
+  "repo": "jsonpickle/jsonpickle",
+  "source": [
+   "jsonpickle"
+  ],
+  "commit": "97413094f56ed47a2d19e0c14ff1d1449a672515",
+  "issues": [
+   {
+    "issue": 444,
+    "title": "datetime.timedelta not picklable if unpicklable == False",
+    "changed": [
+     [
+      "jsonpickle/pickler.py",
+      "Pickler._flatten_obj_instance"
+     ]
+    ]
+   },
+   {
+    "issue": 449,
+    "title": "Error with strides deserializing complex NumPy array",
+    "changed": [
+     [
+      "jsonpickle/ext/numpy.py",
+      "NumpyNDArrayHandlerView.flatten"
+     ]
+    ]
+   },
+   {
+    "issue": 457,
+    "title": "Pandas series with object type get converted to strings",
+    "changed": [
+     [
+      "jsonpickle/ext/pandas.py",
+      "PandasDfHandler.flatten"
+     ],
+     [
+      "jsonpickle/ext/pandas.py",
+      "PandasDfHandler.restore"
+     ]
+    ]
+   },
+   {
+    "issue": 478,
+    "title": "Error deserializing django SafeString",
+    "changed": [
+     [
+      "jsonpickle/unpickler.py",
+      "Unpickler._restore_from_dict"
+     ]
+    ]
+   },
+   {
+    "issue": 500,
+    "title": "Nested dictionaries in `py/state` incorrectly restored when tracking object references",
+    "changed": [
+     [
+      "jsonpickle/unpickler.py",
+      "Unpickler._restore_from_dict"
+     ],
+     [
+      "jsonpickle/unpickler.py",
+      "Unpickler._restore_state"
+     ]
+    ]
+   },
+   {
+    "issue": 504,
+    "title": "Python 3.13 regressions",
+    "changed": [
+     [
+      "jsonpickle/unpickler.py",
+      "loadrepr"
+     ]
+    ]
+   },
+   {
+    "issue": 550,
+    "title": "Surprising behavior loading invalid JSON",
+    "changed": [
+     [
+      "jsonpickle/backend.py",
+      "JSONBackend.__init__"
+     ]
+    ]
+   },
+   {
+    "issue": 555,
+    "title": "Round-trip numpy.datetime64 at nanosecond resolution",
+    "changed": [
+     [
+      "jsonpickle/ext/numpy.py",
+      "register_handlers"
+     ]
+    ]
+   },
+   {
+    "issue": 564,
+    "title": "Cannot decode subclass of exception with keyword parameter",
+    "changed": [
+     [
+      "jsonpickle/unpickler.py",
+      "Unpickler._restore_reduce"
+     ]
+    ]
+   },
+   {
+    "issue": 572,
+    "title": "defaultdict loses keys named \"default_factory\"",
+    "changed": [
+     [
+      "jsonpickle/pickler.py",
+      "Pickler._flatten_dict_obj"
+     ],
+     [
+      "jsonpickle/unpickler.py",
+      "Unpickler._loadfactory"
+     ]
+    ]
+   },
+   {
+    "issue": 574,
+    "title": "`types.XxxType` cannot round-trip",
+    "changed": [
+     [
+      "jsonpickle/util.py",
+      "importable_name"
+     ]
+    ]
+   },
+   {
+    "issue": 579,
+    "title": "Deallocation Of Memory After Decode",
+    "changed": [
+     [
+      "jsonpickle/unpickler.py",
+      "decode"
+     ]
+    ]
+   },
+   {
+    "issue": 586,
+    "title": "Serializing an object with `__slots__` ignores `_jsonpickle_exclude`",
+    "changed": [
+     [
+      "jsonpickle/pickler.py",
+      "Pickler._flatten_obj_attrs"
+     ],
+     [
+      "jsonpickle/pickler.py",
+      "Pickler._flatten_newstyle_with_slots"
+     ],
+     [
+      "jsonpickle/pickler.py",
+      "Pickler._flatten_obj_instance"
+     ]
+    ]
+   }
+  ]
+ }
+}

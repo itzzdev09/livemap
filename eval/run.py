@@ -28,7 +28,7 @@ from livemap import graph
 from livemap.model import Map
 
 HERE = Path(__file__).parent
-WORK = HERE / "work"
+WORK = Path(os.environ.get("LIVEMAP_WORK", HERE / "work"))
 RESULTS = HERE / "results"
 PLAN = json.loads((HERE / "repos.json").read_text())
 LIVEMAP = [sys.executable, "-m", "livemap", "run", "--no-code", "--"]
@@ -68,11 +68,11 @@ def python_in(env: Path) -> Path:
     return env / BIN / "python"
 
 
-def prepare(name: str) -> tuple[Path, Path]:
+def prepare(name: str, plan: dict[str, Any] | None = None) -> tuple[Path, Path]:
     """The project at its pinned commit, and the Python to test it with."""
-    plan = PLAN["repos"][name]
+    plan = plan or PLAN["repos"][name]
     slug, commit, extras = plan["repo"], plan["commit"], plan["install"]
-    root, env = WORK / name, WORK / f"{name}.env"
+    root, env = WORK / name / plan.get("folder", ""), WORK / f"{name}.env"
     if not (root / ".git").exists():
         root.mkdir(parents=True, exist_ok=True)
         sh("git", "init", "-q", cwd=root)

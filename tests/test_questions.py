@@ -1,19 +1,17 @@
-"""The commands, and that the page gives the same answers."""
+"""The questions that a map answers, on the command line."""
 
 from __future__ import annotations
 
-import json
-import math
-import shutil
-import subprocess
 from pathlib import Path
-from typing import Any
 
 import pytest
 
-from livemap import page, paths
+from livemap import paths
 from livemap.cli import main
-from livemap.model import Edge, Function, Map, Test
+from livemap.model import Edge, Failure, Function, Map, Test
+from livemap.search import Search
+from livemap.suspects import suspects
+from livemap.tour import tour
 
 
 def make_map(edges: list[tuple[int, int]], tests: dict[str, tuple[str, list[int]]]) -> Map:
@@ -73,8 +71,9 @@ def test_commands(shop: Map, capsys: pytest.CaptureFixture[str]) -> None:
         return capsys.readouterr().out
 
     assert run("tests").splitlines()[0].startswith("failed")
-    assert "Cart.size" in run("path", "test_checkout")
-    assert "upper x2 via re.sub" in run("path", "test_shout")
+    checkout = run("path", "test_checkout")
+    assert "Cart(items=['1', '2'])" in checkout and "Cart.checkout() returned 3" in checkout
+    assert "x2  via re.sub" in run("path", "test_shout")
     who = run("who", "Cart.size")
     assert "Called by Cart.checkout x2" in who and "Reached by 2 tests" in who
     assert "Never ran." in run("who", "never")
@@ -83,6 +82,10 @@ def test_commands(shop: Map, capsys: pytest.CaptureFixture[str]) -> None:
     assert "test_checkout (passed)" in why
     assert "B  Cart.checkout calls Base.total" in why and "A  makes no new calls" in why
     assert "Failed with ValueError: empty cart" in why
+    assert "Most likely to hold the bug:\n  1. Cart.checkout" in why
+    everything = run("why")
+    assert "1 test failed." in everything and "1 x ValueError: empty cart" in everything
+    assert "  1. Cart.checkout" in everything
 
 
 def test_commands_that_cannot_answer(shop: Map, capsys: pytest.CaptureFixture[str]) -> None:
@@ -90,102 +93,66 @@ def test_commands_that_cannot_answer(shop: Map, capsys: pytest.CaptureFixture[st
         (["path", "nope"], "no test matches"),
         (["path", "test_s"], "tests match"),
         (["who", "nope"], "no function matches"),
+        (["find", "zebra"], "nothing here is about"),
         (["path", "x", "--from", "elsewhere"], "Run `livemap run` first"),
     ):
         assert main(args) == 2
         assert message in capsys.readouterr().err
 
 
-def test_page_data_cannot_break_out_of_the_script(shop: Map, shop_root: Path) -> None:
-    shop.notes = ["</script><script>alert(1)</script>"]
-    html = page.render(shop, shop_root)
-    assert "alert(1)" in html and "</script><script>alert" not in html
-    data = json.loads(html.split('id="data">')[1].split("</script>")[0])
-    assert data["notes"] == shop.notes
-    assert any("class Cart" in text for text in data["code"].values())
-    assert "class Cart" not in page.render(shop, None)
+def test_tour_shows_the_most_with_few_tests(shop: Map, capsys: pytest.CaptureFixture[str]) -> None:
+    stops = tour(shop)
+    seen: set[int] = set()
+    for stop in stops:
+        ran = {shop.edges[e].callee for e, _ in shop.tests[stop.test].calls}
+        assert set(stop.new) == ran - seen
+        seen |= ran
+        assert stop.seen == len(seen)
+    passing = [t for t in shop.tests if t.status == "passed"]
+    assert seen == {shop.edges[e].callee for t in passing for e, _ in t.calls}
+    assert main(["tour"]) == 0
+    out = capsys.readouterr().out
+    assert "def test_checkout():" in out and "returned 3" in out
 
 
-NODE = """
-const fs = require("fs"), html = fs.readFileSync(process.argv[2], "utf8");
-const data = html.split('id="data">')[1].split("</script>")[0];
-globalThis.document = { getElementById: () => ({ textContent: data }) };
-const code = html.split('"use strict";')[1].split("// ---- What's on screen ----")[0];
-console.log(JSON.stringify(new Function(code + process.argv[3])()));
-"""
+def test_find_uses_names_docs_code_and_tests(shop: Map, shop_root: Path) -> None:
+    search = Search(shop, shop_root)
+
+    def first(text: str) -> str:
+        return shop.functions[search(text)[0].function].name
+
+    assert first("cart size") == "Cart.size"
+    assert first("adding up items") == "Cart.amount"  # from its docstring
+    assert first("raises for an empty cart") == "Cart.checkout"
+    # Nothing in the code of `clock` says thread. The test that runs it does.
+    assert first("thread") == "clock"
+    assert search("zebra") == []
 
 
-def ask_page(html: Path, question: str) -> Any:
-    """Runs JavaScript with the page's own functions, without a browser."""
-    done = subprocess.run(
-        ["node", "-", str(html), question],
-        input=NODE,
-        capture_output=True,
-        text=True,
-        encoding="utf-8",
+def test_suspects_run_in_failing_tests_and_not_in_passing_ones() -> None:
+    m = make_map(
+        [(-2, 0), (0, 1), (0, 2), (2, 3)],
+        {
+            "bad": ("failed", [0, 1, 2, 3]),
+            "good": ("passed", [0, 1]),
+            "fine": ("passed", [0]),
+        },
     )
-    assert done.returncode == 0, done.stderr
-    return json.loads(done.stdout)
+    order = [s.function for s in suspects(m, [m.tests[0]])]
+    # f2 only hands over to f3, which is as suspicious, so f3 is the better guess.
+    assert order == [3, 2, 1, 0]
+    m.tests[0].failure = Failure("E", "", [(0, 1), (0, 3)])  # lines of f0 and f2
+    assert suspects(m, [m.tests[0]])[0].function == 2
 
 
-needs_node = pytest.mark.skipif(not shutil.which("node"), reason="needs Node")
-
-
-@needs_node
-def test_the_page_agrees_with_the_commands(shop: Map, shop_root: Path) -> None:
-    answers = ask_page(
-        shop_root / "livemap-out/livemap.html",
-        """
-        const flat = (items, depth) => items.flatMap(
-          s => [[s.f.id, s.n, s.count, depth], ...flat(s.below, depth + 1)]);
-        return T.map(t => {
-          const near = closestPassing(t), s = near && split(t, near);
-          return [flat(steps(t).top, 0),
-            near && [near.id, s.n, s.a?.id ?? null, s.b?.id ?? null, s.onlyA, s.onlyB]];
-        });""",
+def test_two_bugs_at_once() -> None:
+    m = make_map(
+        [(-2, 0), (0, 1), (0, 2), (0, 3)],
+        {
+            "bad1": ("failed", [0, 1]),
+            "bad2": ("failed", [0, 2]),
+            **{f"good{i}": ("passed", [0, 3]) for i in range(5)},
+        },
     )
-
-    def flat(steps: list[paths.Step], depth: int) -> list[list[int]]:
-        rows = []
-        for s in steps:
-            rows += [[s.function, s.number, s.count, depth], *flat(s.below, depth + 1)]
-        return rows
-
-    expected = []
-    for test in shop.tests:
-        near = paths.closest_passing(shop, test)
-        s = paths.split(shop, test, near) if near else None
-        expected.append(
-            [
-                flat(paths.tree(shop, test), 0),
-                [near.id, s.shared, s.next_a, s.next_b, s.only_a, s.only_b] if near and s else None,
-            ]
-        )
-    assert answers == expected
-
-
-@needs_node
-def test_the_web_shows_every_function_and_call(tmp_path: Path) -> None:
-    # 40 files of 1 to 40 functions, each calling its neighbor and one in the next file.
-    m = make_map([(-2, 0)], {})
-    m.files, m.functions = [f"p/m{i}.py" for i in range(40)], []
-    for file in range(40):
-        m.functions += [Function(file, f"f{i}", i + 1, i + 1) for i in range(file + 1)]
-    count = len(m.functions)
-    m.edges = [Edge(i, (i + step) % count, 1) for i in range(count) for step in (1, 30)]
-    html = tmp_path / "map.html"
-    html.write_text(page.render(m, None), encoding="utf-8")
-    question = """
-        placeGroups();
-        while (heat > .01) settle();
-        return [GROUPS.map(g => [g.x, g.y, g.r]), WIRES.length,
-          ALL.map(d => [d.f.id, Math.hypot(d.x - d.g.x, d.y - d.g.y) / d.g.r])];"""
-    groups, wires, dots = ask_page(html, question)
-    assert wires == len(m.edges)
-    assert sorted(i for i, _ in dots) == list(range(count))
-    # Each dot stays with its file, and no two files overlap.
-    assert max(far for _, far in dots) < 1.1
-    for i, (x1, y1, r1) in enumerate(groups):
-        for x2, y2, r2 in groups[i + 1 :]:
-            assert math.hypot(x1 - x2, y1 - y2) > r1 + r2
-    assert ask_page(html, question) == [groups, wires, dots]
+    order = [s.function for s in suspects(m, m.tests[:2])]
+    assert set(order[:2]) == {1, 2}  # and not f0, though every failing test runs it

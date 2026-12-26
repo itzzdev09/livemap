@@ -102,7 +102,10 @@ def test_any_command_and_its_children(make: Make) -> None:
     )
     code, m = record(sys.executable, "main.py")
     assert code == 0 and m is not None
-    assert m.tests == []
+    # There are no tests, so the whole run is the one story to follow.
+    assert not m.tested
+    (whole,) = m.tests
+    assert whole.id == "python main.py" and len(whole.calls) == len(m.edges)
     assert {("test code", "one"), ("one", "two"), ("outside the project", "two")} == calls(m)
 
 

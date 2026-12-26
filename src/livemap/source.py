@@ -3,6 +3,9 @@
 from __future__ import annotations
 
 import ast
+import hashlib
+import re
+import sys
 import tokenize
 import warnings
 from pathlib import Path
@@ -17,7 +20,13 @@ _NOT_SOURCE = {
 }  # fmt: skip
 _NOT_MODULES = {"conftest.py", "dodo.py", "fabfile.py", "noxfile.py", "setup.py", "tasks.py"}
 
+# Tests that live inside the package are still tests.
+TESTS = r"(^|/)(tests/|test_[^/]*\.py$|[^/]*_tests?\.py$|conftest\.py$)"
+
+BODY = 12
+
 _FunctionNode = ast.FunctionDef | ast.AsyncFunctionDef
+HASHED_BY = "{}.{}".format(*sys.version_info[:2])
 
 
 def find_sources(root: Path) -> list[Path]:
@@ -58,8 +67,13 @@ def _is_module(path: Path) -> bool:
 def python_files(sources: list[Path]) -> list[Path]:
     files: list[Path] = []
     for source in sources:
-        found = [source] if source.is_file() else sorted(source.rglob("*.py"))
-        files += [f for f in found if "__pycache__" not in f.parts]
+        if source.is_file():
+            files.append(source)
+            continue
+        for file in sorted(source.rglob("*.py")):
+            inside = file.relative_to(source).as_posix()
+            if "__pycache__" not in file.parts and not re.search(TESTS, inside):
+                files.append(file)
     return files
 
 
@@ -72,10 +86,11 @@ def read(path: Path) -> str | None:
         return None
 
 
-def functions_in(text: str, file: int) -> list[Function] | None:
+def functions_in(text: str, file: int, name: str = "") -> list[Function] | None:
     """Every function in one file, or None if it doesn't parse.
 
-    `line` is where the code object says it starts, which is the first decorator.
+    The first entry stands for the file's top-level code. `line` is where the code object
+    says a function starts, which is the first decorator.
     """
     try:
         with warnings.catch_warnings():
@@ -83,9 +98,39 @@ def functions_in(text: str, file: int) -> list[Function] | None:
             tree = ast.parse(text)
     except (SyntaxError, ValueError):
         return None
-    found: list[Function] = []
+    found = [Function(file, name, 1, 1, kind="module")]
     _walk(tree, "", False, file, found)
+    found[0].hash = _hash(tree)
     return found
+
+
+class _WithoutFunctions(ast.NodeTransformer):
+    """Leaves what a module or function does itself, apart from the functions inside it."""
+
+    def visit_FunctionDef(self, node: ast.FunctionDef) -> None:
+        return None
+
+    def visit_AsyncFunctionDef(self, node: ast.AsyncFunctionDef) -> None:
+        return None
+
+
+def _hash(node: ast.Module | _FunctionNode) -> str:
+    """Call this on the functions inside `node` first: it removes them.
+
+    What decorates a function comes at the end, after BODY characters for the rest.
+    """
+    around = ""
+    if not isinstance(node, ast.Module) and node.decorator_list:
+        around = "-" + _digest("".join(map(ast.dump, node.decorator_list)))[:6]
+        node.decorator_list = []
+    if ast.get_docstring(node, clean=False) is not None:
+        node.body = node.body[1:]
+    _WithoutFunctions().generic_visit(node)
+    return _digest(ast.dump(node)) + around
+
+
+def _digest(text: str) -> str:
+    return hashlib.sha1(text.encode("utf-8", "replace")).hexdigest()[:BODY]
 
 
 def _walk(node: ast.AST, prefix: str, in_class: bool, file: int, found: list[Function]) -> int:
@@ -106,16 +151,36 @@ def _walk(node: ast.AST, prefix: str, in_class: bool, file: int, found: list[Fun
                 kind=_kind(child, in_class),
                 doc=(ast.get_docstring(child) or "").strip().split("\n\n")[0][:300],
                 lazy=_is_generator(child),
+                cached=any(re.search("cache|memo", _last_name(d)) for d in child.decorator_list),
+                defaults=_defaults(child),
             )
             found.append(function)
             inner = _walk(child, f"{name}.<locals>.", False, file, found)
             function.own = max(1, end - first + 1 - inner)
+            function.hash = _hash(child)
             covered += end - first + 1
         elif isinstance(child, ast.ClassDef):
             covered += _walk(child, f"{prefix}{child.name}.", True, file, found)
         else:
             covered += _walk(child, prefix, in_class, file, found)
     return covered
+
+
+def _defaults(node: _FunctionNode) -> dict[str, str]:
+    """The parameters with a plain default, and how the recorder would show that value."""
+    given = node.args
+    positional = [*given.posonlyargs, *given.args]
+    pairs = [
+        *zip(reversed(positional), reversed(given.defaults), strict=False),
+        *zip(given.kwonlyargs, given.kw_defaults, strict=True),
+    ]
+    found = {}
+    for parameter, default in pairs:
+        try:
+            found[parameter.arg] = repr(ast.literal_eval(default)) if default else ""
+        except (ValueError, TypeError, SyntaxError, MemoryError, RecursionError):
+            continue
+    return {name: text for name, text in found.items() if 0 < len(text) < 60}
 
 
 def _kind(node: _FunctionNode, in_class: bool) -> str:

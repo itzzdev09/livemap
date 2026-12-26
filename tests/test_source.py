@@ -12,7 +12,7 @@ from livemap.source import find_sources, functions_in
 def scan(text: str):
     found = functions_in(textwrap.dedent(text).lstrip("\n"), 0)
     assert found is not None
-    return {f.name: f for f in found}
+    return {f.name: f for f in found[1:]}  # the first is the file's top-level code
 
 
 def test_names_lines_and_kinds() -> None:
@@ -44,7 +44,7 @@ def test_overloads_are_left_out() -> None:
         "from typing import overload\n@overload\ndef f(x: int): ...\ndef f(x): ...\n", 0
     )
     assert found is not None
-    assert [f.line for f in found] == [4]
+    assert [f.line for f in found[1:]] == [4]
 
 
 def test_unreadable_code() -> None:

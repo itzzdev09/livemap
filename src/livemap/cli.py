@@ -3,19 +3,25 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import shlex
 import shutil
 import sys
+import tempfile
 import webbrowser
+from collections.abc import Callable
+from dataclasses import dataclass
 from pathlib import Path
 
-from livemap import __version__, graph, page, paths, runner, source
-from livemap.build import NothingRecorded, build, tests_reaching
-from livemap.model import Map, Test
+from livemap import __version__, answers, changes, graph, page, runner, source
+from livemap.build import NothingRecorded, build
+from livemap.live import Live
+from livemap.mcp import serve
+from livemap.model import Map
+from livemap.suspects import FAILED
 
 OUT = "livemap-out"
-FAILED = ("failed", "error")
 
 
 class Stop(Exception):
@@ -26,11 +32,19 @@ def main(argv: list[str] | None = None) -> int:
     for stream in (sys.stdout, sys.stderr):
         if hasattr(stream, "reconfigure"):
             stream.reconfigure(errors="replace")  # consoles that can't show every character
-    args = _parser().parse_args(argv)
+    argv = sys.argv[1:] if argv is None else argv
+    # Only `run` can tell its own options from the command's without a "--".
+    end = argv.index("--") if "--" in argv and argv[0] != "run" else len(argv)
+    args = _parser().parse_args(argv[:end])
+    if argv[end + 1 :]:
+        if args.do is not _diff:
+            print(f"livemap: `{argv[0]}` doesn't run a command", file=sys.stderr)
+            return 2
+        args.command = argv[end + 1 :]
     try:
         result: int = args.do(args)
         return result
-    except (Stop, NothingRecorded, ValueError) as stop:
+    except (Stop, answers.NoAnswer, NothingRecorded, ValueError) as stop:
         print(f"livemap: {stop}", file=sys.stderr)
         return 2
 
@@ -43,31 +57,52 @@ def _parser() -> argparse.ArgumentParser:
     commands = parser.add_subparsers(required=True, metavar="COMMAND")
 
     run = commands.add_parser("run", help="run the tests (or any command) and build the map")
-    run.add_argument(
-        "-s", "--source", action="append", type=Path, help="a package or file to map; repeatable"
-    )
-    run.add_argument("-o", "--out", type=Path, default=Path(OUT), help=f"default: {OUT}")
-    run.add_argument("--no-code", action="store_true", help="leave source code out of the page")
-    run.add_argument("--open", action="store_true", help="open the page when it's ready")
-    run.add_argument("command", nargs=argparse.REMAINDER, help="default: python -m pytest")
+    run.add_argument("--live", action="store_true", help="watch the web grow while it runs")
+    run.add_argument("--no-code", action="store_true", help="leave code and values off the page")
     run.set_defaults(do=_run)
 
-    tests = commands.add_parser("tests", help="list the tests that ran")
-    tests.add_argument("text", nargs="?", default="", help="only ids containing this")
-    tests.set_defaults(do=_tests)
+    tour = commands.add_parser("tour", help="a few tests that show most of the project, in order")
+    tour.add_argument("-n", type=int, default=12, metavar="STOPS", help="default: 12")
+    tour.set_defaults(do=_answer(lambda m, args: answers.guide(m, Path.cwd(), args.n)))
+
+    find = commands.add_parser("find", help="find the functions that something is about")
+    find.add_argument("words", nargs="+", help='such as: find "wrap long lines"')
+    find.set_defaults(do=_answer(lambda m, a: answers.find(m, Path.cwd(), " ".join(a.words))))
+
+    who = commands.add_parser("who", help="show a function: values, callers, calls and tests")
+    who.add_argument("function", help="name, Class.name, file.py:name or file.py:line")
+    who.set_defaults(do=_answer(lambda m, args: answers.who(m, args.function)))
 
     path = commands.add_parser("path", help="show what one test runs, in order")
     path.add_argument("test")
-    path.set_defaults(do=_path)
+    path.set_defaults(do=_answer(lambda m, args: answers.path(m, args.test)))
 
-    who = commands.add_parser("who", help="show what calls a function, and which tests reach it")
-    who.add_argument("function", help="name, Class.name, file.py:name or file.py:line")
-    who.set_defaults(do=_who)
+    tests = commands.add_parser("tests", help="list the tests that ran")
+    tests.add_argument("text", nargs="?", default="", help="only ids containing this")
+    tests.set_defaults(do=_answer(lambda m, args: answers.tests(m, args.text)))
 
-    why = commands.add_parser("why", help="show where a test parts ways with a passing one")
-    why.add_argument("test")
-    why.add_argument("other", nargs="?", help="default: the closest passing test")
-    why.set_defaults(do=_why)
+    why = commands.add_parser("why", help="show what failing tests point to")
+    why.add_argument("test", nargs="?", default="", help="default: all that failed")
+    why.add_argument("other", nargs="?", default="", help="default: the closest passing test")
+    why.set_defaults(do=_answer(lambda m, args: answers.why(m, args.test, args.other)))
+
+    diff = commands.add_parser(
+        "diff",
+        help="show what a change to the code did",
+        epilog='The command to run can follow a "--". By default it\'s that of the last run.',
+    )
+    diff.add_argument(
+        "base", nargs="?", help="a commit or branch; default: where this branch began"
+    )
+    diff.add_argument("--markdown", type=Path, metavar="FILE", help="also add it to this file")
+    diff.set_defaults(do=_diff)
+
+    affected = commands.add_parser("affected", help="list the tests that your edits can break")
+    affected.add_argument("--run", action="store_true", help="run them, and update the map")
+    affected.set_defaults(do=_affected)
+
+    mcp = commands.add_parser("mcp", help="answer a coding agent's questions about the map")
+    mcp.set_defaults(do=_mcp)
 
     graphify = commands.add_parser("graphify", help="find real calls a graphify graph is missing")
     graphify.add_argument(
@@ -76,9 +111,34 @@ def _parser() -> argparse.ArgumentParser:
     graphify.add_argument("--write", action="store_true", help="add them (keeps a .bak copy)")
     graphify.set_defaults(do=_graphify)
 
-    for command in (tests, path, who, why, graphify):
-        command.add_argument("--from", dest="out", type=Path, default=Path(OUT), metavar="DIR")
+    for command in (run, diff):
+        command.add_argument("--open", action="store_true", help="open the page when it's ready")
+        command.add_argument(
+            "-s",
+            "--source",
+            action="append",
+            type=Path,
+            help="a package or file to map; repeatable",
+        )
+        command.add_argument("--no-values", action="store_true", help="don't record any values")
+    for command in (run, diff, tour, find, tests, path, who, why, affected, mcp, graphify):
+        command.add_argument(
+            "-o", "--out", "--from", type=Path, default=Path(OUT), metavar="DIR",
+            help=f"where the map is; default: {OUT}",
+        )  # fmt: skip
+    # The rest of the line, options and all, is the command to run.
+    run.add_argument("command", nargs=argparse.REMAINDER, help="default: python -m pytest")
     return parser
+
+
+def _answer(
+    answer: Callable[[Map, argparse.Namespace], str],
+) -> Callable[[argparse.Namespace], int]:
+    def do(args: argparse.Namespace) -> int:
+        print(answer(_load(args), args))
+        return 0
+
+    return do
 
 
 def _load(args: argparse.Namespace) -> Map:
@@ -88,192 +148,234 @@ def _load(args: argparse.Namespace) -> Map:
     return Map.load(path)
 
 
-def _run(args: argparse.Namespace) -> int:
-    root = Path.cwd()
-    if args.source:
+@dataclass
+class Plan:
+    """What to run and what to map, kept so that later commands can do the same again."""
+
+    command: list[str]
+    sources: list[Path]
+    values: bool = True
+
+    @property
+    def shown(self) -> str:
+        # The program's folder says something about this computer. The rest is the user's.
+        return shlex.join([Path(self.command[0]).stem, *self.command[1:]])
+
+    def save(self, out: Path) -> None:
+        data = {
+            "command": self.command,
+            "sources": [*map(str, self.sources)],
+            "values": self.values,
+        }
+        (out / "last-run.json").write_text(json.dumps(data), encoding="utf-8")
+
+    @classmethod
+    def load(cls, out: Path) -> Plan | None:
+        try:
+            data = json.loads((out / "last-run.json").read_text(encoding="utf-8"))
+            return cls(data["command"], [Path(s) for s in data["sources"]], data["values"])
+        except (OSError, ValueError, KeyError):
+            return None
+
+
+def _plan(args: argparse.Namespace, root: Path, again: bool = False) -> Plan:
+    given = getattr(args, "command", [])
+    command = given[1:] if given[:1] == ["--"] else given
+    last = Plan.load(args.out) if again else None
+    if last and not command and not getattr(args, "source", None):
+        return last
+    if getattr(args, "source", None):
         sources = [s.resolve() for s in args.source]
-        for given in sources:
-            if not given.exists():
-                raise Stop(f"{given} doesn't exist.")
-            if not given.is_relative_to(root.resolve()):
-                raise Stop(f"{given} is outside this folder. Run livemap from the project's root.")
+        for path in sources:
+            if not path.exists():
+                raise Stop(f"{path} doesn't exist.")
+            if not path.is_relative_to(root.resolve()):
+                raise Stop(f"{path} is outside this folder. Run livemap from the project's root.")
     else:
-        sources = source.find_sources(root)
+        sources = last.sources if last else source.find_sources(root)
         if not sources:
             raise Stop("no Python package found here. Say what to map with --source.")
-    command = args.command[1:] if args.command[:1] == ["--"] else args.command
-    command = command or runner.default_command(root)
+    return Plan(
+        command or runner.default_command(root), sources, not getattr(args, "no_values", False)
+    )
+
+
+def _record(
+    root: Path,
+    plan: Plan,
+    skip: list[str] | None = None,
+    live: Live | None = None,
+    old: bool = False,
+) -> tuple[int, Map]:
     try:
-        code, recordings, folder = runner.run(root, sources, command)
+        done = runner.run(root, plan.sources, plan.command, plan.values, skip or (), live, old)
     except OSError as error:
-        raise Stop(f"can't run {command[0]}: {error.strerror or error}") from None
+        raise Stop(f"can't run {plan.command[0]}: {error.strerror or error}") from None
     try:
-        # The program's folder says something about this computer. The rest is the user's.
-        shown = shlex.join([Path(command[0]).stem, *command[1:]])
-        m = build(root, sources, recordings, shown)
+        return done.code, build(root, plan.sources, done.files, plan.shown)
     finally:
-        shutil.rmtree(folder, ignore_errors=True)
+        shutil.rmtree(done.folder, ignore_errors=True)
+
+
+def _save(
+    m: Map,
+    plan: Plan,
+    args: argparse.Namespace,
+    changed: tuple[Map, changes.Diff, str] | None = None,
+) -> Path:
     args.out.mkdir(parents=True, exist_ok=True)
     (args.out / ".gitignore").write_text("*\n", encoding="utf-8")
     m.save(args.out / "livemap.json")
-    html = args.out / "livemap.html"
-    html.write_text(page.render(m, None if args.no_code else root), encoding="utf-8")
-    print(f"\n{summary(m)}")
+    plan.save(args.out)
+    html: Path = args.out / "livemap.html"
+    root = None if getattr(args, "no_code", False) else Path.cwd()
+    html.write_text(page.render(m, root, changed), encoding="utf-8")
+    return html
+
+
+def _run(args: argparse.Namespace) -> int:
+    root = Path.cwd()
+    plan = _plan(args, root)
+    live = Live(root, plan.sources, plan.shown) if args.live else None
+    if live:
+        print(f"Watch it at {live.address}", flush=True)
+        webbrowser.open(live.address)
+    try:
+        code, m = _record(root, plan, live=live)
+    except (Stop, NothingRecorded) as stop:
+        if live:
+            live.finish(None, None, str(stop))
+        raise
+    html = _save(m, plan, args)
+    _report(m, html)
+    if live:
+        live.finish(m, None if args.no_code else root)
+    elif args.open:
+        webbrowser.open(html.resolve().as_uri())
+    return code
+
+
+def _report(m: Map, html: Path) -> None:
+    print(f"\n{answers.summary(m)}")
     for note in m.notes:
         print(f"Note: {note}")
     print(f"Map: {html}")
-    failing = [t for t in m.tests if t.status in FAILED and t.calls]
-    if failing:
-        print(f"Try: livemap why {shlex.quote(failing[0].id)}")
+    if any(t.status in FAILED for t in m.tests):
+        print("Try: livemap why")
+    elif m.tested:
+        print("Try: livemap tour")
+
+
+def _affected(args: argparse.Namespace) -> int:
+    root = Path.cwd()
+    m = _load(args)
+    if not m.tested:
+        raise Stop("the map has no tests. Run `livemap run` without a command first.")
+    found = changes.affected(m, root)
+    print(answers.to_run(m, found))
+    if not args.run or not (found.functions or found.tests or found.new):
+        return 0
+    plan = _plan(args, root, again=True)
+    # Whatever failed before may pass now, even if this can't tell why.
+    wanted = {*found.tests, *(t.id for t in m.tests if t.status in FAILED)}
+    skip = [t.id for t in m.tests if t.id not in wanted]
+    print(flush=True)
+    if not wanted and not found.new:
+        return 0
+    code, part = _record(root, plan, skip)
+    m = changes.merge(m, part)
+    _report(m, _save(m, plan, args))
+    return code
+
+
+def _diff(args: argparse.Namespace) -> int:
+    root = Path.cwd()
+    plan = _plan(args, root, again=True)
+    base = args.base or _where_it_began(root)
+    commit = runner.git(root, "rev-parse", "--verify", f"{base}^{{commit}}").strip()
+    code, after = 0, None
+    if (args.out / "livemap.json").exists() and plan == Plan.load(args.out):
+        try:
+            after = Map.load(args.out / "livemap.json")
+            now = changes.affected(after, root)
+            if now.functions or now.tests or now.new:
+                after = None
+        except ValueError:
+            after = None  # made by another version
+    if after is None:
+        print("Running the tests on the code as it is now.", flush=True)
+        code, after = _record(root, plan)
+        _save(after, plan, args)
+    # Good until the commit, the tests or the command are others.
+    key = hashlib.sha1(repr((after.test_code, after.sources, plan.command)).encode()).hexdigest()
+    saved = args.out / f"before-{commit[:12]}-{key[:8]}.json"
+    if saved.exists():
+        before = Map.load(saved)
+    else:
+        print(f"\nRunning the same tests on the code of {base}, in a copy.", flush=True)
+        with tempfile.TemporaryDirectory(prefix="livemap-", ignore_cleanup_errors=True) as folder:
+            before = _record_old(root, plan, commit, Path(folder), after)
+        for earlier in args.out.glob("before-*.json"):
+            earlier.unlink()
+        before.save(saved)
+    d = changes.diff(before, after)
+    since = commit[:8] if commit.startswith(base) else base
+    print(f"\n{answers.what_changed(before, after, d, since)}")
+    html = _save(after, plan, args, (before, d, since))
+    print(f"\nMap: {html}")
+    if args.markdown:
+        with args.markdown.open("a", encoding="utf-8") as file:
+            file.write(answers.markdown(before, after, d, since))
     if args.open:
         webbrowser.open(html.resolve().as_uri())
     return code
 
 
-def summary(m: Map) -> str:
-    total = sum(1 for _ in m.real())
-    ran = len(m.ran())
-    text = f"{ran:,} of {total:,} functions ran"
-    counts = sorted(len({m.edges[e].callee for e, _ in t.calls}) for t in m.tests if t.calls)
-    if counts:
-        middle = counts[len(counts) // 2]
-        text += f", in {len(m.tests):,} tests. A typical test runs {middle:,}."
-    else:
-        text += "."
-    return text
+def _record_old(root: Path, plan: Plan, commit: str, folder: Path, now: Map) -> Map:
+    there = runner.old_code(root, commit, plan.sources, folder)
+    sources = [there / s.resolve().relative_to(root.resolve()) for s in plan.sources]
+    sources = [s for s in sources if s.exists()]
+    if not sources:
+        raise Stop("none of the mapped code existed at that commit.")
+    program = Path(plan.command[0])
+    if (root / program).exists() and len(program.parts) > 1:
+        program = (root / program).absolute()  # without following links, or a venv is lost
+    old = Plan([str(program), *plan.command[1:]], sources, plan.values)
+    _, before = _record(there, old, old=True)
+    # A test file that uses something new can't load. Its own old version still can.
+    missing = {t.id.partition("::")[0] for t in now.tests}
+    missing -= {t.id.partition("::")[0] for t in before.tests}
+    for file in list(missing):
+        try:
+            text = runner.git(there, "show", f"{commit}:./{file}")
+            (there / file).write_text(text, encoding="utf-8")
+        except ValueError:
+            missing.remove(file)  # it's new
+    if missing:
+        try:
+            _, part = _record(there, old, [t.id for t in before.tests], old=True)
+        except NothingRecorded:
+            return before
+        before = changes.merge(before, part)
+    return before
 
 
-def _tests(args: argparse.Namespace) -> int:
-    m = _load(args)
-    found = paths.find_tests(m, args.text) if args.text else m.tests
-    if not found:
-        raise Stop(f"no test matches {args.text!r}.")
-    for test in sorted(found, key=lambda t: t.status not in FAILED):
-        functions = len({m.edges[e].callee for e, _ in test.calls})
-        print(f"{test.status or '?':8} {functions:5,}  {test.id}")
-    return 0
-
-
-def _one_test(m: Map, text: str) -> Test:
-    found = paths.find_tests(m, text)
-    if not found:
-        raise Stop(f"no test matches {text!r}. `livemap tests` lists them.")
-    if len(found) > 1:
-        shown = "\n  ".join(t.id for t in found[:10])
-        more = f"\n  and {len(found) - 10} more" if len(found) > 10 else ""
-        raise Stop(f"{len(found)} tests match {text!r}:\n  {shown}{more}")
-    return found[0]
-
-
-def _path(args: argparse.Namespace) -> int:
-    m = _load(args)
-    test = _one_test(m, args.test)
-    print(f"{test.id} ({test.status})")
-    if not test.calls:
-        print("This test runs none of the mapped functions.")
-
-    def show(steps: list[paths.Step], depth: int) -> None:
-        for step in steps:
-            times = f" x{step.count:,}" if step.count > 1 else ""
-            via = f" via {step.via}" if step.via else ""
-            name = m.functions[step.function].name
-            print(f"{step.number:4} {'  ' * depth}{name}{times}{via}  {m.place(step.function)}")
-            show(step.below, depth + 1)
-
-    show(paths.tree(m, test), 0)
-    _show_failure(m, test)
-    return 0
-
-
-def _show_failure(m: Map, test: Test) -> None:
-    if test.failure is None:
-        return
-    first_line = test.failure.message.partition("\n")[0]
-    print(f"Failed with {test.failure.type}: {first_line}")
-    for file, line in test.failure.at[-3:]:
-        print(f"  at {m.files[file]}:{line}")
-
-
-def _who(args: argparse.Namespace) -> int:
-    m = _load(args)
-    found = paths.find_functions(m, args.function)
-    if not found:
-        raise Stop(f"no function matches {args.function!r}.")
-    if len(found) > 8:
-        places = "\n  ".join(f"{m.place(i)} {m.functions[i].name}" for i in found[:15])
-        raise Stop(
-            f"{len(found)} functions match {args.function!r}. Add a file or class:\n  {places}"
-        )
-    reach = tests_reaching(m)
-    for index in found:
-        f = m.functions[index]
-        print(f"{f.name}  {m.place(index)}")
-        if f.doc:
-            print(f"  {f.doc.splitlines()[0]}")
-        callers = [e for e in m.edges if e.callee == index]
-        if not callers:
-            print("  Never ran.\n")
+def _where_it_began(root: Path) -> str:
+    """The commit that this branch left the main one at, or the one before the last."""
+    changed = runner.git(root, "status", "--porcelain", "--untracked-files=no").strip()
+    head = runner.git(root, "rev-parse", "HEAD").strip()
+    for main in ("origin/HEAD", "origin/main", "origin/master", "main", "master"):
+        try:
+            began = runner.git(root, "merge-base", "HEAD", main).strip()
+        except ValueError:
             continue
-        for title, edges, end in (
-            ("Started by" if f.lazy else "Called by", callers, "caller"),
-            ("Calls", [e for e in m.edges if e.caller == index], "callee"),
-        ):
-            for edge in sorted(edges, key=lambda e: -e.count)[:10]:
-                other = getattr(edge, end)
-                place = f"  {m.place(other)}" if other >= 0 else ""
-                via = f" via {edge.via}" if edge.via else ""
-                print(f"  {title} {m.label(other)} x{edge.count:,}{via}{place}")
-            if len(edges) > 10:
-                print(f"  {title} {len(edges) - 10} more")
-        tests = [t for t in m.tests if any(m.edges[e].callee == index for e, _ in t.calls)]
-        # The most focused tests say the most about one function.
-        tests.sort(key=lambda t: len(t.calls))
-        print(f"  Reached by {reach[index]:,} tests")
-        for test in tests[:5]:
-            print(f"    {test.id}")
-        print()
-    return 0
+        if began != head:
+            return began
+    return "HEAD" if changed else "HEAD~1"
 
 
-def _why(args: argparse.Namespace) -> int:
-    m = _load(args)
-    a = _one_test(m, args.test)
-    if args.other:
-        b = _one_test(m, args.other)
-    else:
-        closest = paths.closest_passing(m, a)
-        if closest is None:
-            raise Stop("no passing test runs any of the same code.")
-        b = closest
-    s = paths.split(m, a, b)
-
-    def call(edge: int | None) -> str:
-        if edge is None:
-            return "makes no new calls"
-        e = m.edges[edge]
-        return f"{m.label(e.caller)} calls {m.label(e.callee)}  {m.place(e.callee)}"
-
-    print(f"A  {a.id} ({a.status})")
-    print(f"B  {b.id} ({b.status})\n")
-    if s.last is None:
-        print("They differ from the first call.")
-    else:
-        print(f"Same for the first {s.shared:,} new calls. The last one they share:")
-        print(f"   {call(s.last)}")
-    if s.next_a is None and s.next_b is None:
-        print("Both make the same calls. The difference is in the values, not the path.")
-    else:
-        print("Then:")
-        print(f"A  {call(s.next_a)}")
-        print(f"B  {call(s.next_b)}")
-    for name, only in (("A", s.only_a), ("B", s.only_b)):
-        if only:
-            names = ", ".join(m.functions[i].name for i in only[:8])
-            more = f" and {len(only) - 8} more" if len(only) > 8 else ""
-            print(f"Only {name} runs {names}{more}")
-    if a.failure:
-        print()
-        _show_failure(m, a)
+def _mcp(args: argparse.Namespace) -> int:
+    serve(args.out, Path.cwd())
     return 0
 
 
