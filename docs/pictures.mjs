@@ -16,8 +16,9 @@ const wanted = JSON.parse(readFileSync(join(folder, "pictures.json"), "utf8"));
 const sleep = ms => new Promise(done => setTimeout(done, ms));
 
 const profile = mkdtempSync(join(tmpdir(), "livemap-pictures-"));
-const process_ = spawn(browser, ["--headless=new", "--remote-debugging-port=0", "--no-first-run",
-  "--hide-scrollbars", `--user-data-dir=${profile}`, "about:blank"], { stdio: "ignore" });
+// Without the GPU, because its drawing stops while the computer's display is off.
+const process_ = spawn(browser, ["--headless=new", "--disable-gpu", "--remote-debugging-port=0",
+  "--no-first-run", "--hide-scrollbars", `--user-data-dir=${profile}`, "about:blank"], { stdio: "ignore" });
 const port = join(profile, "DevToolsActivePort");
 for (let i = 0; i < 100 && !existsSync(port); i++) await sleep(100);
 await sleep(200);

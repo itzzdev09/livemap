@@ -11,6 +11,7 @@ time a test makes a call, which is enough to show what a function does.
 """
 
 import atexit
+import gc
 import json
 import os
 import re
@@ -25,12 +26,13 @@ PROJECT = -2  # called by project code that isn't being mapped, normally a test
 
 _MAX_FRAMES = 200
 _CO_OPTIMIZED = 0x1  # set for functions, not for module and class bodies
-_CO_VARARGS, _CO_VARKEYWORDS, _CO_COROUTINE = 0x4, 0x8, 0x80
+_CO_VARARGS, _CO_VARKEYWORDS, _CO_COROUTINE, _CO_ASYNC_GENERATOR = 0x4, 0x8, 0x80, 0x200
 _MAX_EXAMPLES = 300  # different ones per function
 _MAX_PER_TEST = 400
 _MAX_OWN = 3000  # the same, for calls that a test makes itself
 _MAX_DIRECT = 30  # calls from a test itself to the same function
 _MAX_PARAMETERS = 8
+_IDLE = 50  # returns in a row that nothing waited for, before a function's are ignored
 
 _getframe = sys._getframe
 _DISABLE = sys.monitoring.DISABLE if hasattr(sys, "monitoring") else None
@@ -42,7 +44,9 @@ _sources: list = []
 _tests: object = None  # says whether a path inside a source is a test
 _file_kinds: dict = {}  # co_filename -> path relative to the root, OUTSIDE or PROJECT
 _codes: list = []  # [relative path, first line, qualified name]
-_kinds: dict = {}  # id(code) -> (code, index in _codes or OUTSIDE/PROJECT, is a function)
+# id(code) -> [code, index in _codes or OUTSIDE/PROJECT, is a function, {direct caller: edge
+# number}, how many returns in a row nothing waited for or None while they're ignored]
+_kinds: dict = {}
 _edges: dict = {}  # (caller, callee) -> edge number
 _edge_list: list = []  # [caller, callee, name of the library function in between or None]
 _results: dict = {}  # test id -> {"calls": {edge: count}, "examples": {edge: example}, ...}
@@ -63,6 +67,7 @@ _elsewhere: dict = {}  # mapped package name -> installed copy that ran instead
 _lost = 0
 _problem = None
 _tool = None
+_exits = 0  # the events for a function's return and yield
 
 
 def _norm(path):
@@ -70,7 +75,7 @@ def _norm(path):
 
 
 def start():
-    global _active, _out, _root, _tool, _problem, _values, _live, _tests
+    global _active, _out, _root, _tool, _problem, _values, _live, _tests, _exits
     _out = os.path.join(os.environ["LIVEMAP_OUT"], f"{os.getpid()}-{os.urandom(4).hex()}.json")
     _root = _norm(os.environ["LIVEMAP_ROOT"])
     _values = os.environ.get("LIVEMAP_VALUES") != "0"
@@ -104,7 +109,8 @@ def start():
         monitoring.register_callback(_tool, events.PY_RETURN, _on_return)
         monitoring.register_callback(_tool, events.PY_YIELD, _on_yield)
         monitoring.register_callback(_tool, events.PY_UNWIND, _on_unwind)
-        wanted |= events.PY_RETURN | events.PY_YIELD | events.PY_UNWIND
+        wanted |= events.PY_UNWIND
+        _exits = events.PY_RETURN | events.PY_YIELD
     monitoring.set_events(_tool, wanted)
     if hasattr(os, "register_at_fork"):
         os.register_at_fork(after_in_child=_after_fork)
@@ -165,7 +171,7 @@ def _kind(code):
         kind = len(_codes) - 1
         function = bool(code.co_flags & _CO_OPTIMIZED) and not code.co_name.startswith("<")
     # Holding the code object keeps its id from being reused.
-    _kinds[id(code)] = (code, kind, function)
+    _kinds[id(code)] = [code, kind, function, {}, None]
     return kind, function
 
 
@@ -174,20 +180,34 @@ def _on_start(code, _offset):
     global _lost
     try:
         known = _kinds.get(id(code))
-        me, function = _kind(code) if known is None else (known[1], known[2])
-        if not function:
+        if not (_kind(code)[1] if known is None else known[2]):
             return _DISABLE
+        if known is None:
+            known = _kinds[id(code)]
+        else:
+            # Nearly every call is a direct one that this test made before.
+            try:
+                above = _kinds.get(id(_getframe(2).f_code))
+            except ValueError:
+                above = None  # called from C, such as the first function of a thread
+            if above is not None:
+                caller = above[1]
+                edge = known[3].get(caller)
+                count = _now.get(edge)
+                if count is not None and (caller != PROJECT or count >= _MAX_DIRECT):
+                    _now[edge] = count + 1
+                    return None
+        me = known[1]
         mine = _getframe(1)
-        if _open:
-            _open.pop(id(mine), None)  # left by an earlier frame at the same address
+        _open.pop(id(mine), None)  # left by an earlier frame at the same address
         frame = mine.f_back
         caller = OUTSIDE
         nearest = between = None
         frames = 0
         while frame is not None and frames < _MAX_FRAMES:
             above = frame.f_code
-            known = _kinds.get(id(above))
-            kind = _kind(above)[0] if known is None else known[1]
+            seen = _kinds.get(id(above))
+            kind = _kind(above)[0] if seen is None else seen[1]
             if kind != OUTSIDE:
                 caller = kind
                 break
@@ -207,8 +227,11 @@ def _on_start(code, _offset):
                 _fresh.append(edge)
                 if time.monotonic() - _told[2] > 0.1:
                     _tell(None, None, _fresh)
-        elif between is None:
+        if between is None and caller != OUTSIDE:
             _edge_list[edge][2] = None  # seen as a direct call, which says more
+            # Async ones can be dropped while they wait, which leaves something to clean up.
+            if not code.co_flags & (_CO_COROUTINE | _CO_ASYNC_GENERATOR):
+                known[3][caller] = edge
         count = _now.get(edge)
         if count is not None:
             _now[edge] = count + 1
@@ -220,6 +243,9 @@ def _on_start(code, _offset):
             _now[edge] = 1
         most = _MAX_OWN if caller == PROJECT else _MAX_EXAMPLES
         if _values and len(_now_examples) < _MAX_PER_TEST and _kept.get(me, 0) < most:
+            if known[4] is None:
+                sys.monitoring.set_local_events(_tool, code, _exits)
+            known[4] = 0
             _open[id(mine)] = [_now_examples, edge, me, _arguments(mine, code, me)]
     except RecursionError:
         _lost += 1
@@ -254,13 +280,18 @@ def _arguments(frame, code, me):
 
 
 def _on_return(code, _offset, value):
-    return _came_out(code, "returned", value)
+    _came_out(code, "returned", value)
 
 
 def _on_yield(code, _offset, value):
     if code.co_flags & _CO_COROUTINE:
         return _DISABLE  # only its event loop sees these
-    return _came_out(code, "yielded", value)
+    if code.co_flags & _CO_ASYNC_GENERATOR:
+        if type(value).__name__ != "async_generator_wrapped_value":
+            return None  # an `await` in it, which only its event loop sees
+        value = gc.get_referents(value)[0]
+    _came_out(code, "yielded", value)
+    return None
 
 
 def _on_unwind(code, _offset, error):
@@ -270,17 +301,24 @@ def _on_unwind(code, _offset, error):
 
 def _came_out(code, outcome, value):
     try:
-        waiting = _open.pop(id(_getframe(2)), None) if _open else None
-        if waiting is not None:
-            _keep(waiting, outcome, describe(value))
-            return None
         known = _kinds.get(id(code))
-        return None if known is not None and known[2] else _DISABLE
+        if known is None or known[4] is None:
+            return
+        waiting = _open.pop(id(_getframe(2)), None)
+        if waiting is not None:
+            if waiting[2] == known[1]:
+                _keep(waiting, outcome, describe(value))
+            return
+        known[4] += 1
+        if known[4] >= _IDLE:
+            known[4] = 0
+            if all(waiting[2] != known[1] for waiting in list(_open.values())):
+                known[4] = None
+                sys.monitoring.set_local_events(_tool, code, 0)
     except RecursionError:
-        return None
+        pass
     except Exception as error:
         _stop(f"stopped early: {type(error).__name__}: {error}")
-        return None
 
 
 def _keep(waiting, outcome, result):
@@ -380,6 +418,9 @@ def _stop(problem=None):
     if _active:
         _active = False
         sys.monitoring.set_events(_tool, 0)
+        for known in list(_kinds.values()):
+            if known[4] is not None:
+                sys.monitoring.set_local_events(_tool, known[0], 0)
         sys.monitoring.free_tool_id(_tool)
     if problem is not None:
         _problem = problem

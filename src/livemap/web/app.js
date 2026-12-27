@@ -166,7 +166,8 @@ function home() {
 function notices(failed) {
   const row = (to, strong, text) => el("button", { class: "row notice", onclick: () => go(to) }, el("span", { class: "grow" }, el("strong", {}, strong), " ", text));
   return [D.suspects.length ? row("#failing", `${plural(failed, "test")} failed.`, "See the most likely causes") : null,
-    D.diff ? row("#changes", `${plural(D.diff.functions.length, "function")} changed`, `since ${D.diff.since}. See what that did`) : null];
+    D.diff ? row("#changes", `${plural(D.diff.functions.length, "function")} changed`, `since ${D.diff.since}. See what that did`) : null,
+    S.tab === "files" && D.tour.length > 2 ? row("#tour/0", "New here?", `See how it works in ${plural(D.tour.length, "test")}`) : null];
 }
 function results(fill) {
   const text = S.query.trim(), parts = text.toLowerCase().split(/\s+/), has = name => parts.every(p => name.toLowerCase().includes(p));

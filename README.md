@@ -108,12 +108,15 @@ commits are in [eval/repos.json](eval/repos.json).
 <!-- table:summary -->
 |  | Measured |
 | --- | ---: |
-| Projects | 16, with 17,978 tests |
-| Calls between functions that really happened | 6,051 |
-| Not in graphify's graph | **2,043 (34%)**, from 2% to 67% per project |
-| What the missing calls go to | 1,197 to methods, 369 to functions, 340 to special methods such as `__init__` and `__eq__`, 137 to properties |
-| Test results the same with and without livemap | 16 of 16 projects |
+| Projects | 17, with 82,222 tests |
+| Calls between functions that really happened | 7,019 |
+| Not in graphify's graph | **2,320 (33%)**, from 2% to 67% per project |
+| What the missing calls go to | 1,257 to methods, 481 to special methods such as `__init__` and `__eq__`, 382 to functions, 200 to properties |
+| Test results the same with and without livemap | 16 of 17 projects |
 <!-- /table -->
+
+The project with another result is tenacity: one of its tests gives the code 1.1 milliseconds,
+and recording takes longer than that.
 
 A call counts as known if the graph links the two functions in either direction, in any way.
 Calls from tests, from top-level code and from a function to itself aren't counted.
@@ -125,7 +128,7 @@ Calls from tests, from top-level code and from a function to itself aren't count
 | Project | Tests | Functions that ran | In a typical test | Real calls graphify misses |
 | --- | ---: | ---: | ---: | ---: |
 | boltons | 620 | 662 of 944 | 7 | 180 of 645 (28%) |
-| click | 2,624 | 443 of 522 | 78 | 204 of 657 (31%) |
+| click | 2,624 | 443 of 522 | 78 | 203 of 656 (31%) |
 | humanize | 896 | 37 of 37 | 3 | 1 of 43 (2%) |
 | inflect | 289 | 59 of 82 | 8 | 19 of 63 (30%) |
 | jmespath.py | 992 | 178 of 181 | 28 | 65 of 301 (22%) |
@@ -133,7 +136,7 @@ Calls from tests, from top-level code and from a function to itself aren't count
 | more-itertools | 780 | 275 of 280 | 1 | 31 of 117 (26%) |
 | natsort | 363 | 60 of 71 | 6 | 17 of 64 (27%) |
 | num2words | 1,494 | 460 of 473 | 12 | 398 of 835 (48%) |
-| packaging | left out: tests take over 170 seconds with livemap |  |  |  |
+| packaging | 64,244 | 484 of 509 | 5 | 278 of 969 (29%) |
 | pydash | 3,967 | 501 of 520 | 5 | 118 of 626 (19%) |
 | python-tabulate | 348 | 76 of 76 | 36 | 22 of 99 (22%) |
 | rich | 984 | 820 of 898 | 8 | 515 of 1,495 (34%) |
@@ -187,15 +190,15 @@ other projects. Knowing what ran helps with the first place, and little beyond i
 
 ### What recording costs
 
-Processor time, the best of three runs each:
+Processor time on one core, the best of three runs:
 
 <!-- table:speed -->
 | Project | Tests alone | With livemap | Slower by |
 | --- | ---: | ---: | ---: |
-| boltons | 7.4 s | 9.4 s | 27% |
-| jmespath.py | 4.6 s | 5.8 s | 27% |
-| rich | 11.1 s | 14.0 s | 26% |
-| sqlparse | 7.5 s | 11.6 s | 55% |
+| boltons | 3.4 s | 4.3 s | 26% |
+| jmespath.py | 2.3 s | 3.5 s | 51% |
+| rich | 4.4 s | 6.5 s | 47% |
+| sqlparse | 3.4 s | 6.0 s | 75% |
 <!-- /table -->
 
 ## Limits
@@ -206,6 +209,7 @@ Processor time, the best of three runs each:
   library calls back into the project, the wire says which one, such as `via re.sub`.
 - It keeps the values of the first call along each wire in a test, not of every call, and
   shortens long ones.
+- Recording makes calls slower, so a test with a tight time limit can fail under livemap.
 - Work that a test starts in another process shows up on the map, but not in that test's path.
 - `livemap affected` can miss a test that depends on your edit without running the function,
   such as one that reads a data file.

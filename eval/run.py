@@ -34,8 +34,17 @@ PLAN = json.loads((HERE / "repos.json").read_text())
 LIVEMAP = [sys.executable, "-m", "livemap", "run", "--no-code", "--"]
 LIMIT = 170  # seconds for one project's tests under livemap
 PYTEST = ["-m", "pytest", "-q", "-p", "no:cacheprovider", "-o", "addopts="]
+# On one core each, because laptops mix fast and slow ones.
 TIMED = """
-import sys, time, pytest
+import ctypes, os, sys, time, pytest
+core = int(sys.argv.pop(1))
+if os.name == "nt":
+    windows = ctypes.windll.kernel32
+    windows.GetCurrentProcess.restype = ctypes.c_void_p
+    mask = ctypes.c_size_t(1 << core)
+    assert windows.SetProcessAffinityMask(ctypes.c_void_p(windows.GetCurrentProcess()), mask)
+elif hasattr(os, "sched_setaffinity"):
+    os.sched_setaffinity(0, {core})
 code = pytest.main(sys.argv[1:])
 print("processor time:", round(time.process_time(), 2))
 sys.exit(code)
@@ -151,11 +160,11 @@ def measure(name: str) -> dict[str, Any]:
     }
 
 
-def speed(name: str) -> dict[str, Any]:
+def speed(name: str, core: int) -> dict[str, Any]:
     """Processor time, because the time on the clock depends on what else is running."""
     root, python = prepare(name)
     pytest, folder = tests_of(name, root, python)[3:-1], tests_of(name, root, python)[-1]
-    command = [python, "-c", TIMED, *pytest, folder]
+    command = [python, "-c", TIMED, str(core), *pytest, folder]
     plain, recorded = [], []
     for _ in range(3):
         for times, before in ((plain, []), (recorded, LIVEMAP)):
@@ -178,7 +187,9 @@ def main() -> None:
     if args.speed:
         names = args.names or SPEED
         with ThreadPoolExecutor(4) as pool:
-            results = dict(zip(names, pool.map(speed, names), strict=True))
+            # Every other one, because a core often counts as two.
+            times = pool.map(speed, names, range(0, 2 * len(names), 2))
+            results = dict(zip(names, times, strict=True))
         print(*results.items(), sep="\n")
         save("speed.json", results)
         return

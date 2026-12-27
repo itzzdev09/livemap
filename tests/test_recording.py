@@ -219,3 +219,69 @@ def test_forked_children_are_not_counted_twice(make: Make) -> None:
     _, m = record(sys.executable, "main.py")
     assert m is not None
     assert {m.label(e.callee): e.count for e in m.edges} == {"before": 1, "child": 1}
+
+
+def test_a_result_belongs_to_its_own_call(make: Make) -> None:
+    # Many calls in a row, one that is dropped while it waits, one started from C, and an
+    # `await` inside an async generator, which isn't a value it yields.
+    make(
+        {
+            "app/__init__.py": """
+                import asyncio
+
+                def double(n): return n * 2
+
+                def total(n): return sum(double(i) for i in range(n)) + double(n)
+
+                async def numbers():
+                    await asyncio.sleep(0)
+                    yield 5
+
+                async def first(name):
+                    async for n in numbers():
+                        return f"{name} {n}"
+            """,
+            "tests/test_app.py": """
+                import _thread, asyncio, threading
+                from app import double, first, total
+
+                def test_often():
+                    assert total(500) == 250_500
+                    assert total(3) == 12
+                    assert double(4) == 8
+
+                def test_async():
+                    assert asyncio.run(first("only")) == "only 5"
+
+                def test_dropped():
+                    async def main():
+                        waiting = first("dropped")
+                        waiting.send(None)
+                        waiting.close()
+                        return await first("kept")
+                    assert asyncio.run(main()) == "kept 5"
+
+                def test_from_c():
+                    for n in range(3):
+                        done = threading.Event()
+                        _thread.start_new_thread(lambda: (double(n), done.set()), ())
+                        assert done.wait(5)
+                        _thread.start_new_thread(double, (n,))
+            """,
+        }
+    )
+    code, m = record(*PYTEST)
+    assert code == 0 and m is not None and not m.notes
+    seen: dict[str, set[tuple[str, str]]] = {}
+    for example in m.examples:
+        given = ", ".join(value for _, value in example.given)
+        seen.setdefault(m.label(example.function), set()).add((given, example.result))
+    assert ("", "5") in seen["numbers"] and ("", "None") not in seen["numbers"]
+    assert seen["first"] == {
+        ("'only'", "'only 5'"),
+        ("'kept'", "'kept 5'"),
+        ("'dropped'", "GeneratorExit"),
+    }
+    assert {("500", "250500"), ("3", "12")} <= seen["total"]
+    assert all(int(result) == 2 * int(n) for n, result in seen["double"] if result)
+    assert edge(m, "total", "double").count == 505

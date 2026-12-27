@@ -24,10 +24,10 @@
     "same_results": true,
     "functions_per_test": 78,
     "calls_known": 453,
-    "calls_missing": 204,
+    "calls_missing": 203,
     "calls_unmatched": 7,
     "missing_kinds": {
-      "method": 135,
+      "method": 134,
       "function": 38,
       "special": 24,
       "property": 7
@@ -130,7 +130,7 @@
     "functions": 473,
     "ran": 460,
     "tests": 1494,
-    "failed": 6,
+    "failed": 0,
     "same_results": true,
     "functions_per_test": 12,
     "calls_known": 437,
@@ -142,7 +142,21 @@
     }
   },
   "packaging": {
-    "error": "left out: tests take over 170 seconds with livemap"
+    "functions": 509,
+    "ran": 484,
+    "tests": 64244,
+    "failed": 0,
+    "same_results": true,
+    "functions_per_test": 5,
+    "calls_known": 691,
+    "calls_missing": 278,
+    "calls_unmatched": 1,
+    "missing_kinds": {
+      "special": 141,
+      "property": 63,
+      "method": 61,
+      "function": 13
+    }
   },
   "pydash": {
     "functions": 520,
@@ -180,7 +194,7 @@
     "functions": 898,
     "ran": 820,
     "tests": 984,
-    "failed": 1,
+    "failed": 0,
     "same_results": true,
     "functions_per_test": 8,
     "calls_known": 980,
@@ -214,8 +228,8 @@
     "functions": 174,
     "ran": 153,
     "tests": 184,
-    "failed": 0,
-    "same_results": true,
+    "failed": 1,
+    "same_results": false,
     "functions_per_test": 16,
     "calls_known": 118,
     "calls_missing": 101,
