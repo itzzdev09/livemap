@@ -10,11 +10,11 @@ from pathlib import Path
 from typing import Any
 
 import pytest
+from test_questions import make_map
 
 from livemap import page, paths
 from livemap.model import Edge, Function, Map
 from livemap.search import Search
-from tests.test_questions import make_map
 
 
 def data_of(html: str) -> dict[str, Any]:

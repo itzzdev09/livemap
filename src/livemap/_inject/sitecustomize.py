@@ -14,8 +14,10 @@ _HERE = os.path.dirname(os.path.abspath(__file__))
 
 def _run_the_one_we_hide():
     """Some systems (Debian, for one) ship their own sitecustomize. Run that too."""
-    rest = [p for p in sys.path if os.path.abspath(p or os.curdir) != _HERE]
-    spec = importlib.machinery.PathFinder.find_spec("sitecustomize", rest)
+    paths = [os.path.abspath(p or os.curdir) for p in sys.path]
+    # Only what comes after this one. Another that does the same would find this one again.
+    after = sys.path[paths.index(_HERE) + 1 :] if _HERE in paths else []
+    spec = importlib.machinery.PathFinder.find_spec("sitecustomize", after)
     if spec is not None and spec.loader is not None:
         module = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(module)

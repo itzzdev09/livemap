@@ -7,10 +7,10 @@ from collections.abc import Callable
 from pathlib import Path
 
 import pytest
+from conftest import record
 
 from livemap.answers import example
 from livemap.model import Map
-from tests.conftest import record
 
 sys.path.insert(0, str(Path(__file__).parents[1] / "src/livemap/_inject"))
 from livemap_values import describe

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import os
+import shutil
 import subprocess
 import sys
 import textwrap
@@ -285,3 +286,13 @@ def test_a_result_belongs_to_its_own_call(make: Make) -> None:
     assert {("500", "250500"), ("3", "12")} <= seen["total"]
     assert all(int(result) == 2 * int(n) for n, result in seen["double"] if result)
     assert edge(m, "total", "double").count == 505
+
+
+def test_livemap_inside_livemap(make: Make, monkeypatch: pytest.MonkeyPatch) -> None:
+    files = {"app.py": "def one(): return 1\n", "main.py": "import app\napp.one()\n"}
+    outer = make(files) / "outer"
+    shutil.copytree(INJECT, outer)
+    monkeypatch.setenv("PYTHONPATH", str(outer))
+    code, m = record(sys.executable, "main.py", options=("-s", "app.py"))
+    assert code == 0 and m is not None and not m.notes
+    assert [e.count for e in m.edges if m.label(e.callee) == "one"] == [1]

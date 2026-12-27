@@ -8,11 +8,11 @@ from collections.abc import Callable
 from pathlib import Path
 
 import pytest
+from conftest import calls, record
 
 from livemap import changes, source
 from livemap.cli import main
 from livemap.model import Edge, Function, Map, Test
-from tests.conftest import calls, record
 
 Make = Callable[..., Path]
 PYTEST = (sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider")

@@ -13,11 +13,11 @@ from pathlib import Path
 from typing import Any
 
 import pytest
+from conftest import PROJECT
+from test_page import data_of
 
 from livemap import mcp
 from livemap.model import Map
-from tests.conftest import PROJECT
-from tests.test_page import data_of
 
 Make = Callable[..., Path]
 

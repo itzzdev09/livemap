@@ -76,6 +76,8 @@ def _norm(path):
 
 def start():
     global _active, _out, _root, _tool, _problem, _values, _live, _tests, _exits
+    if _out:
+        return  # livemap runs inside livemap, so this process has two startup files
     _out = os.path.join(os.environ["LIVEMAP_OUT"], f"{os.getpid()}-{os.urandom(4).hex()}.json")
     _root = _norm(os.environ["LIVEMAP_ROOT"])
     _values = os.environ.get("LIVEMAP_VALUES") != "0"
