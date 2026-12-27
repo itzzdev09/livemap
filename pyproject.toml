@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "livemap"
-version = "0.1.0"
+version = "0.2.0"
 description = "Run a Python repo's tests and get a map of what really calls what, one test at a time."
 readme = "README.md"
 license = "Apache-2.0"
@@ -22,7 +22,7 @@ classifiers = [
 dependencies = []
 
 [project.optional-dependencies]
-docs = ["pytest>=8", "markdown-it-py", "attrs"] # to run rich's tests for the demo page
+docs = ["pytest>=8", "markdown-it-py", "attrs", "pillow"] # to run rich's tests, and draw
 dev = ["pytest>=8", "pytest-xdist>=3", "ruff>=0.6", "mypy>=1.11"]
 
 [project.scripts]

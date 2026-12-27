@@ -2,7 +2,7 @@
 live.running = true;
 async function follow() {
   const edges = [], counts = { passed: 0, failed: 0, other: 0 };
-  let next = 0, crossing = 0, arranged = 0;
+  let next = 0, seen = 0;
   $("caption").hidden = false; $("caption").textContent = "Waiting for the first test";
   for (;;) {
     let news;
@@ -23,9 +23,11 @@ async function follow() {
         edges.push(e);
         if (!e || known) continue;
         const w = addWire(e);
-        if (w) { size(w.a); if (w.a.g !== w.b.g) crossing++; }
-        if (DOTS.has(to)) size(DOTS.get(to));
-        heat = Math.max(heat, .12);
+        if (w) size(w.a);
+        const dot = DOTS.get(to);
+        if (dot && F[to].in.length === 1) enter(dot);
+        if (dot) size(dot);
+        heat = Math.max(heat, .2);
       }
       for (const n of calls) if (edges[n]) { edges[n].count++; F[edges[n].to].count++; lit.push(edges[n]); }
       if (test == null) continue;
@@ -34,15 +36,15 @@ async function follow() {
       $("caption").textContent = `${plural(total, "test")}${counts.failed ? `, ${counts.failed} failed` : ""} · ${title({ id: test, status })}`;
     }
     if (lit.length) flash(lit);
-    // Files that turn out to belong together move closer, now and then.
-    if (crossing > arranged * 1.3 + 4) { arranged = crossing; pullTogether(60, true); heat = Math.max(heat, .3); if (S.view === "home") look(); }
+    // The web outgrows the picture now and then.
+    if (rim > seen * 1.12 + 10) { seen = rim; if (S.view === "home") look(); }
     $("summary").textContent = `${ranText(REAL)} so far.`;
     if (news.done) break;
   }
   const answer = await fetch("map");
   live.running = false;
   $("caption").hidden = true;
-  if (answer.ok) { load(await answer.json()); heat = .6; }
+  if (answer.ok) load(await answer.json());
   else $("notes").replaceChildren(el("p", {}, await answer.text()));
   drawHeader(); route();
 }

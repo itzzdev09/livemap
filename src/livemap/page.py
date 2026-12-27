@@ -10,7 +10,7 @@ from typing import Any
 
 from livemap import changes, paths, search, source
 from livemap.model import Example, Map
-from livemap.suspects import FAILED, suspects
+from livemap.suspects import FAILED, KINDS, by_error, suspects
 from livemap.tour import tour
 
 WEB = Path(__file__).parent / "web"
@@ -66,6 +66,7 @@ def pack(m: Map, root: Path | None, changed: tuple[Map, changes.Diff, str] | Non
                 tests[file][name] = text
     guide = tour(m)
     failing = [t for t in m.tests if t.status in FAILED]
+    index = {t.id: i for i, t in enumerate(m.tests)}
     texts = _Texts()
     kept = _choose(m, [s.test for s in guide]) if root is not None else {}
     examples = [texts.example(m.examples[x]) for x in kept]
@@ -107,9 +108,16 @@ def pack(m: Map, root: Path | None, changed: tuple[Map, changes.Diff, str] | Non
             i: [kept[x] for _, x in t.again if x in kept] for i, t in enumerate(m.tests) if t.again
         },
         "tour": [[s.test, s.new, s.seen] for s in guide],
+        # For each type of error: its tests, and what they point to.
         "suspects": [
-            [s.function, round(s.score, 3), s.failing, s.passing, int(s.blamed)]
-            for s in suspects(m, failing)[:40]
+            [
+                [index[t.id] for t in group],
+                [
+                    [s.function, round(s.score, 3), s.failing, s.passing, int(s.blamed)]
+                    for s in suspects(m, group)[:8]
+                ],
+            ]
+            for group in by_error(failing)[:KINDS]
         ],
         "diff": diff,
         "search": {"skip": sorted(search.SKIPPED), "ran": search.RAN, "tests": search.TESTS},

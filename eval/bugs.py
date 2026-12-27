@@ -7,8 +7,8 @@
 For each bug: change one operator, constant or return value inside a function that some
 test runs, run all the tests under livemap, put the line back. Two things are measured:
 
-- where the broken function comes in the list of suspects, next to simply blaming the
-  function that the error came from;
+- where the broken function comes in the list of suspects for the most common type of
+  error, next to simply blaming the function that the error came from;
 - whether the tests that livemap picks for that function include every test that fails.
 """
 
@@ -29,13 +29,14 @@ from typing import Any
 from eval.run import RESULTS, prepare, sh, tests_of
 from livemap.changes import tests_behind
 from livemap.model import Map
-from livemap.suspects import FAILED, function_at, suspects
+from livemap.suspects import FAILED, by_error, function_at, suspects
 
 # The ranking was settled on bugs in ten other projects of repos.json, not on these. The
 # tests of more-itertools and packaging take too long to run this often.
 PROJECTS = ["boltons", "jsonpickle", "num2words", "pydash", "w3lib"]
 # A first round of bugs, in these same projects, showed that functions with a cache around
-# them were missed when picking tests. That was fixed, and this picks other bugs.
+# them were missed when picking tests, and that errors of different types blurred each
+# other. Both were fixed, and this picks other bugs.
 SEED = "second round"
 LIVEMAP = [sys.executable, "-m", "livemap", "run", "--no-code"]
 SWAPS: dict[type, str] = {
@@ -88,7 +89,7 @@ def rank(order: list[int], wanted: int) -> int | None:
     return order.index(wanted) + 1 if wanted in order else None
 
 
-def by_error(m: Map, failing: list[Any]) -> list[int]:
+def by_traceback(m: Map, failing: list[Any]) -> list[int]:
     """The functions that errors came from, the most common first, then their callers."""
     votes: Counter[int] = Counter()
     for test in failing:
@@ -104,8 +105,8 @@ def measure(
     root, python = prepare(name)
     sh("git", "checkout", "-q", "--", ".", cwd=root)
     whole = record(name, root, python)
-    if whole is None:
-        return []
+    if whole is None or not any(t.status == "passed" for t in whole.tests):
+        raise RuntimeError(f"{name}: no test passes under livemap, so there is nothing to break")
     already = {t.id for t in whole.tests if t.status in FAILED}
     dice = random.Random(name + seed)
     functions = sorted(whole.ran())
@@ -148,13 +149,14 @@ def measure(
         # The edit keeps every line where it was, so functions have the same numbers.
         if keep:
             keep(name, m, failing, f)
-        order = [s.function for s in suspects(m, failing)]
+        # What `livemap why` shows first: the suspects for the most common type of error.
+        order = [s.function for s in suspects(m, by_error(failing)[0])]
         picked = tests_behind(whole, {f})
         row |= {
             "failing": len(failing),
             "ran": len(order),
             "suspect": rank(order, f),
-            "error": rank(by_error(m, failing), f),
+            "error": rank(by_traceback(m, failing), f),
             "picked": len(picked),
             "tests": len(whole.tests),
             "missed": sorted({t.id for t in failing} - picked)[:5],

@@ -8,7 +8,7 @@ from pathlib import Path
 from livemap import changes, paths
 from livemap.model import Edge, Example, Map, Test
 from livemap.search import Search, tests_code
-from livemap.suspects import FAILED, suspects
+from livemap.suspects import FAILED, KINDS, by_error, suspects
 from livemap.tour import tour
 
 
@@ -250,21 +250,31 @@ def why(m: Map, text: str = "", other: str = "") -> str:
 
 
 def blame(m: Map, failing: list[Test]) -> str:
-    """The failing tests as a whole: what they say, and which functions they point to."""
-    kinds = Counter(
-        f"{t.failure.type}: {_cut(t.failure.message.partition(chr(10))[0], 90)}"
-        for t in failing
-        if t.failure
-    )
+    """What the failing tests say, and which functions they point to, for each type of error."""
+    groups = by_error(failing)
     lines = [f"{plural(len(failing), 'test')} failed."]
-    lines += [f"  {n} x {kind}" for kind, n in kinds.most_common(5)]
-    lines += ["", _suspects(m, failing), "", "Look at one with `livemap why TEST`:"]
-    lines += [f"  {t.id}" for t in failing[:5]]
+    for group in groups[:KINDS]:
+        messages = Counter(_error(t, 90) for t in group)
+        lines += ["", *(f"{n} x {message}" for message, n in messages.most_common(3))]
+        if len(messages) > 3:
+            lines.append(f"and {plural(len(messages) - 3, 'other message')}")
+        lines += [
+            _suspects(m, group, 8 if len(groups) == 1 else 5),
+            f"See `livemap why {group[0].id}`",
+        ]
+    if len(groups) > KINDS:
+        lines += ["", f"And {plural(len(groups) - KINDS, 'more type')} of error."]
     return "\n".join(lines)
 
 
-def _suspects(m: Map, failing: list[Test]) -> str:
-    found = suspects(m, failing)[:8]
+def _error(t: Test, most: int) -> str:
+    if t.failure is None:
+        return "failed without an error"
+    return f"{t.failure.type}: {_cut(t.failure.message.partition(chr(10))[0], most)}"
+
+
+def _suspects(m: Map, failing: list[Test], most: int = 8) -> str:
+    found = suspects(m, failing)[:most]
     if not found:
         return "None of the mapped functions ran."
     lines = ["Most likely to hold the bug:"]
@@ -327,7 +337,9 @@ def to_run(m: Map, a: changes.Affected) -> str:
     lines = [f"Changed: {', '.join(a.names[:8])}"] if a.names else []
     if len(a.names) > 8:
         lines[0] += f" and {len(a.names) - 8} more"
-    lines.append(f"{len(a.tests):,} of {plural(len(m.tests), 'test')} can notice:")
+    lines.append(
+        f"{len(a.tests):,} of {plural(len(m.tests), 'test')} can notice{':' if a.tests else '.'}"
+    )
     lines += [f"  {t}" for t in a.tests[:40]]
     if len(a.tests) > 40:
         lines.append(f"  and {len(a.tests) - 40:,} more")

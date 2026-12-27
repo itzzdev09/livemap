@@ -1,6 +1,6 @@
 "use strict";
 // ---- The map, joined up. A page can load a newer one while it is open. ----
-const OUTSIDE = -1, TESTS = -2;
+const OUTSIDE = -1, TESTS = -2, HUES = 10;
 const plural = (n, word) => `${n.toLocaleString("en")} ${word}${n === 1 ? "" : "s"}`;
 const shown = name => name.replaceAll(".<locals>.", " › ");
 const lastPart = path => { const parts = path.split("/"); return parts.slice(parts.at(-1) === "__init__.py" ? -2 : -1).join("/"); };
@@ -13,8 +13,7 @@ let FILES;   // file number -> its functions
 let GROUPS, DOTS, ALL, WIRES;  // the same as things to draw
 
 function load(data) {
-  const old = GROUPS && new Map(GROUPS.map(g => [g.path, g]));
-  const oldDots = old && new Map(ALL.map(d => [`${d.g.path} ${d.f.name}`, d]));
+  const old = GROUPS && new Map(ALL.map(d => [`${d.g.path} ${d.f.name}`, d]));
   D = data;
   F = D.functions.map(([file, name, line, end, kind, doc, lazy], id) =>
     ({ id, file, name: shown(name), last: name.split(".").pop(), line, end, kind, doc, lazy, tests: 0, count: 0, out: [], in: [] }));
@@ -41,16 +40,16 @@ function load(data) {
   FILES = new Map();
   for (const f of REAL) FILES.has(f.file) ? FILES.get(f.file).push(f) : FILES.set(f.file, [f]);
 
-  GROUPS = [...FILES].map(([file, functions]) =>
-    ({ file, path: D.files[file], name: lastPart(D.files[file]), r: 16 + 13 * Math.sqrt(functions.length), x: 0, y: 0, dots: [] }));
+  GROUPS = [...FILES.keys()].map(file =>
+    ({ file, path: D.files[file], name: lastPart(D.files[file]), x: 0, y: 0, dots: [] }));
   DOTS = new Map(); ALL = []; WIRES = [];
   for (const g of GROUPS) for (const f of FILES.get(g.file)) {
-    const dot = { f, g, x: 0, y: 0, vx: 0, vy: 0, links: 0, lit: 0 };
+    const dot = { f, g, x: 0, y: 0, vx: 0, vy: 0, links: 0, seat: 0, lit: 0 };
     g.dots.push(dot); DOTS.set(f.id, dot); ALL.push(dot);
   }
   for (const e of E) addWire(e);
   for (const d of ALL) size(d);
-  arrange(old, oldDots);
+  arrange(old);
 }
 function addCall(from, to, count, via) {
   const e = { id: E.length, from, to, count, via };
@@ -64,7 +63,7 @@ function addWire(e) {
   w.a.links++; w.b.links++; e.wire = w; WIRES.push(w);
   return w;
 }
-const size = d => { d.r = d.f.in.length ? Math.min(14, 3.5 + 1.5 * Math.sqrt(d.links)) : 2.5; };
+const size = d => { d.r = d.f.in.length ? Math.min(22, 4 + 1.7 * Math.sqrt(d.links)) : 3; };
 const place = f => `${D.files[f.file]}:${f.line}`;
 const label = id => id === OUTSIDE ? "outside the project" : id === TESTS ? (D.tested ? "test code" : "the script")
   : F[id].kind === "module" ? `${D.files[F[id].file]} (top level)` : F[id].name;
@@ -84,107 +83,112 @@ function title(t) {
 }
 const testCode = t => D.testCode[testFile(t)]?.[idParts(t)[1].join(".")];
 
-// ---- Where everything goes: a dot per function, near the other dots of its file ----
-// Files first: those that call each other sit close, and none overlap. Nothing is random,
-// so the same recording always gives the same picture.
-function arrange(old, oldDots) {
-  const order = [...GROUPS].sort((a, b) => b.r - a.r);
-  let area = 0;
-  order.forEach((g, i) => {
-    const far = i ? Math.sqrt(area) * 1.1 : 0, was = old?.get(g.path);
-    g.x = was ? was.x : far * 1.3 * Math.cos(i * 2.4); g.y = was ? was.y : far * Math.sin(i * 2.4);
-    area += g.r * g.r;
+// ---- Where everything goes ----
+// Calls pull like springs, dots push each other away, and the functions of a file keep
+// together a little. What never ran floats around the web. Nothing is random, so the same
+// recording always gives the same picture.
+const TURN = Math.PI * (3 - Math.sqrt(5));  // spreads any number of points evenly
+const LONG = 40;  // how long a call likes to be
+const WIDE = 1.2;  // screens are wider than tall
+let heat = 1, held = null, rim = 0;
+let goal = null;  // where dots glide to, once a newer map is laid out
+function arrange(old) {
+  let placed = 0;
+  goal = null; heat = 1; rim = 0;
+  // The biggest files get the ten colors first, so those always differ.
+  [...GROUPS].sort((a, b) => b.dots.length - a.dots.length || a.file - b.file).forEach((g, i) => {
+    g.hue = i % HUES;
+    const far = 26 * Math.sqrt(placed + g.dots.length / 2);
+    g.x = far * Math.cos(i * TURN); g.y = far * Math.sin(i * TURN);
+    g.dots.forEach(enter);
+    placed += g.dots.length;
   });
-  pullTogether(old ? 60 : Math.max(40, Math.min(400, Math.floor(4e7 / order.length ** 2))), !!old);
-  // Eight colors, handed out so that files close to each other differ.
-  const used = [];
-  for (const g of order) {
-    const was = old?.get(g.path);
-    if (was) g.hue = was.hue;
-    else {
-      let best = -1;
-      for (let hue = 0; hue < 8; hue++) {
-        const near = Math.min(...used.filter(o => o.hue === hue).map(o => Math.hypot(o.x - g.x, o.y - g.y) - o.r), 1e9);
-        if (near > best) { best = near; g.hue = hue; }
-      }
-    }
-    used.push(g);
-    // What ran starts in the middle, what never ran goes around it.
-    g.dots.sort((a, b) => !a.f.in.length - !b.f.in.length || b.links - a.links).forEach((d, i) => {
-      const far = g.r * Math.sqrt((i + .5) / g.dots.length), before = oldDots?.get(`${g.path} ${d.f.name}`);
-      d.x = before ? before.x : g.x + far * Math.cos(i * 2.4); d.y = before ? before.y : g.y + far * Math.sin(i * 2.4);
-    });
-  }
-  heat = 1;
+  ALL.filter(d => !ran(d)).forEach((d, i) => { d.seat = i; });
+  seat(1);
+  if (!old) return;
+  calmDown(900);
+  goal = new Map(ALL.map(d => [d, [d.x, d.y]]));
+  for (const d of ALL) { const was = old.get(`${d.g.path} ${d.f.name}`); if (was) { d.x = was.x; d.y = was.y; } }
+  heat = Math.max(heat, .02);
 }
-// With `later`, files glide to their new places instead of jumping there.
-function pullTogether(rounds, later) {
-  const pulls = new Map(), order = [...GROUPS].sort((a, b) => b.r - a.r);
-  for (const { a, b } of WIRES) {
-    if (a.g === b.g) continue;
-    const key = a.g.file < b.g.file ? `${a.g.file} ${b.g.file}` : `${b.g.file} ${a.g.file}`, pull = pulls.get(key);
-    if (pull) pull.n++; else pulls.set(key, { a: a.g, b: b.g, n: 1 });
-  }
-  const from = later && order.map(g => [g.x, g.y]);
-  for (let n = 0; n < rounds; n++) {
-    const cool = Math.max(0, 1 - n / (rounds * .8));  // the last rounds only undo overlaps
-    for (const { a, b, n } of pulls.values()) {
-      const dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy) || 1, spare = d - a.r - b.r - 26;
-      if (spare <= 0) continue;
-      const move = spare * .08 * cool * Math.min(1, n / 3) / d, share = b.r / (a.r + b.r);
-      a.x += dx * move * share; a.y += dy * move * share;
-      b.x -= dx * move * (1 - share); b.y -= dy * move * (1 - share);
-    }
-    for (const g of order) { g.x -= g.x * .012 * cool; g.y -= g.y * .02 * cool; }
-    for (let i = 0; i < order.length; i++) for (let j = i + 1; j < order.length; j++) {
-      const a = order[i], b = order[j], dx = b.x - a.x, dy = b.y - a.y, gap = a.r + b.r + 26;
-      if (Math.abs(dx) >= gap || Math.abs(dy) >= gap) continue;
-      const d = Math.hypot(dx, dy) || 1;
-      if (d >= gap) continue;
-      const move = (gap - d) / d * .6, share = b.r / (a.r + b.r);
-      a.x -= dx * move * share; a.y -= dy * move * share;
-      b.x += dx * move * (1 - share); b.y += dy * move * (1 - share);
-    }
-  }
-  if (from) order.forEach((g, i) => { g.tx = g.x; g.ty = g.y; [g.x, g.y] = from[i]; });
+// Puts a dot next to the others of its file.
+function enter(d) {
+  const n = d.g.dots.indexOf(d), far = 16 * Math.sqrt(n);
+  d.x = d.g.x + far * Math.cos(n * TURN); d.y = d.g.y + far * Math.sin(n * TURN);
 }
-let heat = 1, held = null;
+function calmDown(ms, until = .01) {
+  for (const began = performance.now(); heat > until && performance.now() - began < ms;) settle();
+}
+const ran = d => d.f.in.length > 0;
+// Moves everything that never ran towards its place around the web.
+function seat(share) {
+  let edge = 0;
+  for (const d of ALL) if (ran(d)) edge = Math.max(edge, Math.hypot(d.x / WIDE, d.y));
+  rim += ((edge && edge + 26) - rim) * share;
+  for (const d of ALL) {
+    if (ran(d) || d === held) continue;
+    const far = Math.sqrt(rim * rim + d.seat * 420 + 200), at = d.seat * TURN;
+    d.x += (far * WIDE * Math.cos(at) - d.x) * share; d.y += (far * Math.sin(at) - d.y) * share;
+  }
+}
 function settle() {
-  for (const g of GROUPS) {
-    if (g.tx == null) continue;
-    const dx = (g.tx - g.x) * .07, dy = (g.ty - g.y) * .07;
-    g.x += dx; g.y += dy;
-    for (const d of g.dots) if (d !== held) { d.x += dx; d.y += dy; }
-    if (Math.hypot(dx, dy) < .02) g.tx = null; else heat = Math.max(heat, .05);
+  if (goal) {
+    let most = 0;
+    for (const [d, [x, y]] of goal) {
+      most = Math.max(most, Math.hypot(x - d.x, y - d.y));
+      d.x += (x - d.x) * .09; d.y += (y - d.y) * .09;
+    }
+    if (most < .5 || held) goal = null;
+    return;
   }
-  const CELL = 64, cells = new Map(), key = (x, y) => (Math.floor(x / CELL) + 5e5) * 1e6 + Math.floor(y / CELL) + 5e5;
-  for (const d of ALL) { const k = key(d.x, d.y), cell = cells.get(k); if (cell) cell.push(d); else cells.set(k, [d]); }
+  const web = ALL.filter(ran);
+  for (const g of GROUPS) {
+    const own = g.dots.filter(ran), n = own.length;
+    if (!n) continue;
+    g.x = own.reduce((sum, d) => sum + d.x, 0) / n; g.y = own.reduce((sum, d) => sum + d.y, 0) / n;
+  }
   for (const { a, b } of WIRES) {
-    const dx = b.x - a.x, dy = b.y - a.y, long = Math.hypot(dx, dy) || 1, same = a.g === b.g;
-    const spare = long - a.r - b.r - (same ? 22 : 50);
-    if (!same && spare < 0) continue;
-    const force = spare * heat * (same ? .45 : .03) / Math.min(a.links, b.links) / long, share = b.links / (a.links + b.links);
+    const dx = b.x + b.vx - a.x - a.vx, dy = b.y + b.vy - a.y - a.vy, long = Math.hypot(dx, dy) || 1;
+    // A dot with many calls is held by none of them in particular, or it would drag in everything.
+    const force = (long - LONG - a.r - b.r) / long * heat / Math.min(a.links, b.links) * (a.g === b.g ? .7 : .3), share = b.links / (a.links + b.links);
     a.vx += dx * force * share; a.vy += dy * force * share;
     b.vx -= dx * force * (1 - share); b.vy -= dy * force * (1 - share);
   }
-  for (const [k, cell] of cells) for (const step of [0, 1, 999999, 1e6, 1000001]) {
-    const other = step ? cells.get(k + step) : cell;
-    if (!other) continue;
-    for (let i = 0; i < cell.length; i++) for (let j = step ? 0 : i + 1; j < other.length; j++) {
-      const a = cell[i], b = other[j], dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy) || .1;
-      // Whatever never ran needs little room, so that what did run can spread out.
-      const reach = a.f.in.length && b.f.in.length ? Math.min(CELL, 34 + a.r + b.r) : 18;
-      if (d >= reach) continue;
-      const force = (1 - d / reach) * 2.4 * heat / d;
-      a.vx -= dx * force; a.vy -= dy * force; b.vx += dx * force; b.vy += dy * force;
-    }
-  }
-  for (const d of ALL) {
-    const dx = d.g.x - d.x, dy = d.g.y - d.y, far = Math.hypot(dx, dy) || 1;
-    // What ran stays inside its file's circle, however hard other files pull.
-    const force = d.f.in.length ? (.02 + .5 * Math.max(0, far - d.g.r * .84) / far) * heat : .08 * heat * (far - d.g.r) / far;
-    d.vx = (d.vx + dx * force) * .6; d.vy = (d.vy + dy * force) * .6;
+  pushApart(web);
+  for (const d of web) {
+    const home = d.links ? .05 : .09;  // nothing else holds a dot without calls
+    d.vx += ((d.g.x - d.x) * .1 - d.x * home / WIDE) * heat; d.vy += ((d.g.y - d.y) * .1 - d.y * home * WIDE) * heat;
+    d.vx *= .6; d.vy *= .6;
     if (d !== held) { d.x += d.vx; d.y += d.vy; }
   }
-  heat *= .985;
+  seat(.12);
+  heat *= .984;
+}
+// Every dot pushes every other. Those far away count as one per square, which keeps
+// thousands of them fast.
+function pushApart(dots) {
+  let [x0, y0, x1, y1] = [Infinity, Infinity, -Infinity, -Infinity];
+  for (const { x, y } of dots) { x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y); }
+  const wide = Math.max(2, Math.min(24, Math.ceil(Math.sqrt(dots.length) / 2))), size = Math.max(60, (x1 - x0) / wide, (y1 - y0) / wide) + 1e-6;
+  const cells = new Map();
+  for (const d of dots) {
+    const col = Math.floor((d.x - x0) / size), row = Math.floor((d.y - y0) / size), key = row * 99 + col;
+    let c = cells.get(key);
+    if (!c) cells.set(key, c = { col, row, x: 0, y: 0, push: 0, dots: [] });
+    d.push = 34 + d.r * 7; c.dots.push(d); c.push += d.push; c.x += d.x * d.push; c.y += d.y * d.push;
+  }
+  for (const c of cells.values()) { c.x /= c.push; c.y /= c.push; }
+  for (const c of cells.values()) for (const o of cells.values()) {
+    const close = Math.abs(c.col - o.col) < 2 && Math.abs(c.row - o.row) < 2;
+    for (const d of c.dots) for (const from of close ? o.dots : [o]) {
+      if (from === d) continue;
+      const dx = d.x - from.x, dy = d.y - from.y, far = Math.max(30, dx * dx + dy * dy);
+      let force = from.push * heat / far;
+      if (close) {  // and dots never touch
+        const gap = d.r + from.r + 7, long = Math.sqrt(far);
+        if (long < gap) force += (gap - long) / long * .5;
+      }
+      d.vx += dx * force; d.vy += dy * force;
+    }
+  }
 }

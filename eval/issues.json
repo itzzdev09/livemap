@@ -4,6 +4,9 @@
   "source": [
    "rich"
   ],
+  "install": [
+   "attrs"
+  ],
   "commit": "fd981823644ccf50d685ac9c0cfe8e1e56c9dd35",
   "issues": [
    {
@@ -340,6 +343,11 @@
   "repo": "pallets/click",
   "source": [
    "src/click"
+  ],
+  "pytest": [
+   "-m",
+   "not stress",
+   "tests"
   ],
   "commit": "cab9483a30379f9b8e3ddb72d5a4e88f88d517b6",
   "issues": [
@@ -1348,6 +1356,13 @@
   "source": [
    "src/pydash"
   ],
+  "install": [
+   "mock"
+  ],
+  "pytest": [
+   "--ignore=tests/pytest_mypy_testing",
+   "tests"
+  ],
   "commit": "fcf3dd440f117b2922fe1862fde857e26f8f3b8d",
   "issues": [
    {
@@ -2159,6 +2174,14 @@
   "source": [
    "src/packaging"
   ],
+  "install": [
+   "pretend"
+  ],
+  "pytest": [
+   "-m",
+   "not property",
+   "tests"
+  ],
   "commit": "769823740a8f5e6b0e37fd05f57f091b56b0ceeb",
   "issues": [
    {
@@ -2654,6 +2677,14 @@
   "source": [
    "src/werkzeug"
   ],
+  "install": [
+   "ephemeral-port-reserve",
+   "pytest-timeout",
+   "pytest-xprocess",
+   "cryptography",
+   "watchdog",
+   "python-dotenv"
+  ],
   "commit": "91c2c882fc2f73951ebcf0b1ede039c0cf7657e3",
   "issues": [
    {
@@ -3103,6 +3134,11 @@
   "source": [
    "src/flask"
   ],
+  "install": [
+   "asgiref",
+   "python-dotenv",
+   "werkzeug<3.1"
+  ],
   "commit": "708d62d7172a30c5b0ace1d212c5a3bc2b53b98c",
   "issues": [
    {
@@ -3308,6 +3344,9 @@
   "source": [
    "src/jinja2"
   ],
+  "install": [
+   "trio"
+  ],
   "commit": "d594969d722ceb4e8f3da8861befc9c0ac87ae1b",
   "issues": [
    {
@@ -3446,6 +3485,10 @@
   "repo": "marshmallow-code/marshmallow",
   "source": [
    "src/marshmallow"
+  ],
+  "install": [
+   "pytz",
+   "simplejson"
   ],
   "commit": "86b879091a8e11c09ae22678d5df658bb674358f",
   "issues": [
@@ -3667,6 +3710,11 @@
   "repo": "python-attrs/attrs",
   "source": [
    "src/attr"
+  ],
+  "install": [
+   "hypothesis",
+   "cloudpickle",
+   "pytest-xdist"
   ],
   "commit": "cee6192bd10564c747521204071eb72202595b6a",
   "issues": [
@@ -3929,6 +3977,15 @@
   "source": [
    "mkdocs"
   ],
+  "install": [
+   "babel",
+   "mkdocs-get-deps"
+  ],
+  "pytest": [
+   "-o",
+   "python_files=*_tests.py",
+   "mkdocs/tests"
+  ],
   "commit": "7186f4ce9c88e7c445ef90fee85c065ca297a7c8",
   "issues": [
    {
@@ -4017,6 +4074,15 @@
   "repo": "psf/black",
   "source": [
    "src"
+  ],
+  "install": [
+   "parameterized",
+   "aiohttp"
+  ],
+  "pytest": [
+   "-k",
+   "not blackd",
+   "tests"
   ],
   "commit": "db9c592967b976a16eccd500f3e2676cfff7f29d",
   "issues": [
@@ -4809,6 +4875,9 @@
   "source": [
    "src/validators"
   ],
+  "install": [
+   "eth-hash[pycryptodome]"
+  ],
   "commit": "fd68c4e8aaf20c50ebaa14e698a10884a67638d4",
   "issues": [
    {
@@ -5103,6 +5172,9 @@
   "repo": "python-humanize/humanize",
   "source": [
    "src/humanize"
+  ],
+  "install": [
+   "freezegun"
   ],
   "commit": "690bea81c0fe50a96ec49a8603c2051f3da1ccf3",
   "issues": [
@@ -5855,6 +5927,12 @@
   "repo": "networkx/networkx",
   "source": [
    "networkx"
+  ],
+  "install": [
+   "numpy",
+   "scipy",
+   "matplotlib",
+   "pandas"
   ],
   "commit": "6109e10c31f2c9beb7e3370cca26af6878acf222",
   "issues": [
@@ -6740,6 +6818,10 @@
   "source": [
    "tenacity"
   ],
+  "install": [
+   "tornado",
+   "typeguard"
+  ],
   "commit": "99e7482e8b027f0521315e0f7830a0badae5c561",
   "issues": [
    {
@@ -7025,6 +7107,14 @@
   "repo": "jsonpickle/jsonpickle",
   "source": [
    "jsonpickle"
+  ],
+  "install": [
+   "numpy",
+   "ecdsa",
+   "feedparser",
+   "ujson",
+   "simplejson",
+   "pymongo"
   ],
   "commit": "97413094f56ed47a2d19e0c14ff1d1449a672515",
   "issues": [

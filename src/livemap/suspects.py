@@ -8,6 +8,7 @@ from dataclasses import dataclass
 from livemap.model import Map, Test
 
 FAILED = ("failed", "error")
+KINDS = 4  # of errors that get suspects of their own
 
 
 @dataclass
@@ -17,6 +18,17 @@ class Suspect:
     failing: int  # how many of the failing tests run it
     passing: int  # how many passing tests run it too
     blamed: bool  # the error came up through it
+
+
+def by_error(failing: list[Test]) -> list[list[Test]]:
+    """Failing tests by the type of their error, the largest group first.
+
+    Errors of different types often come from different bugs, which would blur each other.
+    """
+    groups: dict[str, list[Test]] = {}
+    for test in failing:
+        groups.setdefault(test.failure.type if test.failure else "", []).append(test)
+    return sorted(groups.values(), key=len, reverse=True)
 
 
 def suspects(m: Map, failing: list[Test]) -> list[Suspect]:

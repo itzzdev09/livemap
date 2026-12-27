@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import shlex
 import shutil
 import sys
@@ -43,7 +44,11 @@ def main(argv: list[str] | None = None) -> int:
         args.command = argv[end + 1 :]
     try:
         result: int = args.do(args)
+        sys.stdout.flush()
         return result
+    except BrokenPipeError:  # such as `livemap find … | head`
+        sys.stdout = open(os.devnull, "w")  # noqa: SIM115, so that Python can flush it on exit
+        return 0
     except (Stop, answers.NoAnswer, NothingRecorded, ValueError) as stop:
         print(f"livemap: {stop}", file=sys.stderr)
         return 2

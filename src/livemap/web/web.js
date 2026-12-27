@@ -3,13 +3,16 @@ const $ = id => document.getElementById(id);
 const canvas = $("map"), ctx = canvas.getContext("2d"), stage = $("stage");
 const calm = matchMedia("(prefers-reduced-motion: reduce)");
 const cam = { x: 0, y: 0, k: 1, glide: null };
+const HIDDEN = new Set();  // files taken out of the web for now
+// A test's path and the like always show whole.
+const gone = d => HIDDEN.has(d.f.file) && (S.view === "home" || S.view === "file" && d.f.file !== S.file);
 const GLOW = 900;  // how long a call stays lit while tests go by
 let W = 0, H = 0, C = {}, hover = null, waiting = 0, pulse = 0, glowing = 0;
 
 function readColors() {
   const css = getComputedStyle(document.documentElement);
-  for (const key of ["surface", "ink", "muted", "a", "a-soft", "b", "both"]) C[key] = css.getPropertyValue("--" + key).trim();
-  C.hues = [1, 2, 3, 4, 5, 6, 7, 8].map(n => css.getPropertyValue("--h" + n).trim());
+  for (const key of ["page", "ink", "muted", "a", "a-soft", "b", "both"]) C[key] = css.getPropertyValue("--" + key).trim();
+  C.hues = Array.from({ length: HUES }, (_, n) => css.getPropertyValue(`--h${n}`).trim());
 }
 // Draws the next frame, and keeps going while anything moves.
 function wake() { if (!waiting) waiting = requestAnimationFrame(frame); }
@@ -50,13 +53,13 @@ function look(jump) {
   if (!W) return;
   let [x0, y0, x1, y1] = [Infinity, Infinity, -Infinity, -Infinity];
   const wide = subject();
-  for (const { x, y, r } of wide) { x0 = Math.min(x0, x - r); y0 = Math.min(y0, y - r); x1 = Math.max(x1, x + r); y1 = Math.max(y1, y + r); }
-  if (S.test && !S.other) y0 -= 40;
-  if (wide === ALL) for (const g of GROUPS) {  // names stick out above their circles
-    x0 = Math.min(x0, g.x - g.r); x1 = Math.max(x1, g.x + g.r); y0 = Math.min(y0, g.y - g.r - 14); y1 = Math.max(y1, g.y + g.r);
+  for (const d of wide) {
+    const [x, y] = goal?.get(d) || [d.x, d.y], { r } = d;
+    x0 = Math.min(x0, x - r); y0 = Math.min(y0, y - r); x1 = Math.max(x1, x + r); y1 = Math.max(y1, y + r);
   }
-  const most = wide === ALL ? 6 : S.view === "find" ? 1.5 : 2.2;
-  const to = { x: (x0 + x1) / 2, y: (y0 + y1) / 2, k: Math.min(most, (W - 60) / (x1 - x0), (H - 60) / (y1 - y0)) };
+  if (S.test && !S.other) y0 -= 40;
+  const most = wide === ALL ? 3 : 1.4;
+  const to = { x: (x0 + x1) / 2, y: (y0 + y1) / 2, k: Math.min(most, (W - 70) / (x1 - x0), (H - 90) / (y1 - y0)) };
   if (jump || calm.matches) Object.assign(cam, to, { glide: null });
   else cam.glide = { from: { x: cam.x, y: cam.y, k: cam.k }, to, began: performance.now() };
   wake();
@@ -72,19 +75,21 @@ function wireLook(w) {
   const { e, a, b } = w, own = C.hues[a.g.hue];
   if (S.view === "tour" || S.view === "test") {
     const at = S.lit.get(e);
-    if (at == null) return [own, S.view === "tour" && S.before.has(a.f.id) && S.before.has(b.f.id) ? .3 : .06, 1];
-    return !S.step || at <= S.step ? [C.a, .95, 2, true] : [C["a-soft"], .9, 1.25];
+    if (at == null) return [own, S.view === "tour" && S.before.has(a.f.id) && S.before.has(b.f.id) ? .22 : .05, 1];
+    return !S.step || at <= S.step ? [C.a, .9, 1.5, true] : [C["a-soft"], .9, 1.1];
   }
   if (S.view === "compare") {
     const inA = S.inA.has(e), inB = S.inB.has(e);
-    return inA && inB ? [C.both, .9, 1.75, true] : inA ? [C.a, .95, 2.25, true] : inB ? [C.b, .95, 2.25, true] : [own, .06, 1];
+    return inA && inB ? [C.both, .8, 1.3, true] : inA ? [C.a, .9, 1.6, true] : inB ? [C.b, .9, 1.6, true] : [own, .05, 1];
   }
-  if (S.view === "diff") return S.started.has(e) ? [C.a, .95, 2.25, true] : [own, .07, 1];
+  if (S.view === "diff") return S.started.has(e) ? [C.a, .9, 1.6, true] : [own, .06, 1];
   const near = hover?.dot?.f || S.f;
-  if (near && (a.f === near || b.f === near)) return [a.f === near ? C.a : C.b, .95, 1.75, true];
-  if (S.heat) return [own, S.heat.has(a.f.id) && S.heat.has(b.f.id) ? .55 : .07, 1];
-  const faint = near || S.view === "file" && a.f.file !== S.file && b.f.file !== S.file;
-  return [own, faint ? .1 : glowing ? .22 : a.g === b.g ? .75 : .42, 1.1];
+  if (near && (a.f === near || b.f === near)) return [a.f === near ? C.a : C.b, .85, 1.3, true];
+  if (S.heat) return [own, S.heat.has(a.f.id) && S.heat.has(b.f.id) ? .5 : .06, 1];
+  const file = hover?.group ? hover.group.file : S.view === "file" ? S.file : null;
+  if (near || file != null) return [own, !near && (a.f.file === file || b.f.file === file) ? .5 : .07, 1];
+  const calmer = .9 / WIRES.length ** .2;  // the more wires, the fainter each one
+  return [own, glowing ? calmer / 2 : calmer, 1];
 }
 // How a dot looks: [color, opacity, on top, how much bigger].
 function dotLook(d) {
@@ -100,29 +105,26 @@ function dotLook(d) {
   }
   if (S.heat) {
     const hot = S.heat.get(id);
-    return hot == null ? [own, .13] : [S.view === "failing" ? C.b : C.a, .35 + .65 * hot, hot > .34, 1 + hot * .7];
+    return hot == null ? [own, .13] : [S.view === "failing" ? C.b : C.a, .35 + .65 * hot, hot > .34, 1 + hot * .35];
   }
   if (S.view === "diff") return S.about.has(id) ? [S.changed.has(id) ? C.b : C.a, 1, true, S.changed.has(id) ? 1.4 : 1] : [own, .16];
-  if (S.view === "file") return [own, d.f.file === S.file ? 1 : .2, d.f.file === S.file];
+  if (hover?.group || S.view === "file") {
+    const inside = d.f.file === (hover?.group ? hover.group.file : S.file);
+    return [own, inside ? 1 : .16, inside && S.view === "file"];
+  }
   if (S.view === "function") {
     if (d.f === S.f) return [own, 1, true];
-    return S.f.out.some(e => e.to === id) ? [C.a, 1, true] : S.f.in.some(e => e.from === id) ? [C.b, 1, true] : [own, .2];
+    return S.f.out.some(e => e.to === id) ? [C.a, 1, true] : S.f.in.some(e => e.from === id) ? [C.b, 1, true] : [own, .16];
   }
-  return [own, 1];
+  // Pointing at a dot shows what it is connected to.
+  const at = hover?.dot?.f;
+  return [own, !at || at === d.f || at.out.some(e => e.to === id) || at.in.some(e => e.from === id) ? 1 : .22];
 }
 const screenX = x => (x - cam.x) * cam.k + W / 2, screenY = y => (y - cam.y) * cam.k + H / 2;
-// The curve of a wire. Calls between two files run side by side in between, like a cable.
+// The curve of a wire: slight, so that calls in both directions show as two.
 function curve(a, b) {
-  const dx = b.sx - a.sx, dy = b.sy - a.sy;
-  if (!a.g || !b.g || a.g === b.g) {  // slightly curved, so calls in both directions show as two
-    const qx = (a.sx + b.sx) / 2 - dy * .12, qy = (a.sy + b.sy) / 2 + dx * .12;
-    return [a.sx, a.sy, a.sx + (qx - a.sx) * 2 / 3, a.sy + (qy - a.sy) * 2 / 3, b.sx + (qx - b.sx) * 2 / 3, b.sy + (qy - b.sy) * 2 / 3, b.sx, b.sy];
-  }
-  const A = a.g, B = b.g, gx = B.sx - A.sx, gy = B.sy - A.sy, long = Math.hypot(gx, gy) || 1, side = Math.min(9 * cam.k, 10);
-  const ox = -gy / long * side, oy = gx / long * side, tie = .78;
-  const near = [a.sx + dx / 3, a.sy + dy / 3], far = [b.sx - dx / 3, b.sy - dy / 3];
-  return [a.sx, a.sy, near[0] + (A.sx + gx * .36 + ox - near[0]) * tie, near[1] + (A.sy + gy * .36 + oy - near[1]) * tie,
-    far[0] + (B.sx - gx * .36 + ox - far[0]) * tie, far[1] + (B.sy - gy * .36 + oy - far[1]) * tie, b.sx, b.sy];
+  const dx = b.sx - a.sx, dy = b.sy - a.sy, qx = (a.sx + b.sx) / 2 - dy * .1, qy = (a.sy + b.sy) / 2 + dx * .1;
+  return [a.sx, a.sy, a.sx + (qx - a.sx) * 2 / 3, a.sy + (qy - a.sy) * 2 / 3, b.sx + (qx - b.sx) * 2 / 3, b.sy + (qy - b.sy) * 2 / 3, b.sx, b.sy];
 }
 // The first part of a curve, up to `t`.
 function cut([x0, y0, x1, y1, x2, y2, x3, y3], t) {
@@ -137,15 +139,7 @@ function draw(now) {
   ctx.clearRect(0, 0, W, H);
   if (glowing && now - glowing > GLOW && !replaying && !live.running) glowing = 0;
   const { k } = cam, plain = S.view === "home" || S.view === "file", labels = [];
-  for (const d of ALL) { d.sx = screenX(d.x); d.sy = screenY(d.y); d.sr = Math.max(1.6, d.r * Math.min(k, 1.6 + k * .2)); }
-
-  for (const g of GROUPS) {
-    g.sx = screenX(g.x); g.sy = screenY(g.y); g.sr = (g.r + 9) * k;
-    ctx.globalAlpha = plain ? .07 : .04; ctx.fillStyle = C.hues[g.hue];
-    ctx.beginPath(); ctx.arc(g.sx, g.sy, g.sr, 0, 7); ctx.fill();
-    if (g.sr > 13) labels.push({ text: g.name, x: g.sx, y: g.sy - g.sr - 8, rank: 1e6 + g.r, bold: true, group: g,
-      color: hover?.group === g ? C.ink : C.muted });
-  }
+  for (const d of ALL) { d.sx = screenX(d.x); d.sy = screenY(d.y); d.sr = Math.max(1.4, d.r * Math.min(k, 1.2 + k * .3)); }
 
   // Quiet wires share one stroke per look, which keeps thousands of them fast.
   const quiet = new Map(), loud = [];
@@ -156,6 +150,7 @@ function draw(now) {
     path.moveTo(c[0], c[1]); path.bezierCurveTo(c[2], c[3], c[4], c[5], c[6], c[7]);
   };
   for (const w of WIRES) {
+    if (gone(w.a) || gone(w.b)) continue;
     const look = wireLook(w);
     if (look[3]) loud.push([w, look]); else add(w, look);
   }
@@ -167,7 +162,7 @@ function draw(now) {
     quiet.clear();
     for (const w of WIRES) {
       const left = Math.ceil((1 - (now - w.lit) / GLOW) * 6) / 6;
-      if (w.lit && left > 0) add(w, [C.hues[w.a.g.hue], left, 1 + 1.4 * left]);
+      if (w.lit && left > 0) add(w, [C.hues[w.a.g.hue], left, 1 + .7 * left]);
     }
     stroke();
   }
@@ -176,17 +171,17 @@ function draw(now) {
   const t = calm.matches ? 1 : Math.min(1, Math.max(0, (now - pulse) / 420));
   const isNow = (from, to) => current && current.f === to.f && current.from === from;
   // Whatever the view is about goes on top, so nothing covers its wires.
-  const looks = ALL.map(d => [d, dotLook(d)]), whole = f => f.name.length < 27 ? f.name : f.last;
+  const looks = ALL.filter(d => !gone(d)).map(d => [d, dotLook(d)]), whole = f => f.name.length < 27 ? f.name : f.last;
   for (const [d, look] of looks) if (!look[2]) dot(d, look, now);
   if (start) for (const to of start.to) {
     const lit = !S.step || walk.of.get(to.f.id).n <= S.step;
-    wire(start, to, [lit ? C.a : C["a-soft"], .95, lit ? 2 : 1.25], isNow(TESTS, to) ? t : 1);
+    wire(start, to, [lit ? C.a : C["a-soft"], .9, lit ? 1.5 : 1.1], isNow(TESTS, to) ? t : 1);
   }
   for (const [w, look] of loud) wire(w.a, w.b, look, isNow(w.a.f.id, w.b) ? t : 1);
 
   for (const [d, look] of looks) {
     if (look[2]) dot(d, look, now);
-    if (!look[2] && !(d.sr > 5.5 && plain)) continue;
+    if (!look[2] && !(d.sr > 9 && plain && look[1] > .5)) continue;
     const n = walk?.of.get(d.f.id)?.n, text = look[2] ? whole(d.f) : d.f.last;
     labels.push({ text: n ? `${n} ${text}` : text, x: d.sx, y: d.sy + d.sr + 9,
       rank: (look[2] ? 1e7 - (n || 0) + (S.heat?.get(d.f.id) || 0) * 1e5 : 0) + d.links, color: look[2] ? C.ink : C.muted });
@@ -212,8 +207,8 @@ function dot(d, [color, alpha, , bigger = 1], now) {
   if (d.sx < -20 || d.sy < -20 || d.sx > W + 20 || d.sy > H + 20) return;
   const left = d.lit && glowing ? Math.max(0, 1 - (now - d.lit) / GLOW) : 0, r = d.sr * bigger * (1 + left * .5);
   ctx.beginPath(); ctx.arc(d.sx, d.sy, r, 0, 7);
-  if (!d.f.in.length) { ctx.globalAlpha = alpha * .75; ctx.strokeStyle = C.muted; ctx.lineWidth = 1; ctx.stroke(); return; }
-  ctx.globalAlpha = 1; ctx.fillStyle = C.surface; ctx.fill();
+  if (!d.f.in.length) { ctx.globalAlpha = alpha * .5; ctx.strokeStyle = color; ctx.lineWidth = 1; ctx.stroke(); return; }
+  ctx.globalAlpha = 1; ctx.fillStyle = C.page; ctx.fill();
   ctx.globalAlpha = Math.max(alpha, left); ctx.fillStyle = color; ctx.fill();
   if (left > .05) { ctx.globalAlpha = left * .9; ctx.fillStyle = C.ink; ctx.beginPath(); ctx.arc(d.sx, d.sy, r * .5, 0, 7); ctx.fill(); }
 }
@@ -222,7 +217,7 @@ function wire(a, b, [color, alpha, width], t) {
   // Stops at the edge of the dot. While playing, the call travels along the wire.
   const end = Math.max(.05, 1 - (b.sr + 2) / Math.max(long, 1)) * t, c = cut(curve(a, b), end), x = c[6], y = c[7];
   ctx.strokeStyle = ctx.fillStyle = color; ctx.lineCap = "round";
-  for (const [glow, wide] of [[.16, width + 6], [alpha, width]]) {
+  for (const [glow, wide] of [[.1, width + 5], [alpha, width]]) {
     ctx.globalAlpha = glow; ctx.lineWidth = wide;
     ctx.beginPath(); ctx.moveTo(c[0], c[1]); ctx.bezierCurveTo(c[2], c[3], c[4], c[5], x, y); ctx.stroke();
   }
@@ -244,7 +239,6 @@ const widths = new Map();
 function writeLabels(labels) {
   const taken = [];
   ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.lineJoin = "round"; ctx.lineWidth = 4;
-  for (const g of GROUPS) g.tag = null;
   for (const l of labels.sort((a, b) => b.rank - a.rank).slice(0, 500)) {
     ctx.font = `${l.bold ? 600 : 400} 12px system-ui, sans-serif`;
     const name = l.text + (l.bold ? "*" : "");
@@ -253,8 +247,7 @@ function writeLabels(labels) {
     if (box[2] < 0 || box[0] > W || box[3] < 0 || box[1] > H) continue;
     if (taken.some(o => box[0] < o[2] && box[2] > o[0] && box[1] < o[3] && box[3] > o[1])) continue;
     taken.push(box);
-    if (l.group) l.group.tag = box;
-    ctx.globalAlpha = .85; ctx.strokeStyle = C.surface; ctx.strokeText(l.text, l.x, l.y);
+    ctx.globalAlpha = .85; ctx.strokeStyle = C.page; ctx.strokeText(l.text, l.x, l.y);
     ctx.globalAlpha = 1; ctx.fillStyle = l.color; ctx.fillText(l.text, l.x, l.y);
   }
 }
@@ -266,12 +259,11 @@ const spot = event => { const b = canvas.getBoundingClientRect(); return [event.
 function hit([x, y], reach) {
   let best = null, near = reach;
   for (const d of ALL) {
+    if (gone(d)) continue;
     const far = Math.hypot(d.sx - x, d.sy - y) - d.sr;
     if (far < near) { near = far; best = d; }
   }
-  if (best) return { dot: best };
-  const group = GROUPS.find(({ tag }) => tag && x > tag[0] && x < tag[2] && y > tag[1] - 3 && y < tag[3] + 3);
-  return group ? { group } : null;
+  return best && { dot: best };
 }
 canvas.addEventListener("pointerdown", event => {
   if (event.button) return;
@@ -306,7 +298,7 @@ canvas.addEventListener("pointermove", event => {
   }
   if (event.pointerType === "touch") return;
   const found = hit(at, 5);
-  if (found?.dot !== hover?.dot || found?.group !== hover?.group) { hover = found; wake(); }
+  if (found?.dot !== hover?.dot) { hover = found; wake(); }
   canvas.style.cursor = found ? "pointer" : "grab";
   showTip(event, found);
 });
@@ -317,7 +309,7 @@ function letGo(event) {
   canvas.style.cursor = "";
   if (event.type !== "pointerup" || !done || done.moved) return;
   $("tip").hidden = true;
-  if (done.dot) go(`#function/${done.dot.f.id}`); else if (done.group) go(`#file/${done.group.file}`);
+  if (done.dot) go(`#function/${done.dot.f.id}`);
 }
 canvas.addEventListener("pointerup", letGo);
 canvas.addEventListener("pointercancel", letGo);
@@ -331,9 +323,8 @@ function showTip(event, found) {
   const tip = $("tip");
   tip.hidden = !found;
   if (!found) return;
-  const { dot, group } = found, x = dot && bestExamples(dot.f, 1)[0];
-  tip.replaceChildren(...(dot ? [el("strong", {}, dot.f.name), el("span", {}, reachText(dot.f)), x ? io(x) : null, el("span", {}, place(dot.f))].filter(Boolean)
-    : [el("strong", {}, D.files[group.file]), el("span", {}, ranText(FILES.get(group.file)))]));
+  const { dot } = found, x = bestExamples(dot.f, 1)[0];
+  tip.replaceChildren(...[el("strong", {}, dot.f.name), el("span", {}, reachText(dot.f)), x ? io(x) : null, el("span", {}, place(dot.f))].filter(Boolean));
   const { width, height } = tip.getBoundingClientRect();
   tip.style.left = Math.min(event.clientX + 14, innerWidth - width - 8) + "px";
   tip.style.top = (event.clientY + 18 + height > innerHeight ? event.clientY - height - 12 : event.clientY + 18) + "px";

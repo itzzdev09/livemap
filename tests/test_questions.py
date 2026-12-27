@@ -7,6 +7,7 @@ from pathlib import Path
 import pytest
 
 from livemap import paths
+from livemap.answers import blame
 from livemap.cli import main
 from livemap.model import Edge, Failure, Function, Map, Test
 from livemap.search import Search
@@ -156,3 +157,24 @@ def test_two_bugs_at_once() -> None:
     )
     order = [s.function for s in suspects(m, m.tests[:2])]
     assert set(order[:2]) == {1, 2}  # and not f0, though every failing test runs it
+
+
+def test_each_type_of_error_gets_its_own_suspects() -> None:
+    m = make_map(
+        [(-2, 0), (0, 1), (0, 2)],
+        {
+            "a": ("failed", [0, 1]),
+            "b": ("failed", [0, 1]),
+            "c": ("failed", [0, 2]),
+            "crash": ("error", [0]),
+            "good": ("passed", [0]),
+        },
+    )
+    for test, error in zip(m.tests, ["KeyError", "KeyError", "TypeError"], strict=False):
+        test.failure = Failure(error, "no\nmore")
+    text = blame(m, m.tests[:4])
+    assert text.startswith(
+        "4 tests failed.\n\n2 x KeyError: no\nMost likely to hold the bug:\n  1. f1"
+    )
+    assert "\n\n1 x TypeError: no\nMost likely to hold the bug:\n  1. f2" in text
+    assert "\n\n1 x failed without an error\nMost likely" in text

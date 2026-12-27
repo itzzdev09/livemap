@@ -104,9 +104,17 @@ def old_code(root: Path, commit: str, sources: list[Path], into: Path) -> Path:
 
     So today's tests can run on yesterday's code. The project's own folder isn't touched.
     """
-    top = Path(git(root, "rev-parse", "--show-toplevel").strip())
     clone = into / root.name
-    git(root, "clone", "-q", "--shared", "--no-checkout", str(top), str(clone))
+    clone.mkdir()
+    kind = git(root, "rev-parse", "--show-object-format").strip()
+    git(clone, "init", "-q", f"--object-format={kind}")
+    # It borrows the project's own objects. Cloning would lose a commit that no branch has,
+    # which is all there is on a build server.
+    where = git(root, "rev-parse", "--path-format=absolute", "--git-path", "objects").strip()
+    (clone / ".git/objects/info/alternates").write_bytes(f"{where}\n".encode())
+    shallow = Path(where).with_name("shallow")
+    if shallow.exists():
+        shutil.copy(shallow, clone / ".git/shallow")
     git(clone, "-c", "advice.detachedHead=false", "checkout", "-q", commit)
     there = clone / git(root, "rev-parse", "--show-prefix").strip()
     inside = [s.resolve().relative_to(root.resolve()).as_posix() for s in sources]

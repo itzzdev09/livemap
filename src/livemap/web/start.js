@@ -10,9 +10,8 @@ function drawHeader() {
 }
 drawHeader();
 readColors();
-matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { readColors(); wake(); });
 // Mostly settled before the first picture, unless the project is huge. The rest happens live.
-for (const began = performance.now(); heat > (calm.matches ? .01 : .15) && performance.now() - began < 600;) settle();
+calmDown(900, calm.matches ? .01 : .04);
 $("fit").onclick = () => look();
 $("closer").onclick = () => zoom(1.4);
 $("further").onclick = () => zoom(1 / 1.4);

@@ -22,7 +22,8 @@ function route() {
   } else if (kind === "file" && FILES.has(n)) {
     S.view = "file"; S.file = n;
   } else if (kind === "failing" && D.suspects.length) {
-    S.view = "failing"; S.heat = warmth(D.suspects.map(([f, score]) => [f, score]));
+    S.view = "failing"; S.heat = new Map();
+    for (const [, found] of D.suspects) for (const [f, share] of warmth(found.slice(0, 8))) S.heat.set(f, Math.max(share, S.heat.get(f) || 0));
   } else if (kind === "changes" && D.diff) {
     S.view = "diff"; openDiff();
   } else if (kind === "find") {
@@ -56,7 +57,7 @@ function drawLegend() {
     : S.view === "find" ? [key("a", "Fits what you typed")]
     : S.view === "failing" ? [key("b", "Most suspicious")]
     : S.view === "diff" ? [key("b", "Code changed"), key("a", "Acts differently")]
-    : [el("span", {}, "Each cluster is a file"), el("span", {}, "Bigger dot = more connections"), hollow]).filter(Boolean));
+    : [el("span", {}, "A dot is a function"), el("span", {}, "Bigger = more connections"), el("span", {}, "Color = file"), hollow]).filter(Boolean));
 }
 
 // ---- The panel ----
@@ -137,7 +138,7 @@ function drawPanel() {
 function home() {
   const list = el("div", { class: "scroll" }), tabs = el("div", { class: "tabs" });
   const failed = T.filter(t => t.failed).length;
-  const TABS = { tour: D.tour.length ? "Tour" : null, tests: T.length > 1 ? "Tests" : null, files: "Files" };
+  const TABS = { files: "Files", tour: D.tour.length ? "Tour" : null, tests: T.length > 1 ? "Tests" : null };
   if (!TABS[S.tab]) S.tab = Object.keys(TABS).find(id => TABS[id]);
   const fill = () => {
     const finding = !S.picking && S.query.trim();
@@ -145,7 +146,7 @@ function home() {
     tabs.replaceChildren(...Object.entries(TABS).filter(([, text]) => text).map(([id, text]) =>
       el("button", { "aria-pressed": S.tab === id, onclick: () => { S.tab = id; S.limit = 200; fill(); } }, text)));
     list.replaceChildren(...(S.picking ? testRows(fill) : finding ? results(fill)
-      : [notices(failed), { tour: tourRows, tests: () => testRows(fill), files: fileRows }[S.tab]()].flat(Infinity).filter(Boolean)));
+      : [notices(failed), { tour: tourRows, tests: () => testRows(fill), files: () => fileRows(fill) }[S.tab]()].flat(Infinity).filter(Boolean)));
   };
   let wait = 0;
   const box = el("input", { type: "search", id: "search", value: S.query, "aria-label": S.picking ? "Search tests" : "Search",
@@ -174,7 +175,7 @@ function results(fill) {
   const files = [...FILES.keys()].filter(i => has(D.files[i])).slice(0, 5), tests = T.filter(t => T.length > 1 && has(t.id));
   const rows = [top.map(({ f, test }) => el("button", { class: "row", onclick: () => go(`#function/${f.id}`), ...near(f) },
     el("span", { class: "grow" }, soft(f.name), el("small", {}, f.doc ? firstLine(f.doc) : test ? `runs in “${title(test)}”` : f.in.length ? "" : "never ran")), el("small", {}, fileOf(f))))];
-  if (files.length) rows.push(heading("Files"), files.map(fileRow));
+  if (files.length) rows.push(heading("Files"), files.map(file => fileRow(file)));
   if (tests.length) rows.push(heading(`Tests with “${text}” in the name`), tests.slice(0, S.limit === 200 ? 8 : S.limit).map(t => testRow(t)),
     tests.length > 8 && S.limit === 200 ? more(tests.length - 8, () => { S.limit = 500; fill(); }) : null);
   const all = rows.flat(Infinity).filter(Boolean);
@@ -209,9 +210,25 @@ function testRows(fill) {
   if (found.length > S.limit) rows.push(more(found.length - S.limit, () => { S.limit += 500; fill(); }));
   return rows;
 }
-const fileRow = i => el("button", { class: "row", onclick: () => go(`#file/${i}`) }, el("span", { class: "grow" }, soft(D.files[i])),
-  el("small", {}, ranText(FILES.get(i)).replace(/ functions?/, "")));
-const fileRows = () => [...FILES.keys()].sort((a, b) => a - b).map(fileRow);
+// A file with its color in the web. Without the folder that all of them share.
+const swatch = file => el("b", { class: "key", style: `background: var(--h${GROUPS.find(g => g.file === file)?.hue})` });
+function fileRow(file, ...first) {
+  const point = to => () => { hover = to; wake(); };
+  return el("div", { class: `file${HIDDEN.has(file) ? " off" : ""}`, onmouseenter: point({ group: { file } }), onmouseleave: point(null) }, first,
+    el("button", { title: D.files[file], onclick: () => go(`#file/${file}`) }, swatch(file), el("span", {}, shortPath(file)), el("small", {}, String(FILES.get(file).length))));
+}
+function shortPath(file) {
+  const folders = [...FILES.keys()].map(i => D.files[i].split("/").slice(0, -1));
+  let same = 0;
+  while (folders.every(f => f.length > same && f[same] === folders[0][same])) same++;
+  return D.files[file].split("/").slice(same).join("/");
+}
+function fileRows(fill) {
+  const files = [...FILES.keys()].sort((a, b) => FILES.get(b).length - FILES.get(a).length || a - b);
+  const box = (label, on, change) => el("input", { type: "checkbox", "aria-label": label, checked: on ? "" : null, onchange: event => { change(event.target.checked); fill(); wake(); } });
+  return [el("label", { class: "file" }, box("Show all", !HIDDEN.size, on => { HIDDEN.clear(); if (!on) files.forEach(f => HIDDEN.add(f)); }), "Show all"),
+    files.map(file => fileRow(file, box(`Show ${D.files[file]}`, !HIDDEN.has(file), on => on ? HIDDEN.delete(file) : HIDDEN.add(file))))];
+}
 
 // ---- One test, step by step ----
 function failureNote(test) {
@@ -312,7 +329,7 @@ function stopPlaying() { clearInterval(playing); playing = null; if (walk?.butto
 function compareView() {
   const { test: a, other: b, split: s } = S;
   const name = (letter, color, t) => el("button", { class: "row", onclick: () => go(`#test/${t.index}`) },
-    el("span", { class: "grow" }, el("span", { class: "key", style: `background: var(--${color})` }), `${letter}: `, soft(t.id)), mark(t));
+    el("span", { class: "grow" }, el("span", { class: "key", style: `background: var(--${color})` }), ` ${letter}: `, soft(t.id)), mark(t));
   const call = (title, e, ...from) => [heading(title), e ? el("button", { class: "row", onclick: () => go(`#function/${e.to}`), ...near(F[e.to]) },
     el("span", { class: "grow" }, `${label(e.from)} calls ${label(e.to)}`, el("small", {}, place(F[e.to])), from.map(t => t.examples.has(e) ? io(t.examples.get(e)) : null))) : note("Makes no new calls.")];
   const only = (title, ids) => ids.length ? [heading(`${title} (${ids.length})`), ids.slice(0, 100).map(id => link(F[id], fileOf(F[id])))] : null;
@@ -329,16 +346,22 @@ function compareView() {
       only("Only A runs", s.onlyA), only("Only B runs", s.onlyB))];
 }
 function failingView() {
-  const failed = T.filter(t => t.failed), kinds = new Map();
-  for (const t of failed) {
-    const kind = t.failure ? `${t.failure[0]}: ${firstLine(t.failure[1]).slice(0, 120)}` : "Failed";
-    kinds.set(kind, [...(kinds.get(kind) || []), t]);
-  }
-  return [el("div", { class: "top" }, back(), el("h2", {}, `${plural(failed.length, "test")} failed`), el("p", {}, "The brighter a function, the more it runs in failing tests and the less in passing ones.")),
-    el("div", { class: "scroll" }, heading("Most likely to hold the bug"), D.suspects.slice(0, 10).map(([id, , bad, good, blamed], i) =>
-      el("button", { class: "row", onclick: () => go(`#function/${id}`), ...near(F[id]) }, el("span", { class: "num" }, String(i + 1)),
-        el("span", { class: "grow" }, soft(F[id].name), el("small", {}, `in ${bad} of ${failed.length} failing, ${plural(good, "passing test")}${blamed ? ", and in the traceback" : ""}`)), el("small", {}, fileOf(F[id])))),
-      [...kinds].sort((a, b) => b[1].length - a[1].length).slice(0, 20).map(([kind, tests]) => [heading(kind), tests.slice(0, 20).map(t => testRow(t)), tests.length > 20 ? note(`and ${tests.length - 20} more`) : null]))];
+  const failed = T.filter(t => t.failed), many = D.suspects.length > 1, known = new Set(D.suspects.flatMap(([tests]) => tests));
+  const rows = tests => [tests.slice(0, 10).map(t => testRow(t)), tests.length > 10 ? note(`and ${tests.length - 10} more`) : null];
+  const rest = failed.filter(t => !known.has(t.index));
+  return [el("div", { class: "top" }, back(), el("h2", {}, `${plural(failed.length, "test")} failed`),
+      el("p", {}, "The brighter a function, the more it runs in failing tests and the less in passing ones.", many ? " Each type of error is looked at by itself." : "")),
+    el("div", { class: "scroll" }, D.suspects.map(([numbers, found]) => {
+      const tests = numbers.map(n => T[n]), error = tests[0].failure;
+      const says = [...new Set(tests.map(t => t.failure ? firstLine(t.failure[1]).slice(0, 160) : ""))].filter(Boolean);
+      return el("div", { class: "kind" }, el("h3", { class: "bad" }, `${plural(tests.length, "test")}: ${error ? error[0] : "failed"}`),
+        says.slice(0, 2).map(text => note(text)), says.length > 2 ? note(`and ${plural(says.length - 2, "other message")}`) : null,
+        found.length ? heading("Most likely to hold the bug") : null,
+        found.slice(0, many ? 5 : 8).map(([id, , bad, good, blamed], i) =>
+          el("button", { class: "row", onclick: () => go(`#function/${id}`), ...near(F[id]) }, el("span", { class: "num" }, String(i + 1)),
+            el("span", { class: "grow" }, soft(F[id].name), el("small", {}, `in ${bad} of ${tests.length} failing, ${plural(good, "passing test")}${blamed ? ", and in the traceback" : ""}`)), el("small", {}, fileOf(F[id])))),
+        heading("The tests"), rows(tests));
+    }), rest.length ? [heading("With other errors"), rows(rest)] : null)];
 }
 function diffView() {
   const d = D.diff, some = (title, list, row, most = 20) => list.length ? [heading(title), list.slice(0, most).map(row), list.length > most ? note(`and ${list.length - most} more`) : null] : null;

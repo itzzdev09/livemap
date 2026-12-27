@@ -221,6 +221,24 @@ def test_diff_without_a_difference(
     assert main(["diff", "nowhere"]) == 2
 
 
+def test_diff_where_only_the_two_commits_were_fetched(
+    shop_with_history: Path,
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    capfd: pytest.CaptureFixture[str],
+) -> None:
+    """As on a build server: no history, and the older commit on no branch."""
+    swap("shop/greet.py", "'hello '", "'hello  '")
+    git("commit", "-qam", "second")
+    base = subprocess.run(["git", "rev-parse", "HEAD~1"], capture_output=True, text=True)
+    here = shop_with_history.as_uri()
+    git("clone", "-q", "--depth=1", here, str(tmp_path / "server"))
+    monkeypatch.chdir(tmp_path / "server")
+    git("fetch", "-q", "--depth=1", "origin", base.stdout.strip())
+    assert main(["diff", base.stdout.strip(), "--", *PYTEST]) == 1
+    assert "passed -> failed  tests/test_greet.py::test_hello" in capfd.readouterr().out
+
+
 def one(name: str, code: str, file: int = 0) -> Function:
     return Function(file, name, 1, 1, hash=code)
 

@@ -9,16 +9,16 @@
 __STYLE__</style>
 </head>
 <body>
-<header><h1 id="name"></h1><p id="summary"></p><div id="notes"></div></header>
-<main>
-  <section aria-label="Map">
-    <div id="stage"><canvas id="map" role="img" aria-label="Web of the project's functions and the calls between them. The panel lists the same as text."></canvas>
-      <div id="tools"><button class="act" id="replay" title="Watch every test go by">Run all</button><button class="act" id="fit">Fit</button><button class="act" id="closer" aria-label="Zoom in">+</button><button class="act" id="further" aria-label="Zoom out">−</button></div>
-      <div id="caption" hidden></div></div>
-    <div id="legend"></div>
-  </section>
-  <aside id="panel" aria-label="Details"></aside>
+<main aria-label="Map">
+  <div id="stage"><canvas id="map" role="img" aria-label="Web of the project's functions and the calls between them. The panel lists the same as text."></canvas></div>
+  <div id="tools"><button class="act" id="replay" title="Watch every test go by">Run all</button><button class="act" id="fit">Fit</button><button class="act" id="closer" aria-label="Zoom in">+</button><button class="act" id="further" aria-label="Zoom out">−</button></div>
+  <div id="legend"></div>
+  <div id="caption" hidden></div>
 </main>
+<aside>
+  <header><h1 id="name"></h1><p id="summary"></p><div id="notes"></div></header>
+  <div id="panel" role="region" aria-label="Details"></div>
+</aside>
 <div id="tip" hidden></div>
 <script type="application/json" id="data">__DATA__</script>
 <script>

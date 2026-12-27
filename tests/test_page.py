@@ -135,33 +135,34 @@ def test_the_web_shows_every_function_and_call(tmp_path: Path) -> None:
         m.functions += [Function(file, f"f{i}", i + 1, i + 1) for i in range(file + 1)]
     count = len(m.functions)
     m.edges = [Edge(i, (i + step) % count, 1) for i in range(count) for step in (1, 30)]
+    # And some that never ran.
+    m.functions += [Function(0, f"idle{i}", 90 + i, 90 + i) for i in range(30)]
     settled = """
         while (heat > .01) settle();
-        return [GROUPS.map(g => [g.x, g.y, g.r]), WIRES.length,
-          ALL.map(d => [d.f.id, Math.hypot(d.x - d.g.x, d.y - d.g.y) / d.g.r])];"""
-    groups, wires, dots = ask_page(m, None, tmp_path, settled)
+        return [ALL.map(d => [d.f.id, d.g.file, d.x / WIDE, d.y, d.r]), WIRES.length];"""
+    dots, wires = ask_page(m, None, tmp_path, settled)
+    dots.sort()
     assert wires == len(m.edges)
-    assert sorted(i for i, _ in dots) == list(range(count))
-    # Each dot stays with its file, and no two files overlap.
-    assert max(far for _, far in dots) < 1.1
+    assert [d[0] for d in dots] == list(range(count + 30))
 
-    def apart(groups: list[list[float]]) -> bool:
-        return all(
-            math.hypot(a[0] - b[0], a[1] - b[1]) > a[2] + b[2]
-            for i, a in enumerate(groups)
-            for b in groups[i + 1 :]
-        )
+    def far(a: list[float], b: list[float]) -> float:
+        return math.hypot((a[2] - b[2]) * 1.2, a[3] - b[3])
 
-    assert apart(groups)
-    assert ask_page(m, None, tmp_path, settled) == [groups, wires, dots]
-    # Files keep their place and color when a newer map comes in, and still don't overlap.
+    # No dot touches another, and what never ran is around the rest.
+    pairs = [(a, b) for i, a in enumerate(dots) for b in dots[i + 1 :]]
+    assert all(far(a, b) > a[4] + b[4] for a, b in pairs)
+    edges = [math.hypot(d[2], d[3]) for d in dots]
+    assert min(edges[count:]) > max(edges[:count])
+    # Functions of one file are closer to each other than to the rest.
+    own = [far(a, b) for a, b in pairs if a[1] == b[1] and b[0] < count]
+    other = [far(a, b) for a, b in pairs if a[1] != b[1] and b[0] < count]
+    assert sum(own) / len(own) < 0.6 * sum(other) / len(other)
+    assert sorted(ask_page(m, None, tmp_path, settled)[0]) == dots
+    # Dots keep their place and color when a newer map comes in.
     again = """
         while (heat > .01) settle();
-        const before = GROUPS.map(g => [g.x, g.y, g.hue]);
+        const before = ALL.map(d => [d.x, d.y, d.g.hue]);
         load(data);
-        const kept = GROUPS.every((g, i) => g.hue === before[i][2]
-          && Math.hypot(g.x - before[i][0], g.y - before[i][1]) < 1e-6);
-        while (heat > .01) settle();
-        return [kept, GROUPS.map(g => [g.x, g.y, g.r])];"""
-    kept, groups = ask_page(m, None, tmp_path, again)
-    assert kept and apart(groups)
+        return ALL.every((d, i) => d.g.hue === before[i][2]
+          && Math.hypot(d.x - before[i][0], d.y - before[i][1]) < 1e-6);"""
+    assert ask_page(m, None, tmp_path, again) is True

@@ -89,12 +89,57 @@ def speed(results: Results) -> str:
     return table(["Project", "Tests alone", "With livemap", "Slower by"], rows)
 
 
+def bugs(results: dict[str, list[dict[str, Any]]]) -> str:
+    """How often the broken function comes first, next to going by the error alone."""
+
+    def row(name: str, found: list[dict[str, Any]]) -> list[str]:
+        cells = [name, str(len(found))]
+        for key, most in (("suspect", 1), ("suspect", 3), ("error", 1), ("error", 3)):
+            hits = sum(r[key] is not None and r[key] <= most for r in found)
+            cells.append(share(hits, len(found)))
+        return cells
+
+    noticed = {n: [r for r in rows if "suspect" in r] for n, rows in results.items()}
+    everything = [r for rows in noticed.values() for r in rows]
+    head = ["Project", "Bugs a test noticed", "livemap: first", "in the top 3"]
+    head += ["By the error: first", "in the top 3"]
+    rows = [row(n, found) for n, found in noticed.items()]
+    total = [f"**{cell}**" for cell in row("All", everything)]
+    return table(head, [*rows, total])
+
+
+def picked(results: dict[str, list[dict[str, Any]]]) -> str:
+    found = [r for rows in results.values() for r in rows if "suspect" in r]
+    whole = sum(not r["missed"] for r in found)
+    shares = sorted(r["picked"] / r["tests"] for r in found)
+    middle = shares[len(shares) // 2]
+    return (
+        f"For {whole} of the {len(found)} bugs, `livemap affected` picked every test that fails. "
+        f"In half of the cases that was under {middle:.0%} of the tests."
+    )
+
+
+def find(results: Results) -> str:
+    fresh = [r for r in results.values() if "error" not in r and not r["settled_on"]]
+    issues = sum(r["issues"] for r in fresh)
+    rows = []
+    for top, name in (("1", "First"), ("3", "In the top 3"), ("5", "In the top 5")):
+        cells = [share(sum(r[how][top] for r in fresh), issues) for how in ("with", "without")]
+        rows.append([name, *cells])
+    head = [f"{issues} issues, {len(fresh)} projects", "livemap find", "Without what ran"]
+    return table(head, rows)
+
+
 def main() -> None:
     projects = json.loads((HERE / "results/projects.json").read_text())
+    broken = json.loads((HERE / "results/bugs.json").read_text(encoding="utf-8"))
     tables = {
         "summary": summary(projects),
         "projects": per_project(projects),
         "speed": speed(json.loads((HERE / "results/speed.json").read_text())),
+        "bugs": bugs(broken),
+        "picked": picked(broken),
+        "find": find(json.loads((HERE / "results/find.json").read_text(encoding="utf-8"))),
     }
     old = text = README.read_text(encoding="utf-8")
     for name, new in tables.items():
